@@ -143,7 +143,7 @@ const futureTopics: FutureTopic[] = [
     subtitleUrl: "",
   },
 
-    {
+  {
     id: "tourism",
     number: "10",
     title: "Tourism",
@@ -618,7 +618,7 @@ const visionTargets: Record<string, VisionTarget[]> = {
     },
   ],
 
-    tourism: [
+  tourism: [
     {
       value: "2M",
       label: "Annual visitors",
@@ -729,19 +729,19 @@ useEffect(() => {
   return (
     <section
       id="the-future"
-      className="w-full bg-[#142b45] px-5 py-20 text-white sm:px-8 lg:py-28"
+      className="w-full bg-[#142b45] px-3 py-6 text-white sm:px-8 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
         
         {/* SECTION INTRODUCTION */}
 
-        <div className="relative left-1/2 mb-8 w-screen -translate-x-1/2 bg-white px-5 py-6 text-center sm:px-8 lg:py-8">
+        <div className="relative left-1/2 mb-4 w-screen -translate-x-1/2 bg-white px-3 py-4 text-center sm:mb-8 sm:px-8 sm:py-6 lg:py-8">
           <div className="mx-auto max-w-4xl text-center">
             <p className="mb-2 text-sm font-bold uppercase tracking-[0.25em] text-[#a77d32]">
               The Future
             </p>
 
-            <h2 className="w-full text-center text-3xl font-extrabold leading-tight text-[#142b45] sm:text-4xl lg:text-5xl">
+            <h2 className="w-full text-center text-2xl font-extrabold leading-tight text-[#142b45] sm:text-4xl lg:text-5xl">
               <span className="block">
                 Strong Institutions · Prosperity
               </span>
@@ -751,7 +751,7 @@ useEffect(() => {
               </span>
             </h2>
 
-            <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-[#526174] sm:text-lg">
+            <p className="mx-auto mt-2 max-w-2xl text-xs leading-5 text-[#526174] sm:mt-3 sm:text-lg sm:leading-7">
               Ending dictatorship is only the beginning. The task is to build
               strong institutions, create lasting prosperity, and revive the
               nation's cultural heritage.
@@ -861,8 +861,8 @@ useEffect(() => {
 
           {/* TOPIC HEADING AND NATIONAL VISION LABEL */}
 
-          <div className="flex flex-col gap-3 border-b border-[#142b45]/15 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <h3 className="text-center text-base font-extrabold uppercase tracking-wide text-[#142b45] sm:text-left sm:text-lg lg:text-xl">
+          <div className="flex flex-col gap-1 border-b border-[#142b45]/15 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-8 sm:py-6">
+            <h3 className="text-center text-sm font-extrabold uppercase leading-5 tracking-wide text-[#142b45] sm:text-left sm:text-lg lg:text-xl">
               <span className="text-[#a77d32]">
                 {activeTopic.category}
               </span>
@@ -886,29 +886,29 @@ useEffect(() => {
          
 {/* NATIONAL VISION TARGETS FOR ALL SECTIONS */}
 
-<div className="p-5 sm:p-8">
+<div className="px-3 py-2 sm:p-8">
   {/* Mobile: horizontal swipeable data */}
   <div
-    className="-mx-5 flex snap-x snap-mandatory gap-0 overflow-x-auto px-5 pb-3 sm:hidden"
+    className="-mx-3 flex snap-x snap-mandatory gap-0 overflow-x-auto px-3 pb-2 sm:hidden"
     style={{ scrollbarWidth: "thin" }}
   >
     {activeTargets.map((item) => (
       <div
         key={item.label}
-        className="w-[165px] shrink-0 snap-start border-r border-[#142b45]/15 px-4 text-center first:pl-1 last:border-r-0"
+        className="w-[125px] shrink-0 snap-start border-r border-[#142b45]/15 px-2 text-center first:pl-1 last:border-r-0"
       >
         <div
-          className="text-3xl font-extrabold tracking-tight"
+          className="text-2xl font-extrabold tracking-tight"
           style={{ color: item.color }}
         >
           {item.value}
         </div>
 
-        <h4 className="mt-1 text-sm font-bold leading-5 text-[#142b45]">
+        <h4 className="mt-1 text-xs font-bold leading-4 text-[#142b45]">
           {item.label}
         </h4>
 
-        <p className="mt-1 text-xs leading-5 text-[#64748b]">
+        <p className="mt-1 text-[10px] leading-4 text-[#64748b]">
           {item.detail}
         </p>
       </div>
@@ -951,16 +951,16 @@ useEffect(() => {
 
         {/* DEVELOPMENT TOPICS */}
 
-        <div className="mt-5">
+        <div className="mt-2 sm:mt-5">
           {/* TOPIC HEADING AND NAVIGATION */}
 
-          <div className="mb-5 flex items-center justify-between gap-4">
+          <div className="mb-2 flex items-center justify-between gap-2 sm:mb-5 sm:gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#c9a45c]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#c9a45c] sm:text-xs sm:tracking-[0.2em]">
                 Building Tomorrow
               </p>
 
-              <h3 className="mt-2 text-xl font-bold text-white sm:text-2xl">
+              <h3 className="mt-1 text-base font-bold text-white sm:mt-2 sm:text-2xl">
                 Explore Future Development
               </h3>
             </div>
@@ -990,7 +990,7 @@ useEffect(() => {
 
           <div
             ref={thumbnailRow}
-            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5"
+            className="flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2 sm:gap-4 sm:pb-5"
             style={{ scrollbarWidth: "thin" }}
           >
             {futureTopics.map((topic) => {
@@ -1005,7 +1005,7 @@ useEffect(() => {
   setShowEndMessage(false);
 }}
                   aria-pressed={isSelected}
-                  className={`group w-[230px] shrink-0 snap-start overflow-hidden rounded-lg border-2 text-left transition duration-200 sm:w-[260px] ${
+                  className={`group w-[150px] shrink-0 snap-start overflow-hidden rounded-lg border-2 text-left transition duration-200 sm:w-[260px] ${
                     isSelected
                       ? "border-[#c9a45c] bg-[#eee6d5] shadow-md"
                       : "border-white/20 bg-white hover:border-[#a77d32]"
@@ -1042,12 +1042,12 @@ useEffect(() => {
 
                   {/* TOPIC INFORMATION */}
 
-                  <div className="p-4">
-                    <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#a77d32]">
+                  <div className="p-2 sm:p-4">
+                    <p className="mb-1 text-[9px] font-bold uppercase tracking-wider text-[#a77d32] sm:mb-2 sm:text-[10px]">
                       {topic.category}
                     </p>
 
-                    <h4 className="min-h-[48px] text-sm font-bold leading-6 text-[#142b45]">
+                    <h4 className="min-h-0 text-xs font-bold leading-4 text-[#142b45] sm:min-h-[48px] sm:text-sm sm:leading-6">
                       {topic.title}
                     </h4>
                   </div>
@@ -1058,9 +1058,9 @@ useEffect(() => {
           </div>
 
           
-          <p className="mt-1 text-xs text-white/70">
+          <p className="mt-1 text-[10px] text-white/70 sm:text-xs">
             Select a development topic to feature it above. Swipe
-            horizontally on mobile to explore.
+            horizontally to explore.
           </p>
         </div>
       </div>
@@ -1068,8 +1068,7 @@ useEffect(() => {
 
     {/* WHITE SEPARATION ABOVE FOOTER */}
 
-    <div className="relative left-1/2 mt-20 h-16 w-screen -translate-x-1/2 bg-white" />
+    <div className="relative left-1/2 mt-8 h-8 w-screen -translate-x-1/2 bg-white sm:mt-20 sm:h-16" />
   </section>
   );
 }
-

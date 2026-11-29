@@ -37,9 +37,9 @@ type Metric = {
 // ============================================================
 
 const FONT_STYLES = {
-  sectionEyebrow: "font-sans text-sm font-bold tracking-[0.25em]",
-  sectionTitle: "font-sans text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl",
-  sectionDescription: "font-sans text-base leading-7 sm:text-lg",
+  sectionEyebrow: "font-sans text-xs font-bold tracking-[0.2em] sm:text-sm sm:tracking-[0.25em]",
+  sectionTitle: "font-sans text-2xl font-extrabold leading-tight sm:text-4xl lg:text-5xl",
+  sectionDescription: "font-sans text-xs leading-5 sm:text-lg sm:leading-7",
 
   documentaryTitle: "font-sans text-base font-extrabold uppercase tracking-wide sm:text-lg lg:text-xl",
 
@@ -50,14 +50,14 @@ const FONT_STYLES = {
   metricsEyebrow: "font-sans text-xs font-bold uppercase tracking-[0.2em]",
   metricsTitle: "font-sans text-lg font-bold sm:text-xl",
 
-  metricValue: "font-sans break-words text-2xl font-extrabold tracking-tight sm:text-3xl",
-metricLabel: "font-sans mt-1 text-sm font-bold leading-5",
-metricDetail: "font-sans mt-1 text-xs leading-5",
-metricSource: "font-sans mt-1 inline-block text-[10px] font-semibold uppercase tracking-wide",
+  metricValue: "font-sans break-words text-xl font-extrabold tracking-tight sm:text-3xl",
+  metricLabel: "font-sans mt-1 text-xs font-bold leading-4 sm:text-sm sm:leading-5",
+  metricDetail: "font-sans mt-1 text-[10px] leading-4 sm:text-xs sm:leading-5",
+  metricSource: "font-sans mt-1 inline-block text-[9px] font-semibold uppercase tracking-wide sm:text-[10px]",
 
   libraryEyebrow: "font-sans text-xs font-bold uppercase tracking-[0.2em]",
   libraryTitle: "font-sans mt-2 text-xl font-bold sm:text-2xl",
-  thumbnailTitle: "font-sans min-h-[48px] text-sm font-bold leading-6",
+  thumbnailTitle: "font-sans min-h-0 text-xs font-bold leading-4 sm:min-h-[48px] sm:text-sm sm:leading-6",
 };
 
 // Font family examples:
@@ -765,30 +765,30 @@ export default function NationalStruggle() {
   return (
     <section
       id="national-struggle"
-      className="w-full bg-[#142b45] px-5 pt-20 pb-0 text-white sm:px-8 lg:pt-28 lg:pb-0"
+      className="w-full bg-[#142b45] px-3 pt-6 pb-0 text-white sm:px-8 sm:pt-20 sm:pb-0 lg:pt-28 lg:pb-0"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* SECTION INTRODUCTION */}
 
-<div className="relative left-1/2 mb-8 w-screen -translate-x-1/2 bg-white px-5 py-12 text-center sm:px-8 sm:py-14 lg:py-16">
-  <div className="mx-auto max-w-4xl text-center">
+        <div className="relative left-1/2 mb-4 w-screen -translate-x-1/2 bg-white px-3 py-5 text-center sm:mb-8 sm:px-8 sm:py-14 lg:py-16">
+          <div className="mx-auto max-w-4xl text-center">
 
-    <p className={`mb-3 text-[#a77d32] ${FONT_STYLES.sectionEyebrow}`}>
-      Eritrea Under Dictatorship
-    </p>
+            <p className={`mb-3 text-[#a77d32] ${FONT_STYLES.sectionEyebrow}`}>
+              Eritrea Under Dictatorship
+            </p>
 
-    <h2 className={`text-[#142b45] ${FONT_STYLES.sectionTitle}`}>
-      The Challenges We Must Confront
-    </h2>
+            <h2 className={`text-[#142b45] ${FONT_STYLES.sectionTitle}`}>
+              The Challenges We Must Confront
+            </h2>
 
-    <p className={`mx-auto mt-4 max-w-2xl text-[#526174] ${FONT_STYLES.sectionDescription}`}>
-      Severe social, economic, demographic, environmental and human
-      rights crises.
-    </p>
+            <p className={`mx-auto mt-4 max-w-2xl text-[#526174] ${FONT_STYLES.sectionDescription}`}>
+              Severe social, economic, demographic, environmental and human
+              rights crises.
+            </p>
 
-  </div>
-</div>
+          </div>
+        </div>
 
         {/* FEATURED DOCUMENTARY */}
 
@@ -800,13 +800,13 @@ export default function NationalStruggle() {
 
             {activeDocumentary.vimeoId ? (
               <iframe
-  key={activeDocumentary.vimeoId}
-  src={`https://player.vimeo.com/video/${activeDocumentary.vimeoId}?autoplay=0&muted=0&loop=1&controls=1&title=0&byline=0&portrait=0&playsinline=1`}
-  title={`ANM Documentary — ${activeDocumentary.title}`}
-  className="absolute inset-0 h-full w-full"
-  allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-  allowFullScreen
-/>
+                key={activeDocumentary.vimeoId}
+                src={`https://player.vimeo.com/video/${activeDocumentary.vimeoId}?autoplay=0&muted=0&loop=1&controls=1&title=0&byline=0&portrait=0&playsinline=1`}
+                title={`ANM Documentary — ${activeDocumentary.title}`}
+                className="absolute inset-0 h-full w-full"
+                allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+                allowFullScreen
+              />
             ) : activeDocumentary.videoUrl ? (
               <video
                 key={activeDocumentary.id}
@@ -878,178 +878,176 @@ export default function NationalStruggle() {
 
           {/* DOCUMENTARY HEADING AND LEGACY */}
 
-<div className="flex flex-col gap-4 border-b border-[#142b45]/15 bg-white px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <div className="flex flex-col gap-2 border-b border-[#142b45]/15 bg-white px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8 sm:py-6">
             {/* LEFT */}
 
             <h3 className={`text-center text-[#142b45] sm:text-left ${FONT_STYLES.documentaryTitle}`}>
-  <span className="text-[#a77d32]">
-    {activeDocumentary.category}
-  </span>
+              <span className="text-[#a77d32]">
+                {activeDocumentary.category}
+              </span>
 
-  <span className="mx-2 text-[#142b45]/40">–</span>
+              <span className="mx-2 text-[#142b45]/40">–</span>
 
-  <span>{activeDocumentary.title}</span>
-</h3>
+              <span>{activeDocumentary.title}</span>
+            </h3>
 
             {/* RIGHT */}
 
             <div className="shrink-0 text-center sm:text-right">
 
-  <div className="flex flex-wrap items-center justify-center gap-x-3 sm:justify-end">
+              <div className="flex flex-wrap items-center justify-center gap-x-3 sm:justify-end">
 
-    <span className={`text-[#a77d32] ${FONT_STYLES.legacyLabel}`}>
-      The Dictator's Legacy
-    </span>
+                <span className={`text-[#a77d32] ${FONT_STYLES.legacyLabel}`}>
+                  The Dictator's Legacy
+                </span>
 
-    <span className={`text-[#526174] ${FONT_STYLES.legacyDate}`}>
-      Eritrea 1991–2026
-    </span>
+                <span className={`text-[#526174] ${FONT_STYLES.legacyDate}`}>
+                  Eritrea 1991–2026
+                </span>
 
-  </div>
+              </div>
 
-  <h3 className={`mt-1 text-[#142b45] ${FONT_STYLES.legacyTitle}`}>
-    35 Years of Destruction
-  </h3>
+              <h3 className={`mt-1 text-[#142b45] ${FONT_STYLES.legacyTitle}`}>
+                35 Years of Destruction
+              </h3>
 
-</div>
+            </div>
 
           </div>
 
           {/* TOPIC-SPECIFIC INDICATORS */}
 
-          <div className="bg-white px-5 py-5 sm:px-8 sm:py-6">
+          <div className="bg-white px-3 py-3 sm:px-8 sm:py-6">
 
-            
-            
-{/* MOBILE: HORIZONTAL INDICATOR SLIDER */}
-<div
-  className="-mx-5 flex snap-x snap-mandatory gap-0 overflow-x-auto px-5 pb-3 sm:hidden"
-  style={{ scrollbarWidth: "thin" }}
->
-  {activeMetrics.map((item) => (
-    <div
-      key={`${activeDocumentary.id}-${item.label}`}
-      className="w-[190px] shrink-0 snap-start border-r border-[#142b45]/15 px-4 text-center first:pl-1 last:border-r-0"
-    >
-      <div
-        className={FONT_STYLES.metricValue}
-        style={{ color: item.color }}
-      >
-        {item.value}
-      </div>
+            {/* MOBILE: HORIZONTAL INDICATOR SLIDER */}
 
-      <h5 className={`text-[#142b45] ${FONT_STYLES.metricLabel}`}>
-        {item.label}
-      </h5>
+            <div
+              className="-mx-3 flex snap-x snap-mandatory gap-0 overflow-x-auto px-3 pb-2 sm:hidden"
+              style={{ scrollbarWidth: "thin" }}
+            >
+              {activeMetrics.map((item) => (
+                <div
+                  key={`${activeDocumentary.id}-${item.label}`}
+                  className="w-[145px] shrink-0 snap-start border-r border-[#142b45]/15 px-2 text-center first:pl-1 last:border-r-0"
+                >
+                  <div
+                    className={FONT_STYLES.metricValue}
+                    style={{ color: item.color }}
+                  >
+                    {item.value}
+                  </div>
 
-      <p className={`text-[#526174] ${FONT_STYLES.metricDetail}`}>
-        {item.detail}
-      </p>
+                  <h5 className={`text-[#142b45] ${FONT_STYLES.metricLabel}`}>
+                    {item.label}
+                  </h5>
 
-      <div className="mt-1">
-        {item.status === "historical" && (
-          <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
-            Historical
-          </span>
-        )}
+                  <p className={`text-[#526174] ${FONT_STYLES.metricDetail}`}>
+                    {item.detail}
+                  </p>
 
-        {item.status === "illustrative" && (
-          <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-gray-500">
-            Research gap
-          </span>
-        )}
-      </div>
+                  <div className="mt-1">
+                    {item.status === "historical" && (
+                      <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
+                        Historical
+                      </span>
+                    )}
 
-      {item.source ? (
-        <a
-          href={item.source.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={item.source.label}
-          className={`text-[#a77d32] transition hover:text-[#142b45] ${FONT_STYLES.metricSource}`}
-        >
-          Source · {item.source.year} ↗
-        </a>
-      ) : (
-        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500">
-          Further research required
-        </p>
-      )}
-    </div>
-  ))}
-</div>
+                    {item.status === "illustrative" && (
+                      <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-gray-500">
+                        Research gap
+                      </span>
+                    )}
+                  </div>
 
-{/* TABLET AND DESKTOP: ORIGINAL GRID */}
-<div className="hidden grid-cols-3 gap-y-3 sm:grid lg:grid-cols-6">
-  {activeMetrics.map((item, index) => (
-    <div
-      key={`${activeDocumentary.id}-${item.label}`}
-      className={[
-        "min-w-0 px-3 text-center sm:px-4",
-        index % 3 !== 0
-          ? "border-l border-[#142b45]/15"
-          : "",
-        index >= 3
-          ? "border-t border-[#142b45]/15 pt-3 sm:border-t-0 sm:pt-0"
-          : "",
-        "lg:border-l lg:border-[#142b45]/15 lg:pt-0",
-        index === 0 || index === 3
-          ? "lg:border-l-0"
-          : "",
-      ].join(" ")}
-    >
-      <div
-        className={FONT_STYLES.metricValue}
-        style={{ color: item.color }}
-      >
-        {item.value}
-      </div>
+                  {item.source ? (
+                    <a
+                      href={item.source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={item.source.label}
+                      className={`text-[#a77d32] transition hover:text-[#142b45] ${FONT_STYLES.metricSource}`}
+                    >
+                      Source · {item.source.year} ↗
+                    </a>
+                  ) : (
+                    <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500">
+                      Further research required
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
 
-      <h5 className={`text-[#142b45] ${FONT_STYLES.metricLabel}`}>
-        {item.label}
-      </h5>
+            {/* TABLET AND DESKTOP: ORIGINAL GRID */}
 
-      <p className={`text-[#526174] ${FONT_STYLES.metricDetail}`}>
-        {item.detail}
-      </p>
+            <div className="hidden grid-cols-3 gap-y-3 sm:grid lg:grid-cols-6">
+              {activeMetrics.map((item, index) => (
+                <div
+                  key={`${activeDocumentary.id}-${item.label}`}
+                  className={[
+                    "min-w-0 px-3 text-center sm:px-4",
+                    index % 3 !== 0
+                      ? "border-l border-[#142b45]/15"
+                      : "",
+                    index >= 3
+                      ? "border-t border-[#142b45]/15 pt-3 sm:border-t-0 sm:pt-0"
+                      : "",
+                    "lg:border-l lg:border-[#142b45]/15 lg:pt-0",
+                    index === 0 || index === 3
+                      ? "lg:border-l-0"
+                      : "",
+                  ].join(" ")}
+                >
+                  <div
+                    className={FONT_STYLES.metricValue}
+                    style={{ color: item.color }}
+                  >
+                    {item.value}
+                  </div>
 
-      <div className="mt-1">
-        {item.status === "historical" && (
-          <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
-            Historical
-          </span>
-        )}
+                  <h5 className={`text-[#142b45] ${FONT_STYLES.metricLabel}`}>
+                    {item.label}
+                  </h5>
 
-        {item.status === "illustrative" && (
-          <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-gray-500">
-            Research gap
-          </span>
-        )}
-      </div>
+                  <p className={`text-[#526174] ${FONT_STYLES.metricDetail}`}>
+                    {item.detail}
+                  </p>
 
-      {item.source ? (
-        <a
-          href={item.source.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={item.source.label}
-          className={`text-[#a77d32] transition hover:text-[#142b45] ${FONT_STYLES.metricSource}`}
-        >
-          Source · {item.source.year} ↗
-        </a>
-      ) : (
-        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500">
-          Further research required
-        </p>
-      )}
-    </div>
-  ))}
-</div>
+                  <div className="mt-1">
+                    {item.status === "historical" && (
+                      <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
+                        Historical
+                      </span>
+                    )}
 
+                    {item.status === "illustrative" && (
+                      <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-gray-500">
+                        Research gap
+                      </span>
+                    )}
+                  </div>
+
+                  {item.source ? (
+                    <a
+                      href={item.source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={item.source.label}
+                      className={`text-[#a77d32] transition hover:text-[#142b45] ${FONT_STYLES.metricSource}`}
+                    >
+                      Source · {item.source.year} ↗
+                    </a>
+                  ) : (
+                    <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500">
+                      Further research required
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
 
             {/* RESEARCH NOTE */}
 
-            
           </div>
 
           {/* OPTIONAL SUPPORTING SOURCE */}
@@ -1071,11 +1069,11 @@ export default function NationalStruggle() {
 
         {/* DOCUMENTARY LIBRARY */}
 
-        <div className="mt-5">
+        <div className="mt-2 sm:mt-5">
 
           {/* LIBRARY HEADING */}
 
-          <div className="mb-5 flex items-center justify-between gap-4">
+          <div className="mb-2 flex items-center justify-between gap-2 sm:mb-5 sm:gap-4">
 
             <div>
 
@@ -1084,8 +1082,8 @@ export default function NationalStruggle() {
               </p>
 
               <h3 className={`text-white ${FONT_STYLES.libraryTitle}`}>
-  Documentary Topics
-</h3>
+                Documentary Topics
+              </h3>
 
             </div>
 
@@ -1119,7 +1117,7 @@ export default function NationalStruggle() {
 
           <div
             ref={thumbnailRow}
-            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5"
+            className="flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2 sm:gap-4 sm:pb-5"
             style={{ scrollbarWidth: "thin" }}
           >
 
@@ -1134,11 +1132,11 @@ export default function NationalStruggle() {
                   type="button"
                   onClick={() => setSelectedId(documentary.id)}
                   aria-pressed={isSelected}
-                  className={`group w-[230px] shrink-0 snap-start overflow-hidden rounded-lg border-2 text-left transition duration-200 sm:w-[260px] ${
-  isSelected
-    ? "border-[#c9a45c] bg-white"
-    : "border-white/20 bg-white hover:border-[#c9a45c]"
-}`}
+                  className={`group w-[150px] shrink-0 snap-start overflow-hidden rounded-lg border-2 text-left transition duration-200 sm:w-[260px] ${
+                    isSelected
+                      ? "border-[#c9a45c] bg-white"
+                      : "border-white/20 bg-white hover:border-[#c9a45c]"
+                  }`}
                 >
 
                   {/* THUMBNAIL IMAGE */}
@@ -1174,17 +1172,16 @@ export default function NationalStruggle() {
 
                   {/* THUMBNAIL INFORMATION */}
 
-                  <div className="p-4">
+                  <div className="p-2 sm:p-4">
 
-                    <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#a77d32]">
-  {documentary.category}
-</p>
+                    <p className="mb-1 text-[9px] font-bold uppercase tracking-wider text-[#a77d32] sm:mb-2 sm:text-[10px]">
+                      {documentary.category}
+                    </p>
 
                     <h4 className={`text-[#142b45] ${FONT_STYLES.thumbnailTitle}`}>
-  {documentary.title}
-</h4>
+                      {documentary.title}
+                    </h4>
 
-                    
                   </div>
 
                 </button>
@@ -1195,7 +1192,7 @@ export default function NationalStruggle() {
 
           </div>
 
-          <p className="mt-1 text-xs text-[#64748b]">
+          <p className="mt-1 text-[10px] text-[#64748b] sm:text-xs">
             Select a topic to feature it above. Swipe horizontally on mobile
             to explore the library.
           </p>
