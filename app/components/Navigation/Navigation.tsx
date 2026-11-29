@@ -38,7 +38,7 @@ const menus: NavigationMenu[] = [
     items: [],
   },
   {
-    title: "Policy Framework",
+    title: "National Priorities",
     titleTi: "ሃገራዊ ሕቶ",
     href: "/national-question",
     items: [],

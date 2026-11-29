@@ -189,49 +189,68 @@ const priorityCards = [
   {
     color: "#173f63",
     lightColor: "#4b82a8",
-    title: "RECLAIM OUR DIGNITY",
-    message:
-      "Restore our national dignity, protect our identity and secure the right of the Tigrinya people to determine their future.",
-    action: "RECLAIM OUR FUTURE",
+    frontTitle: "OUR LAND. OUR IDENTITY. OUR RIGHT.",
+    frontMessage:
+      "The Tigrinya are Eritrea’s only indigenous and overwhelming majority nation: highly homogeneous, without tribal or clan structures, with over 3,000 years of Orit/Torah civilisation, the Gee'z language, and more than 400 years of written law. Only the Tigrinya nation has the right to self-determination in Eritrea.",
+    highlightTitle:
+      "MAKE ERITREA THE OFFICIAL NATION-STATE OF THE TIGRINYA NATION.",
+    highlightMessage:
+      "Recognise the de facto reality. Establish it through official national recognition.",
+    action: "RECLAIM OUR DIGNITY",
   },
   {
     color: "#205b70",
     lightColor: "#5795a8",
-    title: "DEFEND MINORITY RIGHTS",
-    message:
-      "Protect equality, freedom, cultural identity and the fundamental rights of every minority community.",
-    action: "STAND FOR EQUAL RIGHTS",
+    frontTitle: "EQUALITY. IDENTITY. PROTECTION.",
+    frontMessage:
+      "Protect the cultural identity, religious freedom, property, language and fundamental rights of every minority community.",
+    highlightTitle: "GUARANTEE THE RIGHTS OF EVERY MINORITY.",
+    highlightMessage:
+      "Establish constitutional protections, equal citizenship and independent institutions to safeguard minority communities.",
+    action: "PROTECT EQUAL RIGHTS",
   },
   {
     color: "#72502f",
     lightColor: "#b18a54",
-    title: "HONOUR OUR SACRIFICES",
-    message:
-      "Recognise veterans, wounded people and families of martyrs through dignity, healthcare and lasting social protection.",
+    frontTitle: "SACRIFICE MUST NEVER BE FORGOTTEN.",
+    frontMessage:
+      "Honour veterans, wounded fighters and martyrs’ families. Address decades of unpaid national service, lost livelihoods and the absence of social protection.",
+    highlightTitle: "RECOGNITION. COMPENSATION. RESTITUTION.",
+    highlightMessage:
+      "Provide fair compensation, healthcare, pensions and lasting support to those who sacrificed and their families.",
     action: "HONOUR THEIR SACRIFICE",
   },
   {
     color: "#28634f",
     lightColor: "#65a184",
-    title: "PROTECT OUR LAND",
-    message:
-      "Safeguard our land, water and natural resources while building a sustainable environment for future generations.",
+    frontTitle: "OUR LAND. OUR WATER. OUR FUTURE.",
+    frontMessage:
+      "Restore degraded land, protect water resources, reverse deforestation and safeguard Eritrea’s natural heritage.",
+    highlightTitle: "RESTORE THE LAND. PROTECT OUR FUTURE.",
+    highlightMessage:
+      "Build sustainable agriculture, restore ecosystems and manage natural resources responsibly.",
     action: "SECURE OUR ENVIRONMENT",
   },
   {
     color: "#705a2d",
     lightColor: "#b49a52",
-    title: "END POVERTY. BUILD PROSPERITY.",
-    message:
-      "Create economic opportunity through productive industries, agriculture, investment, education and meaningful employment.",
+    frontTitle: "END POVERTY. UNLOCK PROSPERITY.",
+    frontMessage:
+      "End abject poverty through productive industries, modern agriculture, investment, infrastructure, education and decent employment.",
+    highlightTitle: "BUILD A PRODUCTIVE, PROSPEROUS ECONOMY.",
+    highlightMessage:
+      "Create jobs, attract investment, expand opportunity and enable every citizen to participate in economic life.",
     action: "BUILD ECONOMIC OPPORTUNITY",
   },
   {
     color: "#51436f",
     lightColor: "#8878ad",
-    title: "SHAPE OUR REGIONAL FUTURE",
-    message:
-      "Develop an independent international strategy that protects our interests and builds constructive regional and global partnerships.",
+    frontTitle: "END ISOLATION. ENGAGE THE WORLD.",
+    frontMessage:
+      "Restore Eritrea’s international standing, strengthen regional relations and pursue constructive global partnerships.",
+    highlightTitle: "RECONNECT ERITREA WITH THE WORLD.",
+    highlightMessage:
+      "Pursue independent diplomacy, regional cooperation, international trade and strategic partnerships.",
     action: "DEFINE OUR GLOBAL ROLE",
   },
 ];
@@ -295,13 +314,13 @@ export default function NationalQuestionPage() {
           </p>
 
           <h1 className="max-w-4xl text-4xl font-extrabold leading-tight md:text-6xl">
-            Our Policy Framework
+            Our National Priorities
           </h1>
 
           <div className="mt-8 h-1 w-20 bg-[#c9a45c]" />
 
           <p className="mt-8 max-w-3xl text-lg leading-9 text-white/75 md:text-xl">
-            A framework for dignity and a prosperous future.
+            Justice, Dignity and Prosperity for Our Nation.
           </p>
         </div>
       </section>
@@ -312,20 +331,23 @@ export default function NationalQuestionPage() {
           <div className="relative left-1/2 mb-12 w-screen -translate-x-1/2 bg-white px-7 py-6 text-center md:px-16 md:py-7">
             <div className="mx-auto max-w-5xl">
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#a77d32]">
-                Our Most Pressing Issues
+                Our Most Pressing National Challenges
               </p>
 
               <h2 className="mx-auto mt-2 max-w-3xl text-2xl font-extrabold leading-tight text-[#142b45] md:text-4xl">
-                Defining the priorities that will shape our future.
+                Confronting Injustice. Ending Poverty. Restoring Dignity.
               </h2>
 
               <div className="mx-auto mt-4 h-1 w-16 bg-[#c9a45c]" />
 
               <p className="mx-auto mt-4 max-w-4xl text-sm leading-7 text-[#596779] md:text-base">
-                The ANM&apos;s policy framework addresses the most important
-                issues facing the Tigrinya people. These priorities establish
-                our direction for political, social and economic development,
-                as well as international affairs.
+                ANM's six national priorities address establishing Eritrea as
+                the official nation-state of the Tigrinya nation, ending
+                abject poverty, securing compensation and restitution for
+                veterans, martyrs' families and decades of unpaid national
+                service, protecting minority rights, restoring the environment,
+                and ending Eritrea's isolation through constructive regional
+                and global engagement.
               </p>
             </div>
           </div>
@@ -372,11 +394,11 @@ export default function NationalQuestionPage() {
                     </span>
 
                     <h4 className="mt-6 text-xl font-extrabold leading-7 text-[#142b45]">
-                      {card.title}
+                      {card.frontTitle}
                     </h4>
 
                     <p className="mt-5 text-sm leading-8 text-[#657287] md:text-base">
-                      {card.message}
+                      {card.frontMessage}
                     </p>
 
                     <span className="mt-auto inline-flex items-center gap-2 pt-9 text-xs font-extrabold uppercase tracking-[0.12em] text-[#a77d32]">
@@ -421,11 +443,11 @@ export default function NationalQuestionPage() {
                     <div className="mb-7 mt-6 h-[2px] w-14 bg-white/80" />
 
                     <h4 className="text-3xl font-extrabold leading-tight text-white md:text-4xl">
-                      {card.title}
+                      {card.highlightTitle}
                     </h4>
 
                     <p className="mt-7 text-base leading-8 text-white/90">
-                      {card.message}
+                      {card.highlightMessage}
                     </p>
 
                     <span className="mt-10 text-xs font-extrabold uppercase leading-6 tracking-[0.12em] text-white">

@@ -743,7 +743,7 @@ useEffect(() => {
 
             <h2 className="w-full text-center text-2xl font-extrabold leading-tight text-[#142b45] sm:text-4xl lg:text-5xl">
               <span className="block">
-                Strong Institutions · Prosperity
+                Strong Institutions · Prosperity.
               </span>
 
               <span className="block">

@@ -894,13 +894,10 @@ export default function NationalStruggle() {
               <div className="flex flex-wrap items-center justify-center gap-x-3 sm:justify-end">
 
                 <span className={`text-[#a77d32] ${FONT_STYLES.legacyLabel}`}>
-                  The Dictator's Legacy
-                </span>
+  The Dictator's Legacy — Eritrea 1991–2026
+</span>
 
-                <span className={`text-[#526174] ${FONT_STYLES.legacyDate}`}>
-                  Eritrea 1991–2026
-                </span>
-
+               
               </div>
 
               <h3 className={`mt-1 text-[#142b45] ${FONT_STYLES.legacyTitle}`}>
