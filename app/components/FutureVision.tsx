@@ -883,48 +883,71 @@ useEffect(() => {
             </div>
           </div>
 
-          {/* NATIONAL VISION TARGETS FOR ALL SECTIONS */}
+         
+{/* NATIONAL VISION TARGETS FOR ALL SECTIONS */}
 
-          <div className="p-5 sm:p-8">
-            <div className="grid grid-cols-2 gap-y-3 sm:grid-cols-4">
-              {activeTargets.map((item, index) => (
-                <div
-                  key={item.label}
-                  className={[
-                    "min-w-0 px-3 text-center sm:px-5",
-                    index % 2 !== 0
-                      ? "border-l border-[#142b45]/15"
-                      : "",
-                    index >= 2
-                      ? "border-t border-[#142b45]/15 pt-3 sm:border-t-0 sm:pt-0"
-                      : "",
-                    index >= 4
-                      ? "sm:border-t sm:border-[#142b45]/15 sm:pt-3"
-                      : "",
-                    index % 4 !== 0
-                      ? "sm:border-l sm:border-[#142b45]/15"
-                      : "",
-                  ].join(" ")}
-                >
-                  <div
-                    className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
-                    style={{ color: item.color }}
-                  >
-                    {item.value}
-                  </div>
-
-                  <h4 className="mt-1 text-sm font-bold leading-5 text-[#142b45] sm:text-base">
-                    {item.label}
-                  </h4>
-
-                  <p className="mt-1 text-xs leading-5 text-[#64748b]">
-                    {item.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
+<div className="p-5 sm:p-8">
+  {/* Mobile: horizontal swipeable data */}
+  <div
+    className="-mx-5 flex snap-x snap-mandatory gap-0 overflow-x-auto px-5 pb-3 sm:hidden"
+    style={{ scrollbarWidth: "thin" }}
+  >
+    {activeTargets.map((item) => (
+      <div
+        key={item.label}
+        className="w-[165px] shrink-0 snap-start border-r border-[#142b45]/15 px-4 text-center first:pl-1 last:border-r-0"
+      >
+        <div
+          className="text-3xl font-extrabold tracking-tight"
+          style={{ color: item.color }}
+        >
+          {item.value}
         </div>
+
+        <h4 className="mt-1 text-sm font-bold leading-5 text-[#142b45]">
+          {item.label}
+        </h4>
+
+        <p className="mt-1 text-xs leading-5 text-[#64748b]">
+          {item.detail}
+        </p>
+      </div>
+    ))}
+  </div>
+
+  {/* Desktop: retain the four-column layout */}
+  <div className="hidden grid-cols-4 gap-y-3 sm:grid">
+    {activeTargets.map((item, index) => (
+      <div
+        key={item.label}
+        className={[
+          "min-w-0 px-3 text-center sm:px-5",
+          index % 4 !== 0
+            ? "border-l border-[#142b45]/15"
+            : "",
+          index >= 4
+            ? "border-t border-[#142b45]/15 pt-3"
+            : "",
+        ].join(" ")}
+      >
+        <div
+          className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
+          style={{ color: item.color }}
+        >
+          {item.value}
+        </div>
+
+        <h4 className="mt-1 text-sm font-bold leading-5 text-[#142b45] sm:text-base">
+          {item.label}
+        </h4>
+
+        <p className="mt-1 text-xs leading-5 text-[#64748b]">
+          {item.detail}
+        </p>
+      </div>
+    ))}
+  </div>
+</div>
 
         {/* DEVELOPMENT TOPICS */}
 
@@ -1028,21 +1051,25 @@ useEffect(() => {
                       {topic.title}
                     </h4>
                   </div>
+                
                 </button>
               );
             })}
           </div>
 
+          
           <p className="mt-1 text-xs text-white/70">
             Select a development topic to feature it above. Swipe
             horizontally on mobile to explore.
           </p>
         </div>
       </div>
+    </div>
 
-      {/* WHITE SEPARATION ABOVE FOOTER */}
+    {/* WHITE SEPARATION ABOVE FOOTER */}
 
-      <div className="relative left-1/2 mt-20 h-16 w-screen -translate-x-1/2 bg-white" />
-    </section>
+    <div className="relative left-1/2 mt-20 h-16 w-screen -translate-x-1/2 bg-white" />
+  </section>
   );
 }
+

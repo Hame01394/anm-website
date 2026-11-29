@@ -920,95 +920,132 @@ export default function NationalStruggle() {
           <div className="bg-white px-5 py-5 sm:px-8 sm:py-6">
 
             
-            {/* SIX-CARD GRID */}
+            
+{/* MOBILE: HORIZONTAL INDICATOR SLIDER */}
+<div
+  className="-mx-5 flex snap-x snap-mandatory gap-0 overflow-x-auto px-5 pb-3 sm:hidden"
+  style={{ scrollbarWidth: "thin" }}
+>
+  {activeMetrics.map((item) => (
+    <div
+      key={`${activeDocumentary.id}-${item.label}`}
+      className="w-[190px] shrink-0 snap-start border-r border-[#142b45]/15 px-4 text-center first:pl-1 last:border-r-0"
+    >
+      <div
+        className={FONT_STYLES.metricValue}
+        style={{ color: item.color }}
+      >
+        {item.value}
+      </div>
 
-            <div className="grid grid-cols-2 gap-y-3 sm:grid-cols-3 lg:grid-cols-6">
+      <h5 className={`text-[#142b45] ${FONT_STYLES.metricLabel}`}>
+        {item.label}
+      </h5>
 
-              {activeMetrics.map((item, index) => (
+      <p className={`text-[#526174] ${FONT_STYLES.metricDetail}`}>
+        {item.detail}
+      </p>
 
-                <div
-                  key={`${activeDocumentary.id}-${item.label}`}
-                  className={`min-w-0 px-3 text-center sm:px-4 ${
-                    index % 3 !== 0
-                      ? "sm:border-l sm:border-[#142b45]/15"
-                      : ""
-                  } ${
-                    index % 2 !== 0
-                      ? "border-l border-[#142b45]/15 sm:border-l"
-                      : ""
-                  } ${
-                    index >= 3
-  ? "border-t 6 pt-3 sm:border-t-0 sm:pt-0"
-  : ""
-                  } lg:border-l lg:border-[#142b45]/15 lg:pt-0 ${
-                    index === 0 || index === 3
-                      ? "lg:border-l-0"
-                      : ""
-                  }`}
-                >
+      <div className="mt-1">
+        {item.status === "historical" && (
+          <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
+            Historical
+          </span>
+        )}
 
-                  {/* VALUE */}
+        {item.status === "illustrative" && (
+          <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-gray-500">
+            Research gap
+          </span>
+        )}
+      </div>
 
-                  <div
-                    className={FONT_STYLES.metricValue}
-                    style={{ color: item.color }}
-                  >
-                    {item.value}
-                  </div>
+      {item.source ? (
+        <a
+          href={item.source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={item.source.label}
+          className={`text-[#a77d32] transition hover:text-[#142b45] ${FONT_STYLES.metricSource}`}
+        >
+          Source · {item.source.year} ↗
+        </a>
+      ) : (
+        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500">
+          Further research required
+        </p>
+      )}
+    </div>
+  ))}
+</div>
 
-                  {/* LABEL */}
+{/* TABLET AND DESKTOP: ORIGINAL GRID */}
+<div className="hidden grid-cols-3 gap-y-3 sm:grid lg:grid-cols-6">
+  {activeMetrics.map((item, index) => (
+    <div
+      key={`${activeDocumentary.id}-${item.label}`}
+      className={[
+        "min-w-0 px-3 text-center sm:px-4",
+        index % 3 !== 0
+          ? "border-l border-[#142b45]/15"
+          : "",
+        index >= 3
+          ? "border-t border-[#142b45]/15 pt-3 sm:border-t-0 sm:pt-0"
+          : "",
+        "lg:border-l lg:border-[#142b45]/15 lg:pt-0",
+        index === 0 || index === 3
+          ? "lg:border-l-0"
+          : "",
+      ].join(" ")}
+    >
+      <div
+        className={FONT_STYLES.metricValue}
+        style={{ color: item.color }}
+      >
+        {item.value}
+      </div>
 
-                  <h5 className={`text-[#142b45] ${FONT_STYLES.metricLabel}`}>
-  {item.label}
-</h5>
+      <h5 className={`text-[#142b45] ${FONT_STYLES.metricLabel}`}>
+        {item.label}
+      </h5>
 
-                  {/* DESCRIPTION */}
+      <p className={`text-[#526174] ${FONT_STYLES.metricDetail}`}>
+        {item.detail}
+      </p>
 
-                  <p className={`text-[#526174] ${FONT_STYLES.metricDetail}`}>
-  {item.detail}
-</p>
+      <div className="mt-1">
+        {item.status === "historical" && (
+          <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
+            Historical
+          </span>
+        )}
 
-                  {/* STATUS */}
+        {item.status === "illustrative" && (
+          <span className="inline-block border border-[#142b45]/20 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-gray-500">
+            Research gap
+          </span>
+        )}
+      </div>
 
-                  <div className="mt-1">
+      {item.source ? (
+        <a
+          href={item.source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={item.source.label}
+          className={`text-[#a77d32] transition hover:text-[#142b45] ${FONT_STYLES.metricSource}`}
+        >
+          Source · {item.source.year} ↗
+        </a>
+      ) : (
+        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500">
+          Further research required
+        </p>
+      )}
+    </div>
+  ))}
+</div>
 
-                    {item.status === "historical" && (
-  <span className="inline-block border border-white/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white/70">
-    Historical
-  </span>
-)}
-
-                    {item.status === "illustrative" && (
-                      <span className="inline-block border border-white/20 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-gray-400">
-                        Research gap
-                      </span>
-                    )}
-
-                  </div>
-
-                  {/* SOURCE */}
-
-                  {item.source ? (
-                    <a
-                      href={item.source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={item.source.label}
-                      className={`text-[#c9a45c] transition hover:text-white ${FONT_STYLES.metricSource}`}
-                    >
-                      Source · {item.source.year} ↗
-                    </a>
-                  ) : (
-  <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500">
-    Further research required
-  </p>
-)}
-
-                </div>
-
-              ))}
-
-            </div>
 
             {/* RESEARCH NOTE */}
 
