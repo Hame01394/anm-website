@@ -224,10 +224,7 @@ export default function NationalStruggleTi() {
           {/* FEATURED VIDEO INFORMATION */}
           <div className="grid gap-6 p-6 text-white sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-[#c9a45c]">
-                {activeDocumentary.category}
-              </p>
-
+              
               <h3 className="text-2xl font-bold sm:text-3xl">
                 {activeDocumentary.title}
               </h3>
@@ -332,10 +329,7 @@ export default function NationalStruggleTi() {
                   </div>
 
                   <div className="p-4">
-                    <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#e6c987]">
-                      {documentary.category}
-                    </p>
-
+                    
                     <h4 className="min-h-[48px] text-sm font-bold leading-7 text-white">
                       {documentary.title}
                     </h4>

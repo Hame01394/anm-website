@@ -882,12 +882,8 @@ export default function NationalStruggle() {
             {/* LEFT */}
 
             <h3 className={`text-center text-[#142b45] sm:text-left ${FONT_STYLES.documentaryTitle}`}>
-              <span className="text-[#a77d32]">
-                {activeDocumentary.category}
-              </span>
-
-              <span className="mx-2 text-[#142b45]/40">–</span>
-
+              
+              
               <span>{activeDocumentary.title}</span>
             </h3>
 
@@ -1174,10 +1170,7 @@ export default function NationalStruggle() {
 
                   <div className="p-2 sm:p-4">
 
-                    <p className="mb-1 text-[9px] font-bold uppercase tracking-wider text-[#a77d32] sm:mb-2 sm:text-[10px]">
-                      {documentary.category}
-                    </p>
-
+                    
                     <h4 className={`text-[#142b45] ${FONT_STYLES.thumbnailTitle}`}>
                       {documentary.title}
                     </h4>
