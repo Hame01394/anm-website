@@ -73,7 +73,7 @@ const futureTopics: FutureTopic[] = [
       "Consider opportunities in modern agricultural production, irrigation, food processing, agricultural technology and rural development. Investment in skills, infrastructure and productive farming can strengthen food security and livelihoods.",
     slogan: "Productive Farms. Food Security. Prosperous Communities.",
     videoUrl: "",
-    vimeoId: "1249786858",
+    vimeoId: "1252348573",
     poster: "/images/agriculture-1.jpg",
     subtitleUrl: "",
   },
@@ -132,14 +132,14 @@ const futureTopics: FutureTopic[] = [
   {
     id: "institutional-modernization",
     number: "09",
-    title: "Institutional Modernization",
+    title: "Trustworthy Institutions",
     category: "GOVERNANCE & PUBLIC SERVICE",
     description:
       "Explore professional public administration, independent institutions, modern public services and accountable governance. Effective institutions operating under constitutional law can provide continuity, protect rights and serve the public.",
     slogan: "Strong Institutions. Equal Justice. Accountable Government.",
     videoUrl: "",
-    vimeoId: "1249669813",
-    poster: "/images/Technology-Innovation.png",
+    vimeoId: "1252420490",
+    poster: "/images/trustworthy-institutions.jpg",
     subtitleUrl: "",
   },
 

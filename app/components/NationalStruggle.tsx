@@ -84,32 +84,11 @@ const documentaries: Documentary[] = [
     subtitleUrl: "",
     sourceUrl: "",
   },
-  {
-    id: "repression",
-    number: "02",
-    title: "Political Repression",
-    category: "CIVIL LIBERTIES",
-    videoUrl: "",
-    vimeoId: "1245387887",
-    poster: "/images/Technology-Innovation.png",
-    subtitleUrl: "",
-    sourceUrl: "",
-  },
-  {
-    id: "human-rights",
-    number: "03",
-    title: "Human Rights & Political Prisoners",
-    category: "HUMAN RIGHTS",
-    videoUrl: "",
-    vimeoId: "1245387887",
-    poster: "/images/Technology-Innovation.png",
-    subtitleUrl: "",
-    sourceUrl: "",
-  },
+
   {
     id: "economy",
     number: "04",
-    title: "Economic Hardship",
+    title: "Economic Destruction",
     category: "ECONOMIC CONDITIONS",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -117,10 +96,23 @@ const documentaries: Documentary[] = [
     subtitleUrl: "",
     sourceUrl: "",
   },
+
+    {
+    id: "Environment",
+    number: "02",
+    title: "Environmental Degradation",
+    category: "CIVIL LIBERTIES",
+    videoUrl: "",
+    vimeoId: "1245387887",
+    poster: "/images/Technology-Innovation.png",
+    subtitleUrl: "",
+    sourceUrl: "",
+  },
+
   {
     id: "migration",
     number: "05",
-    title: "Demographic Decline & Migration",
+    title: "Demographic Decline",
     category: "POPULATION & MIGRATION",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -131,7 +123,7 @@ const documentaries: Documentary[] = [
   {
     id: "national-service",
     number: "06",
-    title: "National Service & Military Institutions",
+    title: "The army & National Service",
     category: "NATIONAL SERVICE",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -142,7 +134,7 @@ const documentaries: Documentary[] = [
   {
     id: "regional-security",
     number: "07",
-    title: "Regional Security & Foreign Relations",
+    title: "Isolation & Foreign Relations",
     category: "REGIONAL AFFAIRS",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -153,7 +145,7 @@ const documentaries: Documentary[] = [
   {
     id: "accountability",
     number: "08",
-    title: "Corruption & Institutional Accountability",
+    title: "Corruption",
     category: "PUBLIC ACCOUNTABILITY",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -164,7 +156,7 @@ const documentaries: Documentary[] = [
   {
     id: "martyrs-veterans",
     number: "09",
-    title: "Martyrs & Veterans",
+    title: "Neglected Martyrs & Veterans",
     category: "HISTORY & LEGACY",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -172,6 +164,8 @@ const documentaries: Documentary[] = [
     subtitleUrl: "",
     sourceUrl: "",
   },
+
+
 ];
 
 // ============================================================
@@ -318,7 +312,7 @@ const sectionData: Record<string, Metric[]> = {
       "Ratified but never implemented.",
       "#dfaa64",
       SOURCES.humanRightsWatch,
-      
+
     ),
   ],
 
@@ -333,7 +327,7 @@ const sectionData: Record<string, Metric[]> = {
       "Private independent newspapers were closed.",
       "#df7770",
       SOURCES.freedomHouse,
-      
+
     ),
     metric(
       "3/100",
@@ -383,7 +377,7 @@ const sectionData: Record<string, Metric[]> = {
       "Published a major investigation into human rights violations.",
       "#df7770",
       SOURCES.unCommission,
-      
+
     ),
     metric(
       "CRIMES AGAINST HUMANITY",
@@ -433,7 +427,7 @@ const sectionData: Record<string, Metric[]> = {
       "World Bank's final Doing Business 2020 ranking.",
       "#df7770",
       SOURCES.doingBusiness,
-      
+
     ),
     metric(
       "21.6/100",
@@ -441,7 +435,7 @@ const sectionData: Record<string, Metric[]> = {
       "World Bank Doing Business 2020.",
       "#c9a45c",
       SOURCES.doingBusiness,
-      
+
     ),
     metric(
       "84 DAYS",
@@ -449,7 +443,7 @@ const sectionData: Record<string, Metric[]> = {
       "World Bank 2020 estimate for starting a business in Asmara.",
       "#65a9d5",
       SOURCES.doingBusiness,
-      
+
     ),
     metric(
       "13",
@@ -457,7 +451,7 @@ const sectionData: Record<string, Metric[]> = {
       "Procedures reported by Doing Business 2020.",
       "#ad91d8",
       SOURCES.doingBusiness,
-      
+
     ),
     metric(
       "55.3%",
@@ -536,7 +530,7 @@ const sectionData: Record<string, Metric[]> = {
       "Proclamation No. 82/1995 established national service.",
       "#df7770",
       SOURCES.nationalService,
-      
+
     ),
     metric(
       "18 MONTHS",
@@ -587,7 +581,7 @@ const sectionData: Record<string, Metric[]> = {
       "A devastating interstate conflict.",
       "#df7770",
       SOURCES.unPeace,
-      
+
     ),
     metric(
       "18 JUNE 2000",
@@ -595,7 +589,7 @@ const sectionData: Record<string, Metric[]> = {
       "Agreement signed by Eritrea and Ethiopia in Algiers.",
       "#c9a45c",
       SOURCES.unPeace,
-     
+
     ),
     metric(
       "2000",
@@ -603,7 +597,7 @@ const sectionData: Record<string, Metric[]> = {
       "Agreement established the framework for ending the war.",
       "#65a9d5",
       SOURCES.unPeace,
-      
+
     ),
     metric(
       "2009",
@@ -611,7 +605,7 @@ const sectionData: Record<string, Metric[]> = {
       "Security Council Resolution 1907.",
       "#ad91d8",
       SOURCES.unSanctions,
-      
+
     ),
     metric(
       "2018",
@@ -619,7 +613,7 @@ const sectionData: Record<string, Metric[]> = {
       "Security Council Resolution 2444.",
       "#70b99a",
       SOURCES.unSanctions,
-      
+
     ),
     metric(
       "2020–2022",
@@ -627,7 +621,7 @@ const sectionData: Record<string, Metric[]> = {
       "Eritrean forces were involved in the conflict in Ethiopia.",
       "#dfaa64",
       SOURCES.humanRightsWatch,
-      
+
     ),
   ],
 
@@ -642,7 +636,7 @@ const sectionData: Record<string, Metric[]> = {
       "Transparency International CPI 2024.",
       "#df7770",
       SOURCES.transparency,
-      
+
     ),
     metric(
       "177/182",
@@ -650,7 +644,7 @@ const sectionData: Record<string, Metric[]> = {
       "Transparency International CPI 2024.",
       "#c9a45c",
       SOURCES.transparency,
-    
+
     ),
     metric(
       "1997",
@@ -658,7 +652,7 @@ const sectionData: Record<string, Metric[]> = {
       "Ratified but never implemented.",
       "#65a9d5",
       SOURCES.humanRightsWatch,
-      
+
     ),
     metric(
       "0",
@@ -680,7 +674,7 @@ const sectionData: Record<string, Metric[]> = {
       "Senior government and party officials were detained.",
       "#dfaa64",
       SOURCES.humanRightsWatch,
-     
+
     ),
   ],
 
@@ -695,7 +689,7 @@ const sectionData: Record<string, Metric[]> = {
       "The independence war culminated in 1991.",
       "#df7770",
       SOURCES.unReferendum,
-      
+
     ),
     metric(
       "1991",
@@ -703,7 +697,7 @@ const sectionData: Record<string, Metric[]> = {
       "Eritrean forces entered Asmara.",
       "#c9a45c",
       SOURCES.unReferendum,
-      
+
     ),
     metric(
       "99.8%",
@@ -711,7 +705,7 @@ const sectionData: Record<string, Metric[]> = {
       "UN-observed referendum: voters chose independence in April 1993.",
       "#65a9d5",
       SOURCES.unReferendum,
-      
+
     ),
     metric(
       "24 MAY 1993",
@@ -719,7 +713,7 @@ const sectionData: Record<string, Metric[]> = {
       "Eritrea became an independent state.",
       "#ad91d8",
       SOURCES.unReferendum,
-      
+
     ),
     metric(
       "1997",
@@ -727,7 +721,7 @@ const sectionData: Record<string, Metric[]> = {
       "The constitution was ratified but never implemented.",
       "#70b99a",
       SOURCES.humanRightsWatch,
-      
+
     ),
     metric(
       "35 YEARS",
@@ -735,7 +729,7 @@ const sectionData: Record<string, Metric[]> = {
       "1991–2026: a generation since the end of the liberation war.",
       "#dfaa64",
       SOURCES.unReferendum,
-     
+
     ),
   ],
 };
@@ -882,8 +876,8 @@ export default function NationalStruggle() {
             {/* LEFT */}
 
             <h3 className={`text-center text-[#142b45] sm:text-left ${FONT_STYLES.documentaryTitle}`}>
-              
-              
+
+
               <span>{activeDocumentary.title}</span>
             </h3>
 
@@ -897,7 +891,7 @@ export default function NationalStruggle() {
   The Dictator's Legacy — Eritrea 1991–2026
 </span>
 
-               
+
               </div>
 
               <h3 className={`mt-1 text-[#142b45] ${FONT_STYLES.legacyTitle}`}>
@@ -1167,7 +1161,7 @@ export default function NationalStruggle() {
 
                   <div className="p-2 sm:p-4">
 
-                    
+
                     <h4 className={`text-[#142b45] ${FONT_STYLES.thumbnailTitle}`}>
                       {documentary.title}
                     </h4>

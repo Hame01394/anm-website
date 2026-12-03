@@ -126,9 +126,131 @@ const sections = [
   },
 ];
 
+const genocideDimensions = [
+  {
+    id: "physical",
+    number: "01",
+    title: "Physical Destruction",
+    subtitle: "Killing, injury and bodily harm",
+    description:
+      "Document evidence and allegations of killing, serious bodily or mental harm, attacks on civilians, torture, disappearance and other forms of physical violence.",
+    topics: [
+      "Killings and deaths",
+      "Serious bodily injury",
+      "Torture and disappearance",
+      "Attacks against civilians",
+    ],
+  },
+  {
+    id: "biological",
+    number: "02",
+    title: "Biological Destruction",
+    subtitle: "Measures affecting the group's continued existence",
+    description:
+      "Examine evidence concerning measures intended to prevent births within the group, reproductive harm and the forcible transfer of children.",
+    topics: [
+      "Prevention of births",
+      "Reproductive violence",
+      "Forced separation of families",
+      "Forcible transfer of children",
+    ],
+  },
+  {
+    id: "living-conditions",
+    number: "03",
+    title: "Destruction of Living Conditions",
+    subtitle: "Conditions threatening the group's survival",
+    description:
+      "Document the deliberate infliction of conditions of life calculated to bring about the group's physical destruction, in whole or in part.",
+    topics: [
+      "Denial of food and water",
+      "Destruction of homes and livelihoods",
+      "Forced displacement into life-threatening conditions",
+      "Denial of essential healthcare",
+    ],
+  },
+  {
+    id: "psychological",
+    number: "04",
+    title: "Psychological Destruction",
+    subtitle: "Serious mental harm and lasting trauma",
+    description:
+      "Record serious mental harm, threats, intimidation, trauma and other forms of psychological abuse, distinguishing documented harm from the legal elements required to establish genocide.",
+    topics: [
+      "Serious mental harm",
+      "Threats and intimidation",
+      "Trauma affecting individuals and families",
+      "Long-term psychological consequences",
+    ],
+  },
+  {
+    id: "cultural",
+    number: "05",
+    title: "Cultural & Identity Destruction",
+    subtitle: "Language, heritage and collective identity",
+    description:
+      "Examine attacks on language, religious and cultural heritage, historical memory and institutions that sustain community identity.",
+    topics: [
+      "Language and cultural suppression",
+      "Religious and historical heritage",
+      "Destruction or appropriation of cultural sites",
+      "Attacks on collective identity",
+    ],
+  },
+  {
+    id: "institutional",
+    number: "06",
+    title: "Institutional & Social Destruction",
+    subtitle: "Community structures and social continuity",
+    description:
+      "Document the dismantling or weakening of community institutions, family and social structures, local leadership, education and systems of mutual support.",
+    topics: [
+      "Disruption of family and community structures",
+      "Suppression of local leadership",
+      "Disruption of education and social institutions",
+      "Erosion of community support networks",
+    ],
+  },
+];
+
+// CENTRAL LEGAL ELEMENT
+const intentDimension = {
+  id: "intent",
+  number: "CORE LEGAL ELEMENT",
+  title: "Genocidal Intent",
+  subtitle:
+    "The specific intent that distinguishes genocide from other international crimes.",
+  description:
+    "Genocidal intent means the specific intention to destroy, in whole or in part, a national, ethnical, racial or religious group, as such. It is the defining mental element of genocide. Its existence must be established through evidence, including statements, policies, patterns of conduct and the circumstances surrounding the alleged acts.",
+  topics: [
+    "Specific intent to destroy",
+    "Identification of a protected group",
+    "Evidence of intent",
+    "Individual criminal responsibility",
+  ],
+};
+
+const positions = [
+  { left: "50%", top: "3%" },
+  { left: "85%", top: "23%" },
+  { left: "85%", top: "73%" },
+  { left: "50%", top: "93%" },
+  { left: "15%", top: "73%" },
+  { left: "15%", top: "23%" },
+];
+
 export default function TigrinyaGenocidePage() {
   const videoSrc = "/videos/tigrinya-genocide.mp4";
+
   const [isPlaying, setIsPlaying] = useState(true);
+  const [activeDimension, setActiveDimension] = useState("physical");
+
+  const selectedDimension =
+    activeDimension === "intent"
+      ? intentDimension
+      : genocideDimensions.find(
+          (item) => item.id === activeDimension
+        ) ?? genocideDimensions[0];
 
   useEffect(() => {
     const video = document.getElementById(
@@ -137,13 +259,10 @@ export default function TigrinyaGenocidePage() {
 
     if (!video) return;
 
-    const syncPlaybackState = () => {
-      setIsPlaying(!video.paused);
-    };
+    const syncPlaybackState = () => setIsPlaying(!video.paused);
 
     video.addEventListener("play", syncPlaybackState);
     video.addEventListener("pause", syncPlaybackState);
-
     syncPlaybackState();
 
     return () => {
@@ -173,13 +292,11 @@ export default function TigrinyaGenocidePage() {
   return (
     <main className="min-h-screen bg-[#f8f5ed] text-[#142b45]">
 
-      {/* FULL-WIDTH VIDEO HERO */}
+      {/* HERO */}
       <section
         className="relative flex min-h-[75svh] w-full items-center justify-center overflow-hidden bg-[#091725] md:min-h-[85svh]"
         aria-labelledby="genocide-hero-title"
       >
-
-        {/* BACKGROUND VIDEO */}
         <video
           id="genocide-hero-video"
           className="absolute inset-0 h-full w-full object-cover"
@@ -192,16 +309,12 @@ export default function TigrinyaGenocidePage() {
           poster="/images/tigrinya-genocide-poster.jpg"
         />
 
-        {/* VIDEO OVERLAY */}
         <div className="absolute inset-0 bg-[#091725]/65" />
-
         <div className="absolute inset-0 bg-gradient-to-t from-[#091725]/80 via-transparent to-[#091725]/30" />
 
-        {/* HERO TITLE AND VIDEO CONTROL */}
         <div className="relative z-10 mx-auto max-w-5xl px-6 py-20 text-center text-white">
-
           <p className="mb-6 text-xs font-bold uppercase tracking-[0.35em] text-[#d5b46b] md:text-sm">
-            Aga'azian National Movement
+            Aga&apos;azian National Movement
           </p>
 
           <h1
@@ -213,47 +326,331 @@ export default function TigrinyaGenocidePage() {
 
           <div className="mx-auto mt-7 h-1 w-24 bg-[#c9a45c]" />
 
-          {/* PLAY / PAUSE BUTTON */}
           <button
             type="button"
             onClick={toggleVideo}
             aria-label={isPlaying ? "Pause hero video" : "Play hero video"}
             className="mt-12 inline-flex items-center gap-3 rounded-full border border-[#c9a45c] bg-[#142b45]/80 px-8 py-3.5 text-sm font-bold uppercase tracking-[0.15em] text-white shadow-lg transition duration-300 hover:bg-[#c9a45c] hover:text-[#142b45]"
           >
-            <span className="text-base" aria-hidden="true">
+            <span aria-hidden="true">
               {isPlaying ? "Ⅱ" : "▶"}
             </span>
-
-            <span>
-              {isPlaying ? "Pause Video" : "Play Video"}
-            </span>
+            {isPlaying ? "Pause Video" : "Play Video"}
           </button>
-
         </div>
-
       </section>
 
       {/* INTRODUCTION */}
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-20">
-        <div className="mx-auto max-w-4xl text-center">
+<section className="bg-white">
+  <div className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-20">
+    <div className="mx-auto max-w-4xl text-center">
+      <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#a77d32]">
+        GENOCIDE ALLEGATIONS & DOCUMENTATION
+      </p>
 
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#a77d32]">
-            Historical Record & Documentation
-          </p>
+      <h2 className="mb-5 text-2xl font-extrabold leading-tight text-[#142b45] md:text-3xl">
+        Six Dimensions of Destruction. Evidence. Accountability.
+      </h2>
 
-          <p className="text-base leading-8 text-[#42536a] md:text-lg">
-            This section brings together historical research,
-            personal testimonies, documentary records and legal
-            analysis concerning allegations of persecution,
-            displacement and serious violations affecting the
-            Tigrinya population.
-          </p>
+      <p className="text-base leading-8 text-[#42536a] md:text-lg">
+        We examine the destruction of the Tigrinya people under Isaias Afwerki&apos;s
+        rule, documenting allegations through six dimensions and examining
+        evidence of genocidal intent and the pursuit of justice.
+      </p>
+    </div>
+  </div>
+</section>
 
+      {/* CIRCULAR FRAMEWORK */}
+      <section
+        aria-labelledby="genocide-framework-title"
+        className="overflow-hidden bg-[#101f35] px-5 py-20 text-white md:px-10 md:py-24"
+      >
+        <div className="mx-auto max-w-7xl">
+
+          {/* FRAMEWORK HEADING */}
+          <div className="mb-20 text-center md:mb-24">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#d5b46b]">
+              Analytical Framework
+            </p>
+
+            <h2
+              id="genocide-framework-title"
+              className="text-3xl font-extrabold tracking-tight md:text-5xl"
+            >
+              Six Dimensions of Destruction
+            </h2>
+          </div>
+
+          {/* CIRCULAR DIAGRAM */}
+          <div className="relative mx-auto w-full max-w-[820px] pt-8 md:pt-12">
+
+            <div className="relative mx-auto aspect-square w-full max-w-[740px]">
+
+              {/* OUTER RING */}
+              <div className="absolute inset-[4%] rounded-full border border-[#c9a45c]/35" />
+
+              <div className="absolute inset-[9%] rounded-full border border-dashed border-white/20" />
+
+              {/* SVG CONNECTING LINES */}
+              <svg
+                className="pointer-events-none absolute inset-0 h-full w-full"
+                viewBox="0 0 740 740"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="370"
+                  cy="370"
+                  r="300"
+                  stroke="#c9a45c"
+                  strokeOpacity="0.35"
+                  strokeWidth="1.5"
+                />
+
+                <circle
+                  cx="370"
+                  cy="370"
+                  r="215"
+                  stroke="#c9a45c"
+                  strokeOpacity="0.2"
+                  strokeWidth="1"
+                  strokeDasharray="5 9"
+                />
+
+                {positions.map((position, index) => {
+                  const x =
+                    370 +
+                    300 * Math.cos((index * 60 - 90) * Math.PI / 180);
+
+                  const y =
+                    370 +
+                    300 * Math.sin((index * 60 - 90) * Math.PI / 180);
+
+                  return (
+                    <g key={index}>
+                      <line
+                        x1="370"
+                        y1="370"
+                        x2={x}
+                        y2={y}
+                        stroke="#c9a45c"
+                        strokeOpacity="0.28"
+                        strokeWidth="1.5"
+                      />
+
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r="5"
+                        fill="#c9a45c"
+                      />
+                    </g>
+                  );
+                })}
+              </svg>
+
+              {/* CENTRAL CIRCLE — GENOCIDAL INTENT */}
+              <button
+                type="button"
+                onClick={() => setActiveDimension("intent")}
+                aria-pressed={activeDimension === "intent"}
+                aria-label="Explore Genocidal Intent"
+                className={`absolute left-1/2 top-1/2 z-30 flex aspect-square w-[38%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[5px] p-3 transition-all duration-500 sm:w-[36%] ${
+                  activeDimension === "intent"
+                    ? "border-[#e3c47e] bg-[#c9a45c] text-[#142b45] shadow-[0_0_45px_rgba(201,164,92,0.5)]"
+                    : "border-[#e3c47e] bg-[#142b45] text-white shadow-[0_0_0_12px_rgba(201,164,92,0.13),0_0_60px_rgba(201,164,92,0.2)] hover:shadow-[0_0_0_15px_rgba(201,164,92,0.18)]"
+                }`}
+              >
+                <div className="flex h-full w-full flex-col items-center justify-center rounded-full border-2 border-[#c9a45c]/70 px-2 text-center">
+
+                  <span
+                    className={`text-[8px] font-bold uppercase tracking-[0.16em] sm:text-[10px] ${
+                      activeDimension === "intent"
+                        ? "text-[#142b45]/70"
+                        : "text-[#d5b46b]"
+                    }`}
+                  >
+                    Central Legal Element
+                  </span>
+
+                  <h3 className="mt-2 text-lg font-extrabold uppercase leading-tight sm:text-2xl md:text-3xl">
+                    Genocidal
+                    <br />
+                    Intent
+                  </h3>
+
+                  <div
+                    className={`my-2 h-1 w-9 ${
+                      activeDimension === "intent"
+                        ? "bg-[#142b45]"
+                        : "bg-[#c9a45c]"
+                    }`}
+                  />
+
+                  <p className="max-w-[150px] text-[9px] leading-4 opacity-75 sm:text-xs sm:leading-5">
+                    {activeDimension === "intent"
+                      ? "Selected"
+                      : "Explore Intent"}
+                  </p>
+                </div>
+              </button>
+
+              {/* SIX INTERACTIVE DIMENSIONS */}
+              {genocideDimensions.map((dimension, index) => {
+                const isActive = activeDimension === dimension.id;
+                const position = positions[index];
+
+                return (
+                  <button
+                    key={dimension.id}
+                    type="button"
+                    onClick={() => setActiveDimension(dimension.id)}
+                    aria-pressed={isActive}
+                    aria-label={`Explore ${dimension.title}`}
+                    style={{
+                      left: position.left,
+                      top: position.top,
+                      transform: "translate(-50%, -50%)",
+                    }}
+                    className={`group absolute z-20 flex aspect-square w-[27%] flex-col items-center justify-center rounded-full border-2 px-2 text-center transition-all duration-500 ease-out sm:w-[24%] ${
+                      isActive
+                        ? "scale-110 border-[#e3c47e] bg-[#c9a45c] text-[#142b45] shadow-[0_0_35px_rgba(201,164,92,0.4)]"
+                        : "border-white bg-white text-[#142b45] shadow-lg hover:scale-105 hover:border-[#e3c47e] hover:bg-[#f8f5ed]"
+                    }`}
+                  >
+                    <span
+                      className={`text-[10px] font-extrabold tracking-[0.15em] sm:text-xs ${
+                        isActive
+                          ? "text-[#142b45]"
+                          : "text-[#a77d32]"
+                      }`}
+                    >
+                      {dimension.number}
+                    </span>
+
+                    <span className="mt-1 text-[10px] font-extrabold leading-tight sm:text-xs md:text-sm">
+                      {dimension.title}
+                    </span>
+
+                    <span
+                      className={`mt-2 hidden text-[9px] font-bold uppercase tracking-wider sm:block ${
+                        isActive
+                          ? "text-[#142b45]/70"
+                          : "text-[#42536a]"
+                      }`}
+                    >
+                      {isActive ? "Selected" : "Explore"}
+                    </span>
+
+                    <span
+                      className={`mt-1 h-1 w-5 ${
+                        isActive
+                          ? "bg-[#142b45]"
+                          : "bg-[#c9a45c]"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* OUTER RING LABELS */}
+
+          </div>
+
+          {/* SELECTED DIMENSION */}
+          <div
+            aria-live="polite"
+            className="mx-auto mt-16 max-w-5xl border border-[#c9a45c]/35 bg-[#142b45] shadow-2xl"
+          >
+            <div className="border-b border-white/10 px-6 py-7 md:px-10">
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#d5b46b]">
+                {activeDimension === "intent"
+                  ? "Central Legal Element"
+                  : `Dimension ${selectedDimension.number}`}
+              </span>
+
+              <h3 className="mt-3 text-2xl font-extrabold md:text-3xl">
+                {selectedDimension.title}
+              </h3>
+
+              <p className="mt-2 text-sm text-white/55">
+                {selectedDimension.subtitle}
+              </p>
+            </div>
+
+            <div className="px-6 py-7 md:px-10 md:py-9">
+              <p className="max-w-4xl text-base leading-8 text-white/75">
+                {selectedDimension.description}
+              </p>
+
+              <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {selectedDimension.topics.map((topic, index) => (
+                  <div
+                    key={topic}
+                    className="flex items-start gap-3 border border-white/10 bg-[#101f35] px-4 py-4"
+                  >
+                    <span className="mt-0.5 text-xs font-bold text-[#d5b46b]">
+                      0{index + 1}
+                    </span>
+
+                    <span className="text-sm font-semibold leading-6 text-white/85">
+                      {topic}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* LEGAL DISTINCTION */}
+          <div className="mx-auto mt-8 max-w-5xl border-l-4 border-[#c9a45c] bg-white/[0.06] px-6 py-7 md:px-9">
+            <h3 className="text-sm font-extrabold uppercase tracking-[0.15em] text-[#d5b46b]">
+              An Important Legal Distinction
+            </h3>
+
+            <p className="mt-4 text-sm leading-8 text-white/70">
+              The 1948 Genocide Convention identifies five prohibited acts:
+              killing members of a protected group; causing serious bodily
+              or mental harm; deliberately inflicting conditions of life
+              calculated to bring about the group&apos;s physical destruction,
+              in whole or in part; imposing measures intended to prevent
+              births within the group; and forcibly transferring children
+              of the group to another group.
+            </p>
+
+            <p className="mt-3 text-sm leading-8 text-white/70">
+              Cultural and institutional destruction are important areas
+              of historical and social investigation. They may provide
+              context or evidence, but they are not separately enumerated
+              prohibited acts under the Convention. A legal determination
+              of genocide requires proof of the specific intent to destroy
+              a protected group, in whole or in part, as such, alongside
+              at least one of the five prohibited acts.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* DOCUMENTATION SECTIONS */}
-      <section className="mx-auto max-w-7xl space-y-12 px-5 pb-20 md:space-y-16 md:px-10">
+      <section className="mx-auto max-w-7xl space-y-12 px-5 py-20 md:space-y-16 md:px-10">
+
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#a77d32]">
+            Historical Record & Evidence
+          </p>
+
+          <h2 className="text-3xl font-extrabold text-[#142b45] md:text-4xl">
+            Documentation & Research
+          </h2>
+
+          <p className="mt-4 text-base leading-8 text-[#526176]">
+            Explore the historical record, personal experiences,
+            documentary evidence and legal materials through nine
+            dedicated research sections.
+          </p>
+        </div>
 
         {sections.map((section) => (
           <article
@@ -261,12 +658,8 @@ export default function TigrinyaGenocidePage() {
             id={section.id}
             className="scroll-mt-24 overflow-hidden border border-[#ded8ca] bg-white shadow-sm"
           >
-
-            {/* NAVY SECTION HEADING */}
             <div className="border-l-[6px] border-[#c9a45c] bg-[#142b45] px-6 py-6 md:px-10 md:py-8">
-
               <div className="flex flex-col gap-2">
-
                 <span className="text-xs font-bold tracking-[0.2em] text-[#d5b46b]">
                   SECTION {section.number}
                 </span>
@@ -278,23 +671,16 @@ export default function TigrinyaGenocidePage() {
                 <p className="mt-1 text-sm text-white/70 md:text-base">
                   {section.subtitle}
                 </p>
-
               </div>
-
             </div>
 
-            {/* SECTION CONTENT */}
             <div className="px-6 py-8 md:px-10 md:py-10">
-
               <div className="max-w-4xl">
-
                 <p className="text-base leading-8 text-[#42536a] md:text-lg">
                   {section.description}
                 </p>
 
-                {/* TOPICS */}
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
-
                   {section.topics.map((topic) => (
                     <div
                       key={topic}
@@ -307,27 +693,18 @@ export default function TigrinyaGenocidePage() {
                       </span>
                     </div>
                   ))}
-
                 </div>
 
-                {/* SECTION FOOTER */}
                 <div className="mt-8 border-t border-[#e7e0d3] pt-5">
-
                   <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#a77d32]">
                     Research • Documentation • Sources
                   </span>
-
                 </div>
-
               </div>
-
             </div>
-
           </article>
         ))}
-
       </section>
-
     </main>
   );
 }

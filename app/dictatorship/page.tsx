@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 /* =========================================================
    TYPES
@@ -15,10 +14,23 @@ type Person = {
   image: string;
 };
 
-type Category = {
-  id: string;
+type FearId = "fear" | "corruption" | "incompetence" | "accountability";
+
+type DevelopmentArea = {
+  number: string;
   title: string;
-  subtopics: string[];
+  description: string;
+};
+
+type FearPillar = {
+  id: FearId;
+  number: string;
+  letter: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  areas: DevelopmentArea[];
 };
 
 /* =========================================================
@@ -110,69 +122,156 @@ const circleLabels: Record<GroupId, string> = {
 };
 
 /* =========================================================
-   DESTRUCTION OF ERITREA DATA
+   FEAR FRAMEWORK DATA
 ========================================================= */
 
-const categories: Category[] = [
+const fearPillars: FearPillar[] = [
   {
-    id: "social",
-    title: "Social Destruction",
-    subtopics: [
-      "Demographic Decline",
-      "Family Disintegration",
-      "Village Disintegration",
-      "Loss of Human Capital",
+    id: "fear",
+    number: "01",
+    letter: "F",
+    title: "Fear and Brutality",
+    subtitle:
+      "Governing through violence, intimidation and the threat of punishment.",
+    description:
+      "Examines how violence and coercion are used to maintain political control, silence dissent and intimidate the population. It explores the use of arbitrary detention, torture, threats, collective punishment and the absence of legal protection.",
+    image: "/images/fear-brutality.jpg",
+    areas: [
+      {
+        number: "01",
+        title: "Arbitrary Detention",
+        description:
+          "Imprisonment without due process, formal charges or access to independent courts.",
+      },
+      {
+        number: "02",
+        title: "Torture and Cruel Treatment",
+        description:
+          "Physical and psychological abuse of detainees and prisoners.",
+      },
+      {
+        number: "03",
+        title: "Intimidation and Collective Punishment",
+        description:
+          "Threats and punishment used to discourage opposition and enforce obedience.",
+      },
+      {
+        number: "04",
+        title: "Military and Security Force Abuse",
+        description:
+          "The use of security institutions to intimidate civilians and suppress dissent.",
+      },
     ],
   },
   {
-    id: "economic",
-    title: "Economic Destruction",
-    subtopics: [
-      "Neglected Infrastructure",
-      "Water and Electricity",
-      "Transportation",
-      "Tourism",
-      "Economic Stagnation",
-      "Dependence on Remittances and Mining",
+    id: "corruption",
+    number: "02",
+    letter: "E",
+    title: "Entrenched Corruption",
+    subtitle:
+      "Turning public institutions and national resources into instruments of personal power.",
+    description:
+      "Examines how the absence of transparency, independent oversight and financial accountability creates opportunities for personal enrichment, favouritism and the misuse of national resources.",
+    image: "/images/entrenched-corruption.jpg",
+    areas: [
+      {
+        number: "01",
+        title: "Abuse of Public Office",
+        description:
+          "Using government positions and authority for private or political interests.",
+      },
+      {
+        number: "02",
+        title: "Nepotism and Patronage",
+        description:
+          "Distributing positions, privileges and opportunities based on personal loyalty and connections.",
+      },
+      {
+        number: "03",
+        title: "Misappropriation of National Resources",
+        description:
+          "The diversion or misuse of public funds, state assets and national wealth.",
+      },
+      {
+        number: "04",
+        title: "Absence of Financial Transparency",
+        description:
+          "The lack of independent audits, public budgets and effective financial oversight.",
+      },
     ],
   },
   {
-    id: "military",
-    title: "Military Destruction",
-    subtopics: [
-      "Indefinite National Service",
-      "Outdated Military",
-      "Ageing Leadership",
-      "Lack of Professional Development",
-      "Inadequate Salaries and Pensions",
-      "Militarised Society",
+    id: "incompetence",
+    number: "03",
+    letter: "A",
+    title: "Administrative Incompetence",
+    subtitle:
+      "Weak leadership, failed administration and the destruction of institutional capacity.",
+    description:
+      "Examines the consequences of unqualified leadership, centralised decision-making, institutional weakness and failed economic and public policies. It considers how the absence of professional administration undermines national development and public services.",
+    image: "/images/administrative-incompetence.jpg",
+    areas: [
+      {
+        number: "01",
+        title: "Unqualified Leadership and Appointments",
+        description:
+          "Assigning positions based on loyalty rather than professional competence.",
+      },
+      {
+        number: "02",
+        title: "Institutional Paralysis",
+        description:
+          "Weakening or disabling institutions through excessive centralisation and arbitrary decision-making.",
+      },
+      {
+        number: "03",
+        title: "Economic Mismanagement",
+        description:
+          "Failed economic policies, poor resource allocation and the absence of sound economic planning.",
+      },
+      {
+        number: "04",
+        title: "Failure of Public Services",
+        description:
+          "The inability of public institutions to provide reliable education, healthcare, infrastructure and essential services.",
+      },
     ],
   },
   {
-    id: "environmental",
-    title: "Environmental Destruction",
-    subtopics: [
-      "Mining Damage",
-      "Land Degradation",
-      "Water Depletion",
-      "Pollution",
-      "Biodiversity Loss",
-      "Climate Vulnerability",
-      "Environmental Neglect",
-    ],
-  },
-  {
-    id: "rights",
-    title: "Human Rights Abuses",
-    subtopics: [
-      "Arbitrary Detention",
-      "Enforced Disappearances",
-      "Torture",
-      "Political Imprisonment",
-      "Religious Persecution",
-      "Forced Labour",
-      "Suppression of Freedoms",
-      "Absence of Justice",
+    id: "accountability",
+    number: "04",
+    letter: "R",
+    title: "Refusal of Accountability",
+    subtitle:
+      "Avoiding responsibility and protecting those in power from public scrutiny.",
+    description:
+      "Examines a governing system in which political leaders are not answerable to the people, independent institutions are prevented from exercising oversight, and criticism is treated as a threat rather than a legitimate part of public life.",
+    image: "/images/refusal-of-accountability.jpg",
+    areas: [
+      {
+        number: "01",
+        title: "Concentration of Personal Power",
+        description:
+          "The absence of meaningful constitutional limits and independent checks on executive authority.",
+      },
+      {
+        number: "02",
+        title: "Suppression of Independent Scrutiny",
+        description:
+          "Preventing independent media, civil society and other institutions from investigating those in power.",
+      },
+      {
+        number: "03",
+        title: "Evasion of Responsibility",
+        description:
+          "Avoiding public explanations and refusing to accept responsibility for government decisions and failures.",
+      },
+      {
+        number: "04",
+        title: "Absence of Legal Accountability",
+        description:
+          "The lack of independent mechanisms to investigate misconduct and hold public officials accountable.",
+      },
     ],
   },
 ];
@@ -201,7 +300,7 @@ function Portrait({
 }
 
 /* =========================================================
-   CIRCLE COMPONENT
+   ARCHITECTURE CIRCLE COMPONENT
 ========================================================= */
 
 function Circle({
@@ -218,9 +317,7 @@ function Circle({
   return (
     <button
       type="button"
-      className={`aop-circle aop-${group} ${
-        active ? "is-active" : ""
-      }`}
+      className={`aop-circle aop-${group} ${active ? "is-active" : ""}`}
       onMouseEnter={() => onHover(group)}
       onFocus={() => onHover(group)}
       onClick={() => onSelect(group)}
@@ -233,39 +330,232 @@ function Circle({
 }
 
 /* =========================================================
+   FEAR INTERACTIVE FOUR-QUARTER CIRCLE
+========================================================= */
+
+function FearCircle({
+  activeFear,
+  onSelect,
+}: {
+  activeFear: FearId;
+  onSelect: (id: FearId) => void;
+}) {
+  const sectors = [
+    {
+      id: "fear" as FearId,
+      letter: "F",
+      title: "FEAR",
+      path: "M180 180 L180 25 A155 155 0 0 1 335 180 Z",
+      x: 245,
+      y: 105,
+    },
+    {
+      id: "corruption" as FearId,
+      letter: "E",
+      title: "ENTRENCHED",
+      path: "M180 180 L335 180 A155 155 0 0 1 180 335 Z",
+      x: 250,
+      y: 255,
+    },
+    {
+      id: "incompetence" as FearId,
+      letter: "A",
+      title: "ADMINISTRATIVE",
+      path: "M180 180 L180 335 A155 155 0 0 1 25 180 Z",
+      x: 105,
+      y: 255,
+    },
+    {
+      id: "accountability" as FearId,
+      letter: "R",
+      title: "REFUSAL",
+      path: "M180 180 L25 180 A155 155 0 0 1 180 25 Z",
+      x: 105,
+      y: 105,
+    },
+  ];
+
+  return (
+    <div className="fear-circle-wrap">
+      <svg
+        viewBox="0 0 360 360"
+        className="fear-circle-svg"
+        role="group"
+        aria-label="Four characteristics of dictatorship"
+      >
+        {sectors.map((sector) => {
+          const active = activeFear === sector.id;
+
+          return (
+            <g
+              key={sector.id}
+              className={`fear-sector ${active ? "is-active" : ""}`}
+              onClick={() => onSelect(sector.id)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  onSelect(sector.id);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`${sector.letter}: ${fearPillars.find((item) => item.id === sector.id)?.title}`}
+              aria-pressed={active}
+            >
+              <path d={sector.path} className="fear-sector-shape" />
+
+              <text
+                x={sector.x}
+                y={sector.y - 8}
+                className="fear-sector-letter"
+                textAnchor="middle"
+              >
+                {sector.letter}
+              </text>
+
+              <text
+                x={sector.x}
+                y={sector.y + 19}
+                className="fear-sector-label"
+                textAnchor="middle"
+              >
+                {sector.title}
+              </text>
+            </g>
+          );
+        })}
+
+        <circle cx="180" cy="180" r="39" className="fear-circle-centre" />
+
+        <text
+          x="180"
+          y="187"
+          className="fear-circle-centre-text"
+          textAnchor="middle"
+        >
+          FEAR
+        </text>
+      </svg>
+
+      <p className="fear-circle-hint">
+        SELECT EACH CHARACTERISTIC TO EXPLORE
+      </p>
+    </div>
+  );
+}
+
+/* =========================================================
+   EXPANDABLE FEAR SECTION
+========================================================= */
+
+function FearSection({
+  pillar,
+  isOpen,
+  onToggle,
+}: {
+  pillar: FearPillar;
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <article className={`fear-pillar ${isOpen ? "is-open" : ""}`}>
+      <button
+        type="button"
+        className="fear-pillar-trigger"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+      >
+        <span className="fear-pillar-number">{pillar.number}</span>
+
+        <span className="fear-pillar-heading">
+          <span className="fear-pillar-letter">{pillar.letter}</span>
+          <span className="fear-pillar-title">{pillar.title}</span>
+          <span className="fear-pillar-subtitle">{pillar.subtitle}</span>
+        </span>
+
+        <span className="fear-pillar-control" aria-hidden="true">
+          <span />
+          <span />
+        </span>
+      </button>
+
+      {isOpen && (
+        <div className="fear-pillar-content">
+          <div className="fear-pillar-overview">
+            <div className="fear-pillar-image">
+              <img src={pillar.image} alt={pillar.title} />
+            </div>
+
+            <div className="fear-pillar-vision">
+              <p className="fear-eyebrow">STRATEGIC OVERVIEW</p>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.description}</p>
+            </div>
+          </div>
+
+          <div className="fear-development">
+            <div className="fear-development-heading">
+              <p className="fear-eyebrow">EXAMINING THE SYSTEM</p>
+              <h3>Key Areas of Concern</h3>
+              <p>
+                Explore the practices and institutional failures associated
+                with this characteristic of dictatorship.
+              </p>
+            </div>
+
+            <div className="fear-area-grid">
+              {pillar.areas.map((area) => (
+                <div className="fear-area-card" key={area.number}>
+                  <span>{area.number}</span>
+                  <h4>{area.title}</h4>
+                  <p>{area.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </article>
+  );
+}
+
+/* =========================================================
    MAIN DICTATORSHIP PAGE
 ========================================================= */
 
 export default function DictatorshipPage() {
   const [activeGroup, setActiveGroup] = useState<GroupId | null>(null);
-const hoverLock = useRef(false);
+const [hoveredGroup, setHoveredGroup] = useState<GroupId | null>(null);
 
-const handleMouseEnter = (group: GroupId) => {
+const displayedGroup = hoveredGroup ?? activeGroup;
+
+  const [activeFear, setActiveFear] = useState<FearId>("fear");
+  const [openFear, setOpenFear] = useState<FearId | null>(null);
+
+  /* Desktop hover: every circle can be selected immediately. */
+  const handleMouseEnter = (group: GroupId) => {
   if (
     typeof window !== "undefined" &&
-    window.matchMedia("(hover: hover)").matches &&
-    !hoverLock.current
+    window.matchMedia("(hover: hover)").matches
   ) {
-    hoverLock.current = true;
-    setActiveGroup(group);
+    setHoveredGroup(group);
   }
 };
 
-const handleMobileSelect = (group: GroupId) => {
-  if (
-    typeof window !== "undefined" &&
-    !window.matchMedia("(hover: hover)").matches
-  ) {
-    setActiveGroup((current) => (current === group ? null : group));
-  }
-};
+  /* Mobile tap: tap once to open, tap the same circle to close. */
+  const handleMobileSelect = (group: GroupId) => {
+    if (
+      typeof window !== "undefined" &&
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      setActiveGroup((current) => (current === group ? null : group));
+    }
+  };
 
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [activeTopic, setActiveTopic] = useState<string | null>(null);
-
-  const selectedCategory = categories.find(
-    (category) => category.id === activeCategory
-  );
+  const handleFearSelect = (id: FearId) => {
+    setActiveFear(id);
+    setOpenFear(id);
+  };
 
   return (
     <main className="w-full overflow-hidden">
@@ -317,19 +607,11 @@ const handleMobileSelect = (group: GroupId) => {
         </div>
 
         <div
-  className={`aop-stage ${activeGroup ? "has-selection" : ""}`}
-  data-active={activeGroup ?? "none"}
-  onMouseLeave={() => {
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(hover: hover)").matches
-    ) {
-      hoverLock.current = false;
-      setActiveGroup(null);
-    }
-  }}
+  className={`aop-stage ${displayedGroup ? "has-selection" : ""}`}
+  data-active={displayedGroup ?? "none"}
+  onMouseLeave={() => setHoveredGroup(null)}
 >
-              <svg
+          <svg
             className="aop-connectors"
             viewBox="0 0 1000 600"
             preserveAspectRatio="none"
@@ -340,8 +622,7 @@ const handleMobileSelect = (group: GroupId) => {
             <path className="line" d="M500 300 L500 520" />
           </svg>
 
-          {/* FOUR CIRCLES — ALWAYS VISIBLE */}
-
+          {/* CENTRAL DICTATOR CIRCLE */}
           <div className="aop-node node-dictator">
             <Circle
               group="dictator"
@@ -351,6 +632,7 @@ const handleMobileSelect = (group: GroupId) => {
             />
           </div>
 
+          {/* MILITARY */}
           <div className="aop-node node-military">
             <Circle
               group="military"
@@ -360,6 +642,7 @@ const handleMobileSelect = (group: GroupId) => {
             />
           </div>
 
+          {/* SECURITY */}
           <div className="aop-node node-security">
             <Circle
               group="security"
@@ -369,6 +652,7 @@ const handleMobileSelect = (group: GroupId) => {
             />
           </div>
 
+          {/* POLITICAL LOYALISTS */}
           <div className="aop-node node-loyalists">
             <Circle
               group="loyalists"
@@ -378,354 +662,233 @@ const handleMobileSelect = (group: GroupId) => {
             />
           </div>
 
-          {/* GROUP-SPECIFIC PORTRAIT ARRANGEMENTS */}
-
-          {activeGroup !== null && (
+          {/* EXPANDED GROUP */}
+          {displayedGroup !== null && (
             <div
               className={`aop-selected-view aop-layout-${activeGroup}`}
               key={activeGroup}
             >
-              {activeGroup === "dictator" ? (
-                <>
-                  <h2 className="aop-selected-title">
-                    DICTATOR AND FAMILY
-                  </h2>
+              <h2 className="aop-selected-title">
+                {displayedGroup === "dictator"
+  ? "DICTATOR AND FAMILY"
+  : displayedGroup
+    ? circleLabels[displayedGroup].toUpperCase()
+    : ""}
+              </h2>
 
-                  <div className="aop-family-portraits">
-                    {groups.dictator.map((person, index) => (
-                      <Portrait
-                        key={person.name}
-                        person={person}
-                        className={`aop-family-${index + 1}`}
-                      />
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="aop-leader">
-                    <p className="aop-leader-label">CENTRAL LEADERSHIP</p>
+              {/* CENTRAL LEADERSHIP */}
+              <div className="aop-leader">
+                <Portrait
+                  person={groups.dictator[0]}
+                  className="aop-leader-person"
+                />
 
-                    <Portrait
-                      person={groups.dictator[0]}
-                      className="aop-leader-person"
-                    />
-                  </div>
+                <p className="aop-leader-label">CENTRAL LEADERSHIP</p>
+              </div>
 
-                  <h2 className="aop-selected-title">
-                    {circleLabels[activeGroup].toUpperCase()}
-                  </h2>
-
-                  <div className="aop-portrait-layout">
-                    {groups[activeGroup].map((person, index) => (
-                      <Portrait
-                        key={person.name}
-                        person={person}
-                        className={`aop-group-person aop-group-person-${index + 1}`}
-                      />
-                    ))}
-                  </div>
-                </>
-              )}
+              {/* SELECTED GROUP MEMBERS */}
+              <div className="aop-portrait-layout">
+                {(
+  displayedGroup === "dictator"
+    ? groups.dictator.slice(1)
+    : displayedGroup
+      ? groups[displayedGroup]
+      : []
+).map((person, index) => (
+                  <Portrait
+                    key={person.name}
+                    person={person}
+                    className={`aop-group-person aop-group-person-${index + 1}`}
+                  />
+                ))}
+              </div>
             </div>
           )}
         </div>
       </section>
 
       {/* =====================================================
-          SECTION 3 — DESTRUCTION OF ERITREA
+          SECTION 3 — THE FEAR SYSTEM
       ===================================================== */}
 
-      <section
-        id="destruction-of-eritrea"
-        className="w-full bg-white text-[#101f35]"
-      >
-        <header className="bg-white px-5 py-16 text-center md:px-10 md:py-20">
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#9b7940]">
-            The Consequences of Dictatorship
+      <section id="fear-system" className="fear-section">
+        <header className="fear-header">
+          <p className="fear-header-label">THE CONSEQUENCES OF DICTATORSHIP</p>
+
+          <h2>FEAR</h2>
+
+          <h3>THE FEAR SYSTEM: FOUR CHARACTERISTICS OF DICTATORSHIP</h3>
+
+          <div className="fear-header-divider" />
+
+          <p className="fear-header-intro">
+            Explore each characteristic. Select a sector to understand how
+            dictatorship operates and sustains its power.
           </p>
-
-          <h2 className="text-3xl font-black uppercase leading-tight tracking-wide md:text-5xl">
-            THE DESTRUCTION OF ERITREA
-          </h2>
-
-          <div className="mx-auto mt-7 h-[2px] w-24 bg-[#101f35]" />
         </header>
 
-        <div className="w-full bg-[#101f35] px-5 py-16 text-white md:px-10 md:py-20 lg:px-16">
-          <div className="mx-auto max-w-7xl">
-            <nav
-              aria-label="Destruction categories"
-              className="mb-10 flex gap-3 overflow-x-auto pb-4 lg:grid lg:grid-cols-5 lg:overflow-visible"
-            >
-              {categories.map((category, index) => {
-                const isActive = activeCategory === category.id;
+        <div className="fear-framework">
+          <div className="fear-circle-panel">
+            <FearCircle
+              activeFear={activeFear}
+              onSelect={handleFearSelect}
+            />
 
-                return (
-                  <button
-                    key={category.id}
-                    type="button"
-                    aria-expanded={isActive}
-                    onClick={() => {
-                      setActiveCategory(isActive ? null : category.id);
-                      setActiveTopic(null);
-                    }}
-                    className={`min-h-[112px] min-w-[190px] flex-1 border px-5 py-5 text-left transition-colors duration-200 lg:min-w-0 ${
-                      isActive
-                        ? "border-[#d9bd82] bg-[#d9bd82] text-[#101f35]"
-                        : "border-white/35 bg-transparent text-white hover:border-[#d9bd82] hover:bg-white/10"
-                    }`}
-                  >
-                    <span className="mb-3 block text-xs font-bold tracking-[0.2em] opacity-70">
-                      0{index + 1}
-                    </span>
+            <div className="fear-selected-description">
+              <span>
+                {fearPillars.find((pillar) => pillar.id === activeFear)?.letter}
+              </span>
 
-                    <span className="block text-sm font-extrabold uppercase leading-5">
-                      {category.title}
-                    </span>
+              <div>
+                <h3>
+                  {fearPillars.find((pillar) => pillar.id === activeFear)?.title}
+                </h3>
 
-                    <span className="mt-3 block text-xs font-bold">
-                      {isActive ? "− CLOSE" : "+ EXPLORE"}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            {selectedCategory && (
-              <div className="border border-[#e3ddcf] bg-white p-6 text-[#101f35] md:p-9">
-                <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-[#9b7940]">
-                      Explore the impact
-                    </p>
-
-                    <h3 className="text-2xl font-black uppercase md:text-3xl">
-                      {selectedCategory.title}
-                    </h3>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveCategory(null);
-                      setActiveTopic(null);
-                    }}
-                    className="border border-[#101f35]/40 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#101f35] transition hover:border-[#9b7940] hover:text-[#9b7940]"
-                  >
-                    Close section ×
-                  </button>
-                </div>
-
-                <div className="grid gap-3 md:grid-cols-2">
-                  {selectedCategory.subtopics.map((topic, index) => {
-                    const isSelected = activeTopic === topic;
-
-                    return (
-                      <button
-                        key={topic}
-                        type="button"
-                        aria-expanded={isSelected}
-                        onClick={() =>
-                          setActiveTopic(isSelected ? null : topic)
-                        }
-                        className={`flex items-center justify-between gap-4 border px-5 py-5 text-left transition duration-200 ${
-                          isSelected
-                            ? "border-[#c9a45c] bg-[#f8f5ed] text-[#101f35]"
-                            : "border-[#e3ddcf] bg-white text-[#101f35] hover:border-[#c9a45c] hover:bg-[#fcfaf5]"
-                        }`}
-                      >
-                        <span className="flex items-center gap-4">
-                          <span className="text-sm font-bold text-[#9b7940]">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-
-                          <span className="text-sm font-bold uppercase tracking-wide">
-                            {topic}
-                          </span>
-                        </span>
-
-                        <span className="text-xl text-[#9b7940]">
-                          {isSelected ? "−" : "+"}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {activeTopic && (
-                  <article
-                    className="mt-8 border border-[#e3ddcf] bg-white p-6 text-[#101f35] md:p-9"
-                    aria-live="polite"
-                  >
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#9b7940]">
-                      {selectedCategory.title}
-                    </p>
-
-                    <h4 className="mb-6 text-xl font-black uppercase md:text-2xl">
-                      {activeTopic}
-                    </h4>
-
-                    <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-                      <div>
-                        <h5 className="mb-3 text-sm font-bold uppercase tracking-wider text-[#9b7940]">
-                          Explanation and evidence
-                        </h5>
-
-                        <p className="text-sm leading-8 text-slate-600">
-                          Research, verified evidence and a detailed
-                          explanation of {activeTopic.toLowerCase()} will
-                          be presented here.
-                        </p>
-
-                        <p className="mt-5 text-sm leading-8 text-slate-600">
-                          This section is reserved for documented facts,
-                          relevant statistics, firsthand testimonies and
-                          references to credible supporting reports.
-                        </p>
-                      </div>
-
-                      <div className="border-t border-[#e3ddcf] pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-                        <h5 className="mb-3 text-sm font-bold uppercase tracking-wider text-[#9b7940]">
-                          Supporting material
-                        </h5>
-
-                        <ul className="space-y-3 text-sm text-slate-600">
-                          <li>• Relevant photographs</li>
-                          <li>• Verified statistics and data</li>
-                          <li>• Testimonies and personal accounts</li>
-                          <li>• Supporting reports and source links</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </article>
-                )}
+                <p>
+                  {fearPillars.find((pillar) => pillar.id === activeFear)?.subtitle}
+                </p>
               </div>
-            )}
+            </div>
+          </div>
+
+          <div className="fear-framework-statement">
+            <span className="fear-statement-line" />
+            <p>
+              A system sustained by fear, protected by corruption, weakened
+              by incompetence and shielded from accountability.
+            </p>
+            <span className="fear-statement-line" />
+          </div>
+        </div>
+
+        {/* FOUR EXPANDABLE CHARACTERISTICS */}
+
+        <div className="fear-pillars-container">
+          <div className="fear-pillars-heading">
+            <p className="fear-eyebrow">FOUR CHARACTERISTICS</p>
+            <h2>HOW THE SYSTEM OPERATES</h2>
+            <p>
+              Examine the practices, structures and institutional failures
+              that allow the system to maintain power.
+            </p>
+          </div>
+
+          <div className="fear-pillars-list">
+            {fearPillars.map((pillar) => (
+              <FearSection
+                key={pillar.id}
+                pillar={pillar}
+                isOpen={openFear === pillar.id}
+                onToggle={() => {
+                  setOpenFear((current) =>
+                    current === pillar.id ? null : pillar.id
+                  );
+                  setActiveFear(pillar.id);
+                }}
+              />
+            ))}
           </div>
         </div>
       </section>
 
       {/* =====================================================
-          SECTION 4 — FINAL RELATIONSHIP DIAGRAM
+          SECTION 4 — THE SYSTEM OF FEAR: NATIONAL CONSEQUENCES
       ===================================================== */}
 
       <section
-        id="relationship-between-sections"
-        className="relationship-section"
+        id="national-consequences"
+        className="consequence-section"
       >
-        <div className="relationship-container">
-          <div className="relationship-heading">
-            <p>UNDERSTANDING THE SYSTEM</p>
+        <div className="consequence-container">
+          <div className="consequence-heading">
+            <p>UNDERSTANDING THE CONSEQUENCES</p>
 
             <h2>
-              FROM ONE-MAN RULE
-              <span>TO NATIONAL DESTRUCTION</span>
+              THE SYSTEM OF FEAR
+              <span>THE COST TO A NATION</span>
             </h2>
 
-            <div className="relationship-divider" />
+            <div className="consequence-divider" />
 
-            <p className="relationship-intro">
-              The concentration of political power explains how the
-              dictatorship maintains control. Its consequences reveal
-              what that system does to the country.
+            <p className="consequence-intro">
+              Fear, corruption, incompetence and the refusal of accountability
+              do not operate in isolation. Together, they weaken the state,
+              undermine society and destroy the nation's future.
             </p>
           </div>
 
-          <div className="relationship-diagram">
-            <div className="relationship-block">
-              <div className="relationship-main">
-                <span className="relationship-number">01</span>
+          <div className="consequence-diagram">
+            <div className="consequence-foundation">
+              <span className="consequence-number">01</span>
 
-                <h3>ONE-MAN RULE</h3>
+              <p className="consequence-label">THE SYSTEMIC CONSEQUENCE</p>
 
-                <p className="relationship-subtitle">
-                  Concentration of Political Power
-                </p>
-              </div>
+              <h3>A BROKEN STATE</h3>
 
-              <div className="relationship-detail">
-                <span className="relationship-detail-label">
-                  POWER STRUCTURE
-                </span>
+              <p className="consequence-description">
+                National institutions lose their independence, credibility
+                and capacity to serve the public.
+              </p>
+            </div>
 
-                <h4>Architecture of Power</h4>
+            <div className="consequence-branches" aria-hidden="true">
+              <span className="branch-vertical" />
+              <span className="branch-horizontal" />
+              <span className="branch-left" />
+              <span className="branch-right" />
+            </div>
+
+            <div className="consequence-middle">
+              <article className="consequence-card">
+                <span className="consequence-number">02</span>
+
+                <p className="consequence-label">ECONOMIC CONSEQUENCE</p>
+
+                <h3>A WEAKENED ECONOMY</h3>
 
                 <p>
-                  Military <span>·</span> Security <span>·</span>{" "}
-                  Political Loyalists
+                  Mismanagement, corruption and restrictions on economic
+                  freedom undermine prosperity and opportunity.
                 </p>
-              </div>
+              </article>
 
-              <div className="relationship-detail relationship-breakdown">
-                <span className="relationship-detail-label">
-                  INSTITUTIONAL CONSEQUENCE
-                </span>
+              <article className="consequence-card">
+                <span className="consequence-number">03</span>
 
-                <h4>Institutional Breakdown</h4>
+                <p className="consequence-label">SOCIAL CONSEQUENCE</p>
+
+                <h3>A SILENCED SOCIETY</h3>
 
                 <p>
-                  No independent accountability or effective checks
-                  on power.
+                  Fear and repression destroy public trust, restrict freedom
+                  and weaken civic participation.
                 </p>
-              </div>
+              </article>
             </div>
 
-            <div className="relationship-connector">
-              <div className="relationship-line" />
-
-              <div className="relationship-arrow">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M5 12H19M12 5L19 12L12 19"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-
-              <span>CONSEQUENCES</span>
+            <div className="consequence-converge" aria-hidden="true">
+              <span className="converge-left" />
+              <span className="converge-right" />
+              <span className="converge-horizontal" />
+              <span className="converge-vertical" />
+              <span className="converge-arrow" />
             </div>
 
-            <div className="relationship-block relationship-destruction">
-              <div className="relationship-main">
-                <span className="relationship-number">02</span>
+            <div className="consequence-final">
+              <p className="consequence-final-label">
+                THE NATIONAL CONSEQUENCE
+              </p>
 
-                <h3>THE DESTRUCTION OF ERITREA</h3>
+              <h3>A STOLEN FUTURE</h3>
 
-                <p className="relationship-subtitle">
-                  The Consequences for the Nation
-                </p>
-              </div>
+              <div className="consequence-final-divider" />
 
-              <div className="relationship-detail relationship-impact">
-                <span className="relationship-detail-label">
-                  NATIONAL IMPACT
-                </span>
-
-                <div className="relationship-impact-list">
-                  <span>Social</span>
-                  <span>Economic</span>
-                  <span>Military</span>
-                  <span>Environmental</span>
-                  <span>Human Rights</span>
-                </div>
-              </div>
+              <p className="consequence-final-description">
+                The crisis is not simply a failure of leadership. It is the
+                consequence of a system that places the survival of those in
+                power above the interests and future of the nation.
+              </p>
             </div>
-          </div>
-
-          <div className="relationship-conclusion">
-            <p>
-              FROM THE CONCENTRATION OF POWER TO THE DESTRUCTION OF A
-              NATION.
-            </p>
-
-            <h3>
-              Understanding the system means understanding its
-              consequences.
-            </h3>
           </div>
         </div>
       </section>
@@ -735,7 +898,9 @@ const handleMobileSelect = (group: GroupId) => {
       ===================================================== */}
 
       <style jsx global>{`
-        /* ARCHITECTURE OF POWER */
+        /* =====================================================
+           ARCHITECTURE OF POWER
+        ===================================================== */
 
         .aop-section {
           width: 100%;
@@ -776,7 +941,7 @@ const handleMobileSelect = (group: GroupId) => {
         }
 
         .aop-stage.has-selection {
-          height: 780px;
+          height: 790px;
         }
 
         .aop-connectors {
@@ -786,6 +951,7 @@ const handleMobileSelect = (group: GroupId) => {
           height: 100%;
           z-index: 0;
           pointer-events: none;
+          transition: opacity 0.25s ease;
         }
 
         .aop-connectors .line {
@@ -793,6 +959,10 @@ const handleMobileSelect = (group: GroupId) => {
           stroke: #c6a45c;
           stroke-width: 2;
           opacity: 0.75;
+        }
+
+        .aop-stage.has-selection .aop-connectors {
+          opacity: 0;
         }
 
         .aop-node {
@@ -806,6 +976,7 @@ const handleMobileSelect = (group: GroupId) => {
             right 0.4s ease,
             top 0.4s ease,
             bottom 0.4s ease,
+            opacity 0.25s ease,
             transform 0.4s ease;
         }
 
@@ -850,7 +1021,8 @@ const handleMobileSelect = (group: GroupId) => {
           transition:
             background 0.3s ease,
             border-color 0.3s ease,
-            box-shadow 0.3s ease;
+            box-shadow 0.3s ease,
+            transform 0.3s ease;
         }
 
         .aop-circle span {
@@ -873,7 +1045,7 @@ const handleMobileSelect = (group: GroupId) => {
           outline-offset: 5px;
         }
 
-        /* PORTRAIT COMPONENTS */
+        /* SELECTED GROUP VIEW */
 
         .aop-selected-view {
           position: absolute;
@@ -885,7 +1057,7 @@ const handleMobileSelect = (group: GroupId) => {
 
         .aop-selected-title {
           position: absolute;
-          top: 185px;
+          top: 190px;
           left: 50%;
           width: max-content;
           max-width: 80%;
@@ -897,6 +1069,8 @@ const handleMobileSelect = (group: GroupId) => {
           letter-spacing: 0.12em;
           text-align: center;
         }
+
+        /* ALL PORTRAITS ARE CIRCULAR */
 
         .aop-person {
           width: 125px;
@@ -910,11 +1084,10 @@ const handleMobileSelect = (group: GroupId) => {
 
         .aop-photo {
           width: 100%;
-          max-height: 125px;
-          aspect-ratio: 4 / 5;
+          aspect-ratio: 1 / 1;
           overflow: hidden;
           border: 2px solid #c6a45c;
-          border-radius: 5px;
+          border-radius: 50%;
           background: #1c3b55;
           box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
         }
@@ -924,10 +1097,12 @@ const handleMobileSelect = (group: GroupId) => {
           width: 100%;
           height: 100%;
           object-fit: cover;
+          object-position: center;
+          border-radius: 50%;
         }
 
         .aop-person h3 {
-          margin: 7px 0 3px;
+          margin: 9px 0 4px;
           color: #e4c47c;
           font-size: 12px;
           font-weight: 700;
@@ -943,12 +1118,14 @@ const handleMobileSelect = (group: GroupId) => {
           line-height: 1.5;
         }
 
-        .aop-leader-label {
-          margin: 0 0 8px;
-          color: #c6a45c;
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.12em;
+        /* CENTRAL LEADERSHIP */
+
+        .aop-leader {
+          position: absolute;
+          top: 230px;
+          left: 50%;
+          width: 125px;
+          transform: translateX(-50%);
           text-align: center;
         }
 
@@ -956,232 +1133,672 @@ const handleMobileSelect = (group: GroupId) => {
           margin: 0 auto;
         }
 
-        /* DICTATOR AND FAMILY
-           Isaias in the centre, wife on the left, son on the right.
-        */
+        .aop-leader-person h3 {
+          display: block;
+        }
 
-        .aop-stage[data-active="dictator"] .node-dictator {
+        .aop-leader-person > p {
+          display: none;
+        }
+
+        .aop-leader-label {
+          margin: 5px 0 0;
+          color: #c6a45c;
+          font-size: 10px;
+          font-weight: 800;
+          letter-spacing: 0.12em;
+          text-align: center;
+          white-space: nowrap;
+        }
+
+        /* THREE REMAINING CIRCLES — EVEN TOP ROW */
+
+        .aop-stage.has-selection .aop-node {
+          top: 5%;
+          bottom: auto;
           left: 50%;
-          top: 4%;
+          right: auto;
           transform: translateX(-50%);
         }
 
-        .aop-stage[data-active="dictator"] .node-loyalists {
-          left: auto;
-          right: 5%;
-          top: 38%;
+        .aop-stage.has-selection .node-dictator,
+        .aop-stage.has-selection .node-military,
+        .aop-stage.has-selection .node-security,
+        .aop-stage.has-selection .node-loyalists {
           bottom: auto;
-          transform: none;
         }
+
+        /* When DICTATOR is selected: military, security, loyalists */
+
+        .aop-stage[data-active="dictator"] .node-dictator {
+          display: none;
+        }
+
+        .aop-stage[data-active="dictator"] .node-military {
+          left: 16.666%;
+        }
+
+        .aop-stage[data-active="dictator"] .node-security {
+          left: 50%;
+        }
+
+        .aop-stage[data-active="dictator"] .node-loyalists {
+          left: 83.333%;
+        }
+
+        /* When MILITARY is selected: dictator, security, loyalists */
+
+        .aop-stage[data-active="military"] .node-military {
+          display: none;
+        }
+
+        .aop-stage[data-active="military"] .node-dictator {
+          left: 16.666%;
+        }
+
+        .aop-stage[data-active="military"] .node-security {
+          left: 50%;
+        }
+
+        .aop-stage[data-active="military"] .node-loyalists {
+          left: 83.333%;
+        }
+
+        /* When SECURITY is selected: dictator, military, loyalists */
+
+        .aop-stage[data-active="security"] .node-security {
+          display: none;
+        }
+
+        .aop-stage[data-active="security"] .node-dictator {
+          left: 16.666%;
+        }
+
+        .aop-stage[data-active="security"] .node-military {
+          left: 50%;
+        }
+
+        .aop-stage[data-active="security"] .node-loyalists {
+          left: 83.333%;
+        }
+
+        /* When LOYALISTS are selected: dictator, military, security */
+
+        .aop-stage[data-active="loyalists"] .node-loyalists {
+          display: none;
+        }
+
+        .aop-stage[data-active="loyalists"] .node-dictator {
+          left: 16.666%;
+        }
+
+        .aop-stage[data-active="loyalists"] .node-military {
+          left: 50%;
+        }
+
+        .aop-stage[data-active="loyalists"] .node-security {
+          left: 83.333%;
+        }
+
+        /* GROUP MEMBER PORTRAITS */
+
+        .aop-portrait-layout {
+          position: absolute;
+          top: 475px;
+          left: 50%;
+          display: grid;
+          grid-template-columns: repeat(3, 125px);
+          gap: 22px;
+          transform: translateX(-50%);
+        }
+
+        /* Dictator and Family: only wife and son below Isaias */
 
         .aop-layout-dictator .aop-selected-title {
           top: 190px;
         }
 
-        .aop-family-portraits {
-          position: absolute;
-          top: 235px;
-          left: 50%;
-          display: grid;
-          grid-template-columns: repeat(3, 125px);
-          gap: 25px;
-          transform: translateX(-50%);
+        .aop-layout-dictator .aop-leader {
+          top: 230px;
         }
 
-        .aop-family-1 {
-          grid-column: 2;
-          grid-row: 1;
+        .aop-layout-dictator .aop-portrait-layout {
+          top: 485px;
+          grid-template-columns: repeat(2, 125px);
+          gap: 55px;
         }
 
-        .aop-family-2 {
+        /* Center the two family members as a pair */
+
+        .aop-layout-dictator .aop-group-person-1 {
           grid-column: 1;
-          grid-row: 1;
         }
 
-        .aop-family-3 {
-          grid-column: 3;
-          grid-row: 1;
-        }
-
-        /* MILITARY COMMANDERS
-           Dictator circle to the left of Military.
-           Dictator portrait above the three military portraits.
-        */
-
-        .aop-stage[data-active="military"] .node-dictator {
-          left: 5%;
-          top: 7%;
-          transform: none;
-        }
-
-        .aop-stage[data-active="military"] .node-military {
-          left: 27%;
-          top: 7%;
-          transform: none;
-        }
-
-        .aop-layout-military .aop-selected-title {
-          top: 190px;
-        }
-
-        .aop-layout-military .aop-leader {
-          position: absolute;
-          top: 225px;
-          left: 50%;
-          width: 125px;
-          transform: translateX(-50%);
-        }
-
-        .aop-layout-military .aop-portrait-layout {
-          position: absolute;
-          top: 475px;
-          left: 50%;
-          display: grid;
-          grid-template-columns: repeat(3, 125px);
-          gap: 22px;
-          transform: translateX(-50%);
-        }
-
-        /* SECURITY APPARATUS
-           Security circle on the left.
-           Dictator circle to the right of Security.
-           Dictator portrait above the three Security portraits.
-        */
-
-        .aop-stage[data-active="security"] .node-security {
-          left: 48%;
-          right: auto;
-          top: 7%;
-          transform: none;
-        }
-
-        .aop-stage[data-active="security"] .node-dictator {
-          left: 76%;
-          right: auto;
-          top: 7%;
-          transform: none;
-        }
-
-        .aop-layout-security .aop-selected-title {
-          top: 190px;
-        }
-
-        .aop-layout-security .aop-leader {
-          position: absolute;
-          top: 225px;
-          left: 50%;
-          width: 125px;
-          transform: translateX(-50%);
-        }
-
-        .aop-layout-security .aop-portrait-layout {
-          position: absolute;
-          top: 475px;
-          left: 50%;
-          display: grid;
-          grid-template-columns: repeat(3, 125px);
-          gap: 22px;
-          transform: translateX(-50%);
-        }
-
-        .aop-layout-security .aop-group-person {
-          position: relative;
-          width: 125px;
-        }
-
-        .aop-layout-security .aop-group-person-1 {
+        .aop-layout-dictator .aop-group-person-2 {
           grid-column: 2;
-          grid-row: 1;
         }
 
-        .aop-layout-security .aop-group-person-2 {
-          grid-column: 1;
-          grid-row: 1;
-        }
+        /* Military, security and loyalist group layouts */
 
-        .aop-layout-security .aop-group-person-3 {
-          grid-column: 3;
-          grid-row: 1;
-        }
-
-        /* POLITICAL LOYALISTS
-           Dictator circle moves up.
-           Political Loyalists circle moves to the right.
-           Dictator portrait occupies the original centre.
-        */
-
-        .aop-stage[data-active="loyalists"] .node-dictator {
-          left: 50%;
-          top: 2%;
-          transform: translateX(-50%);
-        }
-
-        .aop-stage[data-active="loyalists"] .node-loyalists {
-          left: auto;
-          right: 5%;
-          top: 36%;
-          bottom: auto;
-          transform: none;
-        }
-
+        .aop-layout-military .aop-selected-title,
+        .aop-layout-security .aop-selected-title,
         .aop-layout-loyalists .aop-selected-title {
           top: 190px;
         }
 
+        .aop-layout-military .aop-leader,
+        .aop-layout-security .aop-leader,
         .aop-layout-loyalists .aop-leader {
-          position: absolute;
-          top: 225px;
-          left: 50%;
-          width: 125px;
-          transform: translateX(-50%);
+          top: 230px;
         }
 
+        .aop-layout-military .aop-portrait-layout,
+        .aop-layout-security .aop-portrait-layout,
         .aop-layout-loyalists .aop-portrait-layout {
-          position: absolute;
-          top: 475px;
-          left: 50%;
-          display: grid;
-          grid-template-columns: repeat(3, 125px);
-          gap: 22px;
-          transform: translateX(-50%);
+          top: 485px;
         }
-
-        /* ANIMATION */
 
         @keyframes aopAppear {
           from {
             opacity: 0;
             transform: translateY(12px);
           }
-
           to {
             opacity: 1;
             transform: translateY(0);
           }
         }
 
-        /* FINAL RELATIONSHIP DIAGRAM */
+        /* =====================================================
+           FEAR SECTION
+        ===================================================== */
 
-        .relationship-section {
+        .fear-section {
           width: 100%;
-          padding: 90px 24px;
+          background: #ffffff;
+          color: #101f35;
+        }
+
+        .fear-header {
+          padding: 75px 24px 55px;
+          text-align: center;
+          background: #ffffff;
+        }
+
+        .fear-header-label {
+          margin: 0 0 17px;
+          color: #9b7940;
+          font-size: 12px;
+          font-weight: 800;
+          letter-spacing: 0.25em;
+        }
+
+        .fear-header h2 {
+          margin: 0;
+          color: #101f35;
+          font-size: clamp(54px, 9vw, 88px);
+          font-weight: 900;
+          line-height: 1;
+          letter-spacing: 0.08em;
+        }
+
+        .fear-header h3 {
+          max-width: 850px;
+          margin: 20px auto 0;
+          color: #101f35;
+          font-size: clamp(21px, 3vw, 32px);
+          font-weight: 900;
+          line-height: 1.35;
+          letter-spacing: 0.035em;
+        }
+
+        .fear-header-divider {
+          width: 85px;
+          height: 3px;
+          margin: 25px auto;
+          background: #c6a45c;
+        }
+
+        .fear-header-intro {
+          max-width: 750px;
+          margin: 0 auto;
+          color: #647184;
+          font-size: 15px;
+          line-height: 1.9;
+        }
+
+        .fear-framework {
+          padding: 55px 24px 65px;
           background: #101f35;
           color: #ffffff;
         }
 
-        .relationship-container {
-          width: 100%;
-          max-width: 1150px;
+        .fear-circle-panel {
+          max-width: 800px;
           margin: 0 auto;
         }
 
-        .relationship-heading {
+        .fear-circle-wrap {
+          width: 100%;
+          max-width: 430px;
+          margin: 0 auto;
+        }
+
+        .fear-circle-svg {
+          display: block;
+          width: 100%;
+          height: auto;
+          overflow: visible;
+        }
+
+        .fear-sector {
+          cursor: pointer;
+          outline: none;
+          transform-origin: 180px 180px;
+          transition: transform 0.35s ease;
+        }
+
+        .fear-sector-shape {
+          fill: #ffffff;
+          stroke: #c6a45c;
+          stroke-width: 2.2;
+          transition:
+            fill 0.3s ease,
+            stroke 0.3s ease,
+            filter 0.3s ease;
+        }
+
+        .fear-sector:hover .fear-sector-shape,
+        .fear-sector.is-active .fear-sector-shape {
+          fill: #e6c987;
+          stroke: #ffffff;
+          filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.3));
+        }
+
+        .fear-sector.is-active {
+          transform: scale(1.045);
+        }
+
+        .fear-sector:focus-visible .fear-sector-shape {
+          stroke: #ffffff;
+          stroke-width: 5;
+        }
+
+        .fear-sector-letter {
+          fill: #101f35;
+          font-size: 38px;
+          font-weight: 900;
+          pointer-events: none;
+        }
+
+        .fear-sector-label {
+          fill: #101f35;
+          font-size: 9px;
+          font-weight: 900;
+          letter-spacing: 0.035em;
+          pointer-events: none;
+        }
+
+        .fear-circle-centre {
+          fill: #101f35;
+          stroke: #c6a45c;
+          stroke-width: 3;
+          pointer-events: none;
+        }
+
+        .fear-circle-centre-text {
+          fill: #ffffff;
+          font-size: 17px;
+          font-weight: 900;
+          letter-spacing: 0.08em;
+          pointer-events: none;
+        }
+
+        .fear-circle-hint {
+          margin: 15px 0 0;
+          color: #d4dce5;
+          font-size: 10px;
+          font-weight: 800;
+          letter-spacing: 0.18em;
+          text-align: center;
+        }
+
+        .fear-selected-description {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          max-width: 650px;
+          margin: 35px auto 0;
+          padding: 22px 25px;
+          border: 1px solid rgba(198, 164, 92, 0.65);
+          background: rgba(255, 255, 255, 0.045);
+        }
+
+        .fear-selected-description > span {
+          display: flex;
+          flex: 0 0 52px;
+          align-items: center;
+          justify-content: center;
+          width: 52px;
+          height: 52px;
+          border: 1px solid #c6a45c;
+          color: #e6c987;
+          font-size: 26px;
+          font-weight: 900;
+        }
+
+        .fear-selected-description h3 {
+          margin: 0 0 5px;
+          color: #e6c987;
+          font-size: 17px;
+          font-weight: 900;
+          text-transform: uppercase;
+        }
+
+        .fear-selected-description p {
+          margin: 0;
+          color: #d2dbe3;
+          font-size: 13px;
+          line-height: 1.7;
+        }
+
+        .fear-framework-statement {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 22px;
+          max-width: 950px;
+          margin: 55px auto 0;
+        }
+
+        .fear-framework-statement p {
+          max-width: 720px;
+          margin: 0;
+          color: #ffffff;
+          font-size: clamp(17px, 2.5vw, 23px);
+          font-weight: 700;
+          line-height: 1.7;
+          text-align: center;
+        }
+
+        .fear-statement-line {
+          flex: 1;
+          max-width: 75px;
+          height: 1px;
+          background: #c6a45c;
+        }
+
+        /* EXPANDABLE FEAR PILLARS */
+
+        .fear-pillars-container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 85px 24px 100px;
+        }
+
+        .fear-pillars-heading {
+          max-width: 800px;
+          margin: 0 auto 42px;
+          text-align: center;
+        }
+
+        .fear-eyebrow {
+          margin: 0 0 12px;
+          color: #9b7940;
+          font-size: 11px;
+          font-weight: 900;
+          letter-spacing: 0.22em;
+        }
+
+        .fear-pillars-heading h2 {
+          margin: 0;
+          color: #101f35;
+          font-size: clamp(27px, 4vw, 39px);
+          font-weight: 900;
+          line-height: 1.25;
+        }
+
+        .fear-pillars-heading > p:last-child {
+          max-width: 680px;
+          margin: 15px auto 0;
+          color: #647184;
+          font-size: 14px;
+          line-height: 1.9;
+        }
+
+        .fear-pillars-list {
+          display: flex;
+          flex-direction: column;
+          gap: 13px;
+        }
+
+        .fear-pillar {
+          border: 1px solid #e5e0d5;
+          background: #ffffff;
+          transition: border-color 0.25s ease;
+        }
+
+        .fear-pillar.is-open {
+          border-color: #c6a45c;
+        }
+
+        .fear-pillar-trigger {
+          display: grid;
+          grid-template-columns: 65px minmax(0, 1fr) 48px;
+          align-items: center;
+          width: 100%;
+          min-height: 115px;
+          padding: 20px 25px;
+          border: 0;
+          background: #ffffff;
+          color: #101f35;
+          text-align: left;
+          cursor: pointer;
+        }
+
+        .fear-pillar-number {
+          color: #9b7940;
+          font-size: 16px;
+          font-weight: 900;
+          letter-spacing: 0.08em;
+        }
+
+        .fear-pillar-heading {
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+          min-width: 0;
+        }
+
+        .fear-pillar-letter {
+          color: #9b7940;
+          font-size: 11px;
+          font-weight: 900;
+          letter-spacing: 0.2em;
+        }
+
+        .fear-pillar-title {
+          color: #101f35;
+          font-size: clamp(18px, 2.4vw, 24px);
+          font-weight: 900;
+          line-height: 1.3;
+          text-transform: uppercase;
+        }
+
+        .fear-pillar-subtitle {
+          color: #647184;
+          font-size: 13px;
+          line-height: 1.65;
+        }
+
+        .fear-pillar-control {
+          position: relative;
+          display: block;
+          width: 37px;
+          height: 37px;
+          margin-left: auto;
+          border-top: 2px solid #c6a45c;
+          border-right: 2px solid #c6a45c;
+        }
+
+        .fear-pillar-control span {
+          position: absolute;
+          top: 17px;
+          left: 7px;
+          display: block;
+          width: 19px;
+          height: 2px;
+          background: #9b7940;
+          transition: transform 0.25s ease;
+        }
+
+        .fear-pillar-control span:last-child {
+          transform: rotate(90deg);
+        }
+
+        .fear-pillar.is-open .fear-pillar-control span:last-child {
+          transform: rotate(0deg);
+        }
+
+        .fear-pillar-content {
+          padding: 0 30px 35px;
+          border-top: 1px solid #e8e2d6;
+          animation: fearContentAppear 0.3s ease both;
+        }
+
+        @keyframes fearContentAppear {
+          from {
+            opacity: 0;
+            transform: translateY(8px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .fear-pillar-overview {
+          display: grid;
+          grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
+          gap: 35px;
+          align-items: center;
+          padding: 32px 0 38px;
+        }
+
+        .fear-pillar-image {
+          width: 100%;
+          aspect-ratio: 16 / 10;
+          overflow: hidden;
+          background: #142b45;
+        }
+
+        .fear-pillar-image img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .fear-pillar-vision h3 {
+          margin: 0 0 14px;
+          color: #101f35;
+          font-size: 24px;
+          font-weight: 900;
+          text-transform: uppercase;
+        }
+
+        .fear-pillar-vision > p:last-child {
+          margin: 0;
+          color: #5e6b7b;
+          font-size: 14px;
+          line-height: 2;
+        }
+
+        .fear-development {
+          padding-top: 30px;
+          border-top: 1px solid #e5e0d5;
+        }
+
+        .fear-development-heading {
+          margin-bottom: 24px;
+        }
+
+        .fear-development-heading h3 {
+          margin: 0;
+          color: #101f35;
+          font-size: 23px;
+          font-weight: 900;
+        }
+
+        .fear-development-heading > p:last-child {
+          margin: 9px 0 0;
+          color: #647184;
+          font-size: 13px;
+          line-height: 1.8;
+        }
+
+        .fear-area-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+
+        .fear-area-card {
+          min-height: 150px;
+          padding: 22px;
+          border: 1px solid #e5e0d5;
+          background: #fcfbf8;
+        }
+
+        .fear-area-card > span {
+          display: block;
+          margin-bottom: 12px;
+          color: #9b7940;
+          font-size: 12px;
+          font-weight: 900;
+          letter-spacing: 0.12em;
+        }
+
+        .fear-area-card h4 {
+          margin: 0 0 9px;
+          color: #101f35;
+          font-size: 14px;
+          font-weight: 900;
+          line-height: 1.5;
+          text-transform: uppercase;
+        }
+
+        .fear-area-card p {
+          margin: 0;
+          color: #647184;
+          font-size: 13px;
+          line-height: 1.8;
+        }
+
+        /* =====================================================
+           FINAL NATIONAL CONSEQUENCES DIAGRAM
+        ===================================================== */
+
+        .consequence-section {
+          width: 100%;
+          padding: 90px 24px 100px;
+          background: #101f35;
+          color: #ffffff;
+        }
+
+        .consequence-container {
+          width: 100%;
+          max-width: 1100px;
+          margin: 0 auto;
+        }
+
+        .consequence-heading {
           max-width: 850px;
           margin: 0 auto 60px;
           text-align: center;
         }
 
-        .relationship-heading > p:first-child {
+        .consequence-heading > p:first-child {
           margin: 0 0 18px;
           color: #c6a45c;
           font-size: 12px;
@@ -1189,214 +1806,247 @@ const handleMobileSelect = (group: GroupId) => {
           letter-spacing: 0.25em;
         }
 
-        .relationship-heading h2 {
+        .consequence-heading h2 {
           margin: 0;
           color: #ffffff;
-          font-size: clamp(28px, 4.5vw, 48px);
+          font-size: clamp(29px, 4.5vw, 48px);
           font-weight: 900;
           line-height: 1.2;
           letter-spacing: 0.035em;
         }
 
-        .relationship-heading h2 span {
+        .consequence-heading h2 span {
           display: block;
           margin-top: 10px;
           color: #e6c987;
         }
 
-        .relationship-divider {
+        .consequence-divider {
           width: 80px;
           height: 3px;
           margin: 28px auto;
           background: #c6a45c;
         }
 
-        .relationship-intro {
-          max-width: 700px;
+        .consequence-intro {
+          max-width: 740px;
           margin: 0 auto;
           color: #d2dbe3;
-          font-size: 16px;
+          font-size: 15px;
           line-height: 1.9;
         }
 
-        .relationship-diagram {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr);
-          align-items: center;
-          gap: 20px;
-        }
-
-        .relationship-block {
-          min-width: 0;
-          border: 1px solid rgba(198, 164, 92, 0.7);
-          background: #142b45;
-        }
-
-        .relationship-main {
-          position: relative;
-          min-height: 190px;
-          padding: 35px 25px;
-          border-bottom: 1px solid rgba(198, 164, 92, 0.55);
-          text-align: center;
-        }
-
-        .relationship-number {
-          display: block;
-          margin-bottom: 15px;
-          color: #c6a45c;
-          font-size: 13px;
-          font-weight: 800;
-          letter-spacing: 0.2em;
-        }
-
-        .relationship-main h3 {
-          margin: 0;
-          color: #e6c987;
-          font-size: clamp(22px, 2.5vw, 31px);
-          font-weight: 900;
-          line-height: 1.25;
-        }
-
-        .relationship-subtitle {
-          margin: 15px 0 0;
-          color: #ffffff;
-          font-size: 14px;
-          line-height: 1.7;
-        }
-
-        .relationship-detail {
-          padding: 25px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-          text-align: center;
-        }
-
-        .relationship-detail:last-child {
-          border-bottom: 0;
-        }
-
-        .relationship-detail-label {
-          display: block;
-          margin-bottom: 12px;
-          color: #c6a45c;
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.2em;
-        }
-
-        .relationship-detail h4 {
-          margin: 0 0 10px;
-          color: #ffffff;
-          font-size: 18px;
-          font-weight: 800;
-          text-transform: uppercase;
-        }
-
-        .relationship-detail p {
-          margin: 0;
-          color: #d2dbe3;
-          font-size: 13px;
-          line-height: 1.9;
-        }
-
-        .relationship-detail p span {
-          color: #e6c987;
-          padding: 0 4px;
-        }
-
-        .relationship-breakdown {
-          background: rgba(0, 0, 0, 0.13);
-        }
-
-        .relationship-connector {
+        .consequence-diagram {
           display: flex;
           flex-direction: column;
           align-items: center;
-          justify-content: center;
-          gap: 12px;
-          color: #e6c987;
+          width: 100%;
         }
 
-        .relationship-line {
-          width: 100%;
+        .consequence-foundation {
+          width: min(100%, 650px);
+          padding: 34px 35px;
+          border: 1px solid #c6a45c;
+          background: #ffffff;
+          color: #101f35;
+          text-align: center;
+        }
+
+        .consequence-number {
+          display: block;
+          margin-bottom: 13px;
+          color: #9b7940;
+          font-size: 12px;
+          font-weight: 900;
+          letter-spacing: 0.2em;
+        }
+
+        .consequence-label {
+          margin: 0 0 12px;
+          color: #9b7940;
+          font-size: 10px;
+          font-weight: 900;
+          letter-spacing: 0.2em;
+        }
+
+        .consequence-foundation h3,
+        .consequence-card h3 {
+          margin: 0;
+          color: #101f35;
+          font-size: clamp(22px, 3vw, 30px);
+          font-weight: 900;
+          line-height: 1.3;
+        }
+
+        .consequence-description {
+          max-width: 500px;
+          margin: 13px auto 0;
+          color: #647184;
+          font-size: 13px;
+          line-height: 1.8;
+        }
+
+        .consequence-branches {
+          position: relative;
+          width: 70%;
+          height: 90px;
+        }
+
+        .branch-vertical {
+          position: absolute;
+          top: 0;
+          left: 50%;
+          width: 2px;
+          height: 44px;
+          background: #c6a45c;
+          transform: translateX(-50%);
+        }
+
+        .branch-horizontal {
+          position: absolute;
+          top: 43px;
+          left: 25%;
+          width: 50%;
           height: 2px;
           background: #c6a45c;
         }
 
-        .relationship-arrow {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 45px;
-          height: 45px;
-          margin-top: -35px;
+        .branch-left,
+        .branch-right {
+          position: absolute;
+          top: 43px;
+          width: 2px;
+          height: 47px;
+          background: #c6a45c;
+        }
+
+        .branch-left {
+          left: 25%;
+        }
+
+        .branch-right {
+          right: 25%;
+        }
+
+        .consequence-middle {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 28px;
+          width: 100%;
+        }
+
+        .consequence-card {
+          min-height: 245px;
+          padding: 32px 28px;
+          border: 1px solid rgba(198, 164, 92, 0.8);
+          background: #ffffff;
+          color: #101f35;
+          text-align: center;
+        }
+
+        .consequence-card > p:last-child {
+          max-width: 420px;
+          margin: 14px auto 0;
+          color: #647184;
+          font-size: 13px;
+          line-height: 1.9;
+        }
+
+        .consequence-converge {
+          position: relative;
+          width: 75%;
+          height: 105px;
+        }
+
+        .converge-left,
+        .converge-right {
+          position: absolute;
+          top: 0;
+          width: 2px;
+          height: 50px;
+          background: #c6a45c;
+        }
+
+        .converge-left {
+          left: 16.67%;
+        }
+
+        .converge-right {
+          right: 16.67%;
+        }
+
+        .converge-horizontal {
+          position: absolute;
+          top: 49px;
+          left: 16.67%;
+          width: 66.66%;
+          height: 2px;
+          background: #c6a45c;
+        }
+
+        .converge-vertical {
+          position: absolute;
+          top: 49px;
+          left: 50%;
+          width: 2px;
+          height: 56px;
+          background: #c6a45c;
+        }
+
+        .converge-arrow {
+          position: absolute;
+          bottom: -1px;
+          left: calc(50% - 6px);
+          width: 12px;
+          height: 12px;
+          border-right: 2px solid #c6a45c;
+          border-bottom: 2px solid #c6a45c;
+          transform: rotate(45deg);
+        }
+
+        .consequence-final {
+          width: min(100%, 800px);
+          padding: 38px 35px 42px;
           border: 1px solid #c6a45c;
-          border-radius: 50%;
-          background: #101f35;
-        }
-
-        .relationship-arrow svg {
-          width: 22px;
-          height: 22px;
-        }
-
-        .relationship-connector > span {
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: 0.12em;
+          background: #ffffff;
+          color: #101f35;
           text-align: center;
         }
 
-        .relationship-impact {
-          min-height: 160px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .relationship-impact-list {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 9px;
-        }
-
-        .relationship-impact-list span {
-          padding: 9px 12px;
-          border: 1px solid rgba(198, 164, 92, 0.65);
-          color: #ffffff;
+        .consequence-final-label {
+          margin: 0 0 12px;
+          color: #9b7940;
           font-size: 11px;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
+          font-weight: 900;
+          letter-spacing: 0.22em;
         }
 
-        .relationship-conclusion {
-          max-width: 900px;
-          margin: 65px auto 0;
-          padding: 35px 20px 0;
-          border-top: 1px solid rgba(198, 164, 92, 0.55);
-          text-align: center;
-        }
-
-        .relationship-conclusion p {
-          margin: 0 0 16px;
-          color: #c6a45c;
-          font-size: 12px;
-          font-weight: 800;
-          letter-spacing: 0.16em;
-          line-height: 1.8;
-        }
-
-        .relationship-conclusion h3 {
+        .consequence-final h3 {
           margin: 0;
-          color: #ffffff;
-          font-size: clamp(20px, 3vw, 28px);
-          font-weight: 700;
-          line-height: 1.6;
+          color: #101f35;
+          font-size: clamp(28px, 4vw, 40px);
+          font-weight: 900;
+          line-height: 1.2;
         }
 
-        /* TABLET */
+        .consequence-final-divider {
+          width: 75px;
+          height: 3px;
+          margin: 22px auto;
+          background: #c6a45c;
+        }
+
+        .consequence-final-description {
+          max-width: 660px;
+          margin: 0 auto;
+          color: #647184;
+          font-size: 14px;
+          line-height: 1.9;
+        }
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
 
         @media (max-width: 900px) and (min-width: 601px) {
           .aop-stage {
@@ -1422,10 +2072,6 @@ const handleMobileSelect = (group: GroupId) => {
             max-width: 105px;
           }
 
-          .aop-photo {
-            max-height: 105px;
-          }
-
           .aop-person h3 {
             font-size: 11px;
           }
@@ -1434,33 +2080,49 @@ const handleMobileSelect = (group: GroupId) => {
             font-size: 9px;
           }
 
-          .aop-family-portraits,
-          .aop-layout-military .aop-portrait-layout,
-          .aop-layout-security .aop-portrait-layout,
-          .aop-layout-loyalists .aop-portrait-layout {
+          .aop-leader {
+            width: 105px;
+          }
+
+          .aop-portrait-layout {
             grid-template-columns: repeat(3, 105px);
             gap: 14px;
           }
 
-          .aop-layout-security .aop-group-person {
-            width: 105px;
+          .aop-layout-dictator .aop-portrait-layout {
+            grid-template-columns: repeat(2, 105px);
+            gap: 35px;
           }
 
-          .relationship-diagram {
-            grid-template-columns: minmax(0, 1fr) 55px minmax(0, 1fr);
-            gap: 12px;
+          .aop-layout-dictator .aop-leader {
+            top: 220px;
           }
 
-          .relationship-main {
-            padding: 28px 16px;
+          .aop-layout-dictator .aop-portrait-layout {
+            top: 455px;
           }
 
-          .relationship-detail {
-            padding: 20px 14px;
+          .aop-layout-military .aop-leader,
+          .aop-layout-security .aop-leader,
+          .aop-layout-loyalists .aop-leader {
+            top: 220px;
+          }
+
+          .aop-layout-military .aop-portrait-layout,
+          .aop-layout-security .aop-portrait-layout,
+          .aop-layout-loyalists .aop-portrait-layout {
+            top: 455px;
+          }
+
+          .fear-pillar-overview {
+            grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.2fr);
+            gap: 24px;
           }
         }
 
-        /* MOBILE */
+        /* =====================================================
+           MOBILE
+        ===================================================== */
 
         @media (max-width: 600px) {
           .aop-section {
@@ -1478,10 +2140,11 @@ const handleMobileSelect = (group: GroupId) => {
           .aop-stage,
           .aop-stage.has-selection {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-auto-rows: auto;
             justify-items: center;
             align-items: center;
-            gap: 22px 10px;
+            gap: 22px 5px;
             height: auto;
             min-height: 0;
             padding: 15px 0 25px;
@@ -1494,32 +2157,140 @@ const handleMobileSelect = (group: GroupId) => {
           .aop-node {
             position: relative;
             inset: auto !important;
-            transform: none !important;
-            width: 100%;
             display: flex;
+            align-items: center;
             justify-content: center;
+            width: 100%;
+            transform: none !important;
           }
 
-          .node-dictator,
-          .node-military,
-          .node-security,
-          .node-loyalists {
-            left: auto;
-            right: auto;
-            top: auto;
-            bottom: auto;
-            transform: none;
+          /* Initial mobile arrangement */
+
+          .aop-stage:not(.has-selection) .node-military {
+            grid-column: 1;
+            grid-row: 1;
+          }
+
+          .aop-stage:not(.has-selection) .node-dictator {
+            grid-column: 2;
+            grid-row: 1;
+          }
+
+          .aop-stage:not(.has-selection) .node-security {
+            grid-column: 3;
+            grid-row: 1;
+          }
+
+          .aop-stage:not(.has-selection) .node-loyalists {
+            grid-column: 2;
+            grid-row: 2;
           }
 
           .aop-circle {
-            width: 112px;
-            height: 112px;
-            padding: 12px;
+            width: min(100%, 105px);
+            height: auto;
+            aspect-ratio: 1 / 1;
+            padding: 8px;
           }
 
           .aop-circle span {
-            font-size: 12px;
+            font-size: 11px;
+            line-height: 1.35;
           }
+
+          /* Selected mobile arrangement: remaining circles in one row */
+
+          .aop-stage.has-selection .aop-node {
+            position: relative;
+            inset: auto !important;
+            top: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            left: auto !important;
+            width: 100%;
+            transform: none !important;
+          }
+
+          .aop-stage.has-selection .node-dictator,
+          .aop-stage.has-selection .node-military,
+          .aop-stage.has-selection .node-security,
+          .aop-stage.has-selection .node-loyalists {
+            grid-row: 1;
+          }
+
+          /* Dictator selected: military, security, loyalists */
+
+          .aop-stage[data-active="dictator"] .node-dictator {
+            display: none;
+          }
+
+          .aop-stage[data-active="dictator"] .node-military {
+            grid-column: 1;
+          }
+
+          .aop-stage[data-active="dictator"] .node-security {
+            grid-column: 2;
+          }
+
+          .aop-stage[data-active="dictator"] .node-loyalists {
+            grid-column: 3;
+          }
+
+          /* Military selected: dictator, security, loyalists */
+
+          .aop-stage[data-active="military"] .node-military {
+            display: none;
+          }
+
+          .aop-stage[data-active="military"] .node-dictator {
+            grid-column: 1;
+          }
+
+          .aop-stage[data-active="military"] .node-security {
+            grid-column: 2;
+          }
+
+          .aop-stage[data-active="military"] .node-loyalists {
+            grid-column: 3;
+          }
+
+          /* Security selected: dictator, military, loyalists */
+
+          .aop-stage[data-active="security"] .node-security {
+            display: none;
+          }
+
+          .aop-stage[data-active="security"] .node-dictator {
+            grid-column: 1;
+          }
+
+          .aop-stage[data-active="security"] .node-military {
+            grid-column: 2;
+          }
+
+          .aop-stage[data-active="security"] .node-loyalists {
+            grid-column: 3;
+          }
+
+          /* Loyalists selected: dictator, military, security */
+
+          .aop-stage[data-active="loyalists"] .node-loyalists {
+            display: none;
+          }
+
+          .aop-stage[data-active="loyalists"] .node-dictator {
+            grid-column: 1;
+          }
+
+          .aop-stage[data-active="loyalists"] .node-military {
+            grid-column: 2;
+          }
+
+          .aop-stage[data-active="loyalists"] .node-security {
+            grid-column: 3;
+          }
+
+          /* Expanded details on mobile */
 
           .aop-selected-view {
             position: relative;
@@ -1530,52 +2301,61 @@ const handleMobileSelect = (group: GroupId) => {
             gap: 20px;
             grid-column: 1 / -1;
             width: 100%;
-            padding: 20px 0;
+            padding: 25px 0 10px;
           }
 
           .aop-selected-title {
             position: relative;
             inset: auto;
+            order: 0;
             width: 100%;
             max-width: 100%;
             transform: none;
-            order: 0;
             font-size: 14px;
+            line-height: 1.5;
           }
 
           .aop-leader {
-            position: relative !important;
-            inset: auto !important;
-            width: 115px !important;
-            transform: none !important;
+            position: relative;
+            inset: auto;
             order: 1;
+            width: 115px;
+            transform: none;
           }
 
-          .aop-family-portraits,
+          .aop-leader-person {
+            width: 115px;
+            max-width: 115px;
+          }
+
+          .aop-leader-label {
+            font-size: 9px;
+          }
+
           .aop-portrait-layout {
-            position: relative !important;
-            inset: auto !important;
-            display: grid !important;
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-            width: 100%;
-            gap: 10px !important;
-            transform: none !important;
+            position: relative;
+            inset: auto;
             order: 2;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: 100%;
+            gap: 10px;
+            transform: none;
           }
 
-          .aop-family-1 {
-            grid-column: 2;
-            grid-row: 1;
+          .aop-layout-dictator .aop-portrait-layout {
+            position: relative;
+            inset: auto;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            width: min(100%, 260px);
+            gap: 20px;
+            transform: none;
           }
 
-          .aop-family-2 {
-            grid-column: 1;
-            grid-row: 1;
-          }
-
-          .aop-family-3 {
-            grid-column: 3;
-            grid-row: 1;
+          .aop-layout-dictator .aop-group-person-1,
+          .aop-layout-dictator .aop-group-person-2 {
+            grid-column: auto;
+            grid-row: auto;
           }
 
           .aop-person {
@@ -1584,104 +2364,288 @@ const handleMobileSelect = (group: GroupId) => {
           }
 
           .aop-photo {
-            max-height: none;
-            aspect-ratio: 3 / 4;
+            width: 100%;
+            aspect-ratio: 1 / 1;
           }
 
           .aop-person h3 {
             margin-top: 9px;
             font-size: 11px;
-            line-height: 1.6;
+            line-height: 1.5;
           }
 
           .aop-person p {
             font-size: 10px;
+            line-height: 1.6;
+          }
+
+          .fear-header {
+            padding: 55px 18px 40px;
+          }
+
+          .fear-header-label {
+            font-size: 10px;
             line-height: 1.7;
           }
 
-          .aop-layout-security .aop-group-person {
-            position: relative;
-            inset: auto;
-            width: 100%;
+          .fear-header h3 {
+            font-size: 21px;
           }
 
-          .aop-layout-security .aop-portrait-layout {
-            display: grid !important;
+          .fear-header-intro {
+            font-size: 13px;
           }
 
-          .relationship-section {
-            padding: 60px 17px;
+          .fear-framework {
+            padding: 40px 15px 50px;
           }
 
-          .relationship-heading {
+          .fear-circle-wrap {
+            max-width: 350px;
+          }
+
+          .fear-sector-letter {
+            font-size: 35px;
+          }
+
+          .fear-sector-label {
+            font-size: 8px;
+          }
+
+          .fear-selected-description {
+            align-items: flex-start;
+            gap: 13px;
+            margin-top: 25px;
+            padding: 17px;
+          }
+
+          .fear-selected-description > span {
+            flex-basis: 42px;
+            width: 42px;
+            height: 42px;
+            font-size: 21px;
+          }
+
+          .fear-selected-description h3 {
+            font-size: 14px;
+            line-height: 1.5;
+          }
+
+          .fear-selected-description p {
+            font-size: 12px;
+          }
+
+          .fear-framework-statement {
+            gap: 10px;
+            margin-top: 35px;
+          }
+
+          .fear-framework-statement p {
+            font-size: 15px;
+          }
+
+          .fear-statement-line {
+            max-width: 20px;
+          }
+
+          .fear-pillars-container {
+            padding: 60px 15px 65px;
+          }
+
+          .fear-pillars-heading {
+            margin-bottom: 30px;
+          }
+
+          .fear-pillars-heading h2 {
+            font-size: 27px;
+          }
+
+          .fear-pillar-trigger {
+            grid-template-columns: 35px minmax(0, 1fr) 35px;
+            min-height: 105px;
+            padding: 17px 13px;
+            gap: 8px;
+          }
+
+          .fear-pillar-number {
+            font-size: 13px;
+          }
+
+          .fear-pillar-title {
+            font-size: 16px;
+          }
+
+          .fear-pillar-subtitle {
+            font-size: 11px;
+          }
+
+          .fear-pillar-control {
+            width: 29px;
+            height: 29px;
+          }
+
+          .fear-pillar-control span {
+            top: 13px;
+            left: 5px;
+            width: 16px;
+          }
+
+          .fear-pillar-content {
+            padding: 0 15px 25px;
+          }
+
+          .fear-pillar-overview {
+            grid-template-columns: 1fr;
+            gap: 22px;
+            padding: 22px 0 27px;
+          }
+
+          .fear-pillar-image {
+            aspect-ratio: 16 / 9;
+          }
+
+          .fear-pillar-vision h3 {
+            font-size: 20px;
+          }
+
+          .fear-pillar-vision > p:last-child {
+            font-size: 13px;
+          }
+
+          .fear-development-heading h3 {
+            font-size: 20px;
+          }
+
+          .fear-area-grid {
+            grid-template-columns: 1fr;
+            gap: 10px;
+          }
+
+          .fear-area-card {
+            min-height: 0;
+            padding: 18px;
+          }
+
+          .consequence-section {
+            padding: 60px 17px 70px;
+          }
+
+          .consequence-heading {
             margin-bottom: 40px;
           }
 
-          .relationship-intro {
-            font-size: 14px;
-          }
-
-          .relationship-diagram {
-            grid-template-columns: 1fr;
-            gap: 15px;
-          }
-
-          .relationship-main {
-            min-height: 155px;
-            padding: 25px 16px;
-          }
-
-          .relationship-main h3 {
-            font-size: 24px;
-          }
-
-          .relationship-detail {
-            padding: 22px 15px;
-          }
-
-          .relationship-connector {
-            min-height: 70px;
-            gap: 7px;
-          }
-
-          .relationship-line {
-            width: 2px;
-            height: 24px;
-          }
-
-          .relationship-arrow {
-            width: 42px;
-            height: 42px;
-            margin-top: -2px;
-            transform: rotate(90deg);
-          }
-
-          .relationship-connector > span {
-            font-size: 9px;
-          }
-
-          .relationship-impact {
-            min-height: 150px;
-          }
-
-          .relationship-conclusion {
-            margin-top: 45px;
-            padding: 28px 5px 0;
-          }
-
-          .relationship-conclusion p {
+          .consequence-heading > p:first-child {
             font-size: 10px;
+          }
+
+          .consequence-intro {
+            font-size: 13px;
+          }
+
+          .consequence-foundation {
+            padding: 27px 19px;
+          }
+
+          .consequence-foundation h3,
+          .consequence-card h3 {
+            font-size: 23px;
+          }
+
+          .consequence-branches {
+            width: 75%;
+            height: 65px;
+          }
+
+          .branch-vertical {
+            height: 32px;
+          }
+
+          .branch-horizontal {
+            top: 31px;
+          }
+
+          .branch-left,
+          .branch-right {
+            top: 31px;
+            height: 34px;
+          }
+
+          .branch-horizontal {
+            left: 25%;
+            width: 50%;
+          }
+
+          .branch-left {
+            left: 25%;
+          }
+
+          .branch-right {
+            right: 25%;
+          }
+
+          .consequence-middle {
+            grid-template-columns: 1fr;
+            gap: 13px;
+          }
+
+          .consequence-card {
+            min-height: 0;
+            padding: 27px 20px;
+          }
+
+          .consequence-converge {
+            width: 75%;
+            height: 75px;
+          }
+
+          .converge-left,
+          .converge-right {
+            height: 35px;
+          }
+
+          .converge-horizontal {
+            top: 34px;
+          }
+
+          .converge-vertical {
+            top: 34px;
+            height: 40px;
+          }
+
+          .consequence-final {
+            padding: 30px 19px 32px;
+          }
+
+          .consequence-final h3 {
+            font-size: 29px;
+          }
+
+          .consequence-final-description {
+            font-size: 13px;
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
           .aop-section *,
           .aop-section *::before,
-          .aop-section *::after {
+          .aop-section *::after,
+          .fear-section *,
+          .fear-section *::before,
+          .fear-section *::after {
             animation-duration: 0.01ms !important;
             transition-duration: 0.01ms !important;
           }
         }
+          /* Keep circles stationary during desktop hover */
+@media (hover: hover) and (pointer: fine) {
+  .aop-stage:not(.has-selection) .aop-node {
+    transition: none;
+  }
+
+  .aop-stage:not(.has-selection) .aop-node:hover {
+    z-index: 5;
+  }
+}
       `}</style>
     </main>
   );
