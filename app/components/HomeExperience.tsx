@@ -1,8 +1,13 @@
+
+"use client";
+
+import { useRef, useState } from "react";
+
 import FutureVision from "./FutureVision";
 import VisionPillars from "./VisionPillars";
 import NationalStruggle from "./NationalStruggle";
 
-const VIMEO_VIDEO_ID = "1245375007";
+const VIMEO_VIDEO_ID = "1252304041";
 
 function MovementMetrics() {
   const metrics = [
@@ -66,53 +71,124 @@ function MovementMetrics() {
 }
 
 export default function HomeExperience() {
-  const heroVideoEmbed = `https://player.vimeo.com/video/${VIMEO_VIDEO_ID}?background=1&autoplay=1&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0`;
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [audioEnabled, setAudioEnabled] = useState(false);
 
-  const heroVideoLink = `https://vimeo.com/${VIMEO_VIDEO_ID}`;
+  const toggleAudio = () => {
+    const iframe = iframeRef.current;
+
+    if (!iframe?.contentWindow) return;
+
+    const enableSound = !audioEnabled;
+
+    // Vimeo Player postMessage API
+    iframe.contentWindow.postMessage(
+      JSON.stringify({
+        method: "setVolume",
+        value: enableSound ? 1 : 0,
+      }),
+      "https://player.vimeo.com"
+    );
+
+    iframe.contentWindow.postMessage(
+      JSON.stringify({
+        method: "setMuted",
+        value: !enableSound,
+      }),
+      "https://player.vimeo.com"
+    );
+
+    setAudioEnabled(enableSound);
+  };
 
   return (
     <div className="bg-[#f8f5ed] text-[#142b45]">
 
-      {/* HERO SECTION — INTRODUCTORY FILM */}
+      {/* HERO VIDEO */}
 
       <section
-        className="relative flex min-h-[calc(100svh-80px)] items-center justify-center overflow-hidden bg-[#142b45] px-5 py-20 text-center text-white"
-        aria-labelledby="hero-title"
+        className="relative min-h-[calc(100svh-80px)] w-full overflow-hidden bg-[#142b45]"
+        aria-label="ANM introductory film"
       >
+        {/* VIMEO BACKGROUND VIDEO */}
 
-        {/* VIMEO VIDEO BACKGROUND */}
+        <iframe
+          ref={iframeRef}
+          src={`https://player.vimeo.com/video/${VIMEO_VIDEO_ID}?autoplay=1&muted=1&loop=1&background=1&controls=0&title=0&byline=0&portrait=0`}
+          title="ANM introductory film"
+          className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+        />
 
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* VIDEO OVERLAY */}
 
-          <iframe
-            src={heroVideoEmbed}
-            title="ANM introductory film: Eritrea Today and Eritrea Tomorrow"
-            className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-          />
+        <div className="pointer-events-none absolute inset-0 bg-[#091725]/20" />
 
-        </div>
+        {/* CENTER AUDIO BUTTON */}
 
-        {/* DARK OVERLAY */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-8 z-20 flex justify-center md:bottom-10">
+          <button
+            type="button"
+            onClick={toggleAudio}
+            aria-label={audioEnabled ? "Mute video" : "Enable video sound"}
+            aria-pressed={audioEnabled}
+            className="pointer-events-auto flex flex-col items-center gap-1.5 text-white/90 transition-colors duration-300 hover:text-[#c9a45c]"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/45 bg-[#142b45]/65 shadow-md backdrop-blur-sm transition-colors hover:border-[#c9a45c] hover:bg-[#142b45]/90">
+              {audioEnabled ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  className="h-9 w-9"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M11 5 6 9H3v6h3l5 4V5Z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  className="h-9 w-9"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M11 5 6 9H3v6h3l5 4V5Z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="m17 9 5 6m0-6-5 6"
+                  />
+                </svg>
+              )}
+            </span>
 
-        <div className="absolute inset-0 bg-[#091725]/65" />
-
-        {/* HERO CONTENT */}
-
-        <div className="relative z-10 mx-auto max-w-5xl">
-
-          
-        
-
+            <span className="text-[9px] font-medium uppercase tracking-[0.16em] text-white/85">
+              {audioEnabled ? "Mute Sound" : "Enable Sound"}
+            </span>
+          </button>
         </div>
       </section>
 
-      {/* ANM GROWTH STATISTICS */}
+      {/* MOVEMENT STATISTICS */}
 
       <MovementMetrics />
 
-      {/* THE FOUR PILLARS */}
+      {/* FOUR PILLARS */}
 
       <div className="w-full bg-[#142b45] text-white">
         <VisionPillars />
@@ -122,7 +198,7 @@ export default function HomeExperience() {
 
       <NationalStruggle />
 
-      {/* THE FUTURE — DEMOCRATIC DEVELOPMENT */}
+      {/* FUTURE VISION */}
 
       <FutureVision />
 
