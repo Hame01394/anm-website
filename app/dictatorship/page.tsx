@@ -122,7 +122,7 @@ const fearPillars: FearPillar[] = [
     letter: "F",
     title: "Fear and Brutality",
     subtitle:
-      "Governing through violence, intimidation and the threat of punishment.",
+      "Absolute media and narrative monopoly, isolation, violence, and intimidation.",
     description:
       "Examines how violence and coercion are used to maintain political control, silence dissent and intimidate the population. It explores the use of arbitrary detention, torture, threats, collective punishment and the absence of legal protection.",
     image: "/images/fear-brutality.jpg",
@@ -650,7 +650,7 @@ export default function DictatorshipPage() {
           SECTION 1 — HERO
       ===================================================== */}
 
-      <section className="relative flex h-[100svh] min-h-screen w-full items-center justify-center overflow-hidden bg-[#101f35] text-white">
+      <section className="relative flex h-[100svh] min-h-0 w-full items-center justify-center overflow-hidden bg-[#101f35] text-white">
         <div className="absolute inset-0">
           <img
             src="/images/isaias-afwerki-1.png"
@@ -666,7 +666,7 @@ export default function DictatorshipPage() {
           SECTION 2 — ARCHITECTURE OF POWER
       ===================================================== */}
 
-      <header className="bg-white px-5 py-16 text-center md:px-10 md:py-20">
+      <header className="bg-white px-5 py-8 text-center md:px-10 md:py-20">
         <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#9b7940]">
           Dictator Isaias Afwerki
         </p>
@@ -781,14 +781,11 @@ export default function DictatorshipPage() {
 
       <section id="fear-system" className="fear-section">
         <header className="fear-header">
-          <p className="fear-header-label">THE CONSEQUENCES OF DICTATORSHIP</p>
+          <p className="fear-header-label">THE FEAR SYSTEM</p>
           <h2>FEAR</h2>
-          <h3>THE FEAR SYSTEM: FOUR CHARACTERISTICS OF DICTATORSHIP</h3>
+          <h3>FOUR CHARACTERISTICS OF DICTATORSHIP</h3>
           <div className="fear-header-divider" />
-          <p className="fear-header-intro">
-            Explore each characteristic. Select a sector to understand how
-            dictatorship operates and sustains its power.
-          </p>
+          
         </header>
 
         <div className="fear-framework">
