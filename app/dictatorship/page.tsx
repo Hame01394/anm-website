@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -7,21 +8,13 @@ import { useState } from "react";
 ========================================================= */
 
 type GroupId = "dictator" | "military" | "security" | "loyalists";
-
-type Person = {
-  name: string;
-  description: string;
-  image: string;
-};
-
+type Person = { name: string; description: string; image: string };
 type FearId = "fear" | "corruption" | "incompetence" | "accountability";
-
 type DevelopmentArea = {
   number: string;
   title: string;
   description: string;
 };
-
 type FearPillar = {
   id: FearId;
   number: string;
@@ -58,7 +51,6 @@ const groups: Record<GroupId, Person[]> = {
       image: "/images/son.png",
     },
   ],
-
   military: [
     {
       name: "Filipos Weldehyones",
@@ -76,7 +68,6 @@ const groups: Record<GroupId, Person[]> = {
       image: "/images/military-teklai-habteselasie.png",
     },
   ],
-
   security: [
     {
       name: "Abraha Kassa Nemariam",
@@ -94,7 +85,6 @@ const groups: Record<GroupId, Person[]> = {
       image: "/images/security-col-gaim-tesfamichael.png",
     },
   ],
-
   loyalists: [
     {
       name: "Yemane Gebreab",
@@ -292,7 +282,6 @@ function Portrait({
       <div className="aop-photo">
         <img src={person.image} alt={person.name} />
       </div>
-
       <h3>{person.name}</h3>
       <p>{person.description}</p>
     </article>
@@ -329,9 +318,6 @@ function Circle({
   );
 }
 
-/* =========================================================
-   FEAR INTERACTIVE FOUR-QUARTER CIRCLE
-========================================================= */
 
 function FearCircle({
   activeFear,
@@ -340,38 +326,48 @@ function FearCircle({
   activeFear: FearId;
   onSelect: (id: FearId) => void;
 }) {
+  const [hoveredFear, setHoveredFear] = useState<FearId | null>(null);
+
   const sectors = [
     {
       id: "fear" as FearId,
       letter: "F",
       title: "FEAR",
       path: "M180 180 L180 25 A155 155 0 0 1 335 180 Z",
-      x: 245,
-      y: 105,
+      dx: 12,
+      dy: -12,
+      textX: 190,
+      textY: 60,
     },
     {
       id: "corruption" as FearId,
       letter: "E",
       title: "ENTRENCHED",
       path: "M180 180 L335 180 A155 155 0 0 1 180 335 Z",
-      x: 250,
-      y: 255,
+      dx: 12,
+      dy: 12,
+      textX: 180,
+      textY: 185,
     },
     {
       id: "incompetence" as FearId,
       letter: "A",
       title: "ADMINISTRATIVE",
       path: "M180 180 L180 335 A155 155 0 0 1 25 180 Z",
-      x: 105,
-      y: 255,
+      dx: -12,
+      dy: 12,
+      textX: 55,
+      textY: 190,
     },
     {
       id: "accountability" as FearId,
       letter: "R",
       title: "REFUSAL",
       path: "M180 180 L25 180 A155 155 0 0 1 180 25 Z",
-      x: 105,
-      y: 105,
+      dx: -12,
+      dy: -12,
+      textX: 40,
+      textY: 60,
     },
   ];
 
@@ -382,14 +378,120 @@ function FearCircle({
         className="fear-circle-svg"
         role="group"
         aria-label="Four characteristics of dictatorship"
+        onMouseLeave={() => setHoveredFear(null)}
       >
+        {/* FOUR VISUAL SECTORS */}
+
         {sectors.map((sector) => {
-          const active = activeFear === sector.id;
+          const pillar = fearPillars.find(
+            (item) => item.id === sector.id
+          );
+
+          const isHovered = hoveredFear === sector.id;
 
           return (
             <g
               key={sector.id}
-              className={`fear-sector ${active ? "is-active" : ""}`}
+              className={`fear-sector ${isHovered ? "is-hovered" : ""}`}
+              transform={
+                isHovered
+                  ? `translate(${sector.dx} ${sector.dy})`
+                  : "translate(0 0)"
+              }
+              pointerEvents="none"
+            >
+              <path
+                d={sector.path}
+                className="fear-sector-shape"
+              />
+
+              {!isHovered ? (
+                <>
+                  <text
+                    x={
+                      sector.id === "fear" ||
+                      sector.id === "corruption"
+                        ? 245
+                        : 115
+                    }
+                    y={
+                      sector.id === "fear" ||
+                      sector.id === "accountability"
+                        ? 105
+                        : 255
+                    }
+                    className="fear-sector-letter"
+                    textAnchor="middle"
+                  >
+                    {sector.letter}
+                  </text>
+
+                  <text
+                    x={
+                      sector.id === "fear" ||
+                      sector.id === "corruption"
+                        ? 245
+                        : 115
+                    }
+                    y={
+                      sector.id === "fear" ||
+                      sector.id === "accountability"
+                        ? 132
+                        : 282
+                    }
+                    className="fear-sector-label"
+                    textAnchor="middle"
+                  >
+                    {sector.title}
+                  </text>
+                </>
+              ) : (
+                <foreignObject
+                  x={sector.textX}
+                  y={sector.textY}
+                  width="125"
+                  height="95"
+                  className="fear-sector-content"
+                >
+                  <div className="fear-sector-content-inner">
+                    <span className="fear-sector-content-letter">
+                      {sector.letter}
+                    </span>
+
+                    <div className="fear-sector-content-title">
+                      {pillar?.title}
+                    </div>
+
+                    <div className="fear-sector-content-description">
+                      {pillar?.subtitle}
+                    </div>
+                  </div>
+                </foreignObject>
+              )}
+            </g>
+          );
+        })}
+
+        {/* FIXED INTERACTION AREAS — PREVENT HOVER FLICKER */}
+
+        {sectors.map((sector) => {
+          const pillar = fearPillars.find(
+            (item) => item.id === sector.id
+          );
+
+          return (
+            <path
+              key={`hit-${sector.id}`}
+              d={sector.path}
+              className="fear-sector-hit"
+              fill="transparent"
+              tabIndex={0}
+              role="button"
+              aria-label={`${sector.letter}: ${pillar?.title}`}
+              aria-pressed={activeFear === sector.id}
+              onMouseEnter={() => setHoveredFear(sector.id)}
+              onFocus={() => setHoveredFear(sector.id)}
+              onBlur={() => setHoveredFear(null)}
               onClick={() => onSelect(sector.id)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
@@ -397,35 +499,18 @@ function FearCircle({
                   onSelect(sector.id);
                 }
               }}
-              role="button"
-              tabIndex={0}
-              aria-label={`${sector.letter}: ${fearPillars.find((item) => item.id === sector.id)?.title}`}
-              aria-pressed={active}
-            >
-              <path d={sector.path} className="fear-sector-shape" />
-
-              <text
-                x={sector.x}
-                y={sector.y - 8}
-                className="fear-sector-letter"
-                textAnchor="middle"
-              >
-                {sector.letter}
-              </text>
-
-              <text
-                x={sector.x}
-                y={sector.y + 19}
-                className="fear-sector-label"
-                textAnchor="middle"
-              >
-                {sector.title}
-              </text>
-            </g>
+            />
           );
         })}
 
-        <circle cx="180" cy="180" r="39" className="fear-circle-centre" />
+        {/* CENTRAL FEAR CIRCLE — REMAINS FIXED */}
+
+        <circle
+          cx="180"
+          cy="180"
+          r="39"
+          className="fear-circle-centre"
+        />
 
         <text
           x="180"
@@ -436,13 +521,10 @@ function FearCircle({
           FEAR
         </text>
       </svg>
-
-      <p className="fear-circle-hint">
-        SELECT EACH CHARACTERISTIC TO EXPLORE
-      </p>
     </div>
   );
 }
+
 
 /* =========================================================
    EXPANDABLE FEAR SECTION
@@ -525,29 +607,27 @@ function FearSection({
 
 export default function DictatorshipPage() {
   const [activeGroup, setActiveGroup] = useState<GroupId | null>(null);
-const [hoveredGroup, setHoveredGroup] = useState<GroupId | null>(null);
-
-const displayedGroup = hoveredGroup ?? activeGroup;
+  const [hoveredGroup, setHoveredGroup] = useState<GroupId | null>(null);
+  const displayedGroup = hoveredGroup ?? activeGroup;
 
   const [activeFear, setActiveFear] = useState<FearId>("fear");
   const [openFear, setOpenFear] = useState<FearId | null>(null);
 
-  /* Desktop hover: every circle can be selected immediately. */
   const handleMouseEnter = (group: GroupId) => {
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia("(hover: hover)").matches
-  ) {
-    setHoveredGroup(group);
-  }
-};
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      setHoveredGroup(group);
+    }
+  };
 
-  /* Mobile tap: tap once to open, tap the same circle to close. */
-  const handleMobileSelect = (group: GroupId) => {
+  const handleGroupSelect = (group: GroupId) => {
     if (
       typeof window !== "undefined" &&
       !window.matchMedia("(hover: hover) and (pointer: fine)").matches
     ) {
+      setHoveredGroup(null);
       setActiveGroup((current) => (current === group ? null : group));
     }
   };
@@ -557,26 +637,29 @@ const displayedGroup = hoveredGroup ?? activeGroup;
     setOpenFear(id);
   };
 
+  const selectedPeople =
+    displayedGroup === "dictator"
+      ? groups.dictator.slice(1)
+      : displayedGroup
+        ? groups[displayedGroup]
+        : [];
+
   return (
     <main className="w-full overflow-hidden">
-            {/* =====================================================
+      {/* =====================================================
           SECTION 1 — HERO
       ===================================================== */}
 
-      <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#101f35] text-white">
-        {/* DICTATOR HERO IMAGE */}
+      <section className="relative flex h-[100svh] min-h-screen w-full items-center justify-center overflow-hidden bg-[#101f35] text-white">
         <div className="absolute inset-0">
           <img
             src="/images/isaias-afwerki-1.png"
             alt="Isaias Afwerki"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-[center_20%] md:object-center"
           />
         </div>
 
-        {/* DARK OVERLAY */}
-        <div className="pointer-events-none absolute inset-0 bg-[#101f35]/55" />
-
-        
+        <div className="pointer-events-none absolute inset-0 bg-[#101f35]/45 md:bg-[#101f35]/55" />
       </section>
 
       {/* =====================================================
@@ -605,94 +688,81 @@ const displayedGroup = hoveredGroup ?? activeGroup;
         </div>
 
         <div
-  className={`aop-stage ${displayedGroup ? "has-selection" : ""}`}
-  data-active={displayedGroup ?? "none"}
-  onMouseLeave={() => setHoveredGroup(null)}
->
-          <svg
-            className="aop-connectors"
-            viewBox="0 0 1000 600"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path className="line" d="M500 300 L150 105" />
-            <path className="line" d="M500 300 L850 105" />
-            <path className="line" d="M500 300 L500 520" />
-          </svg>
+          className="aop-stage"
+          onMouseLeave={() => setHoveredGroup(null)}
+        >
+          {/* FIXED ORBIT — CIRCLES NEVER MOVE OR DISAPPEAR */}
 
-          {/* CENTRAL DICTATOR CIRCLE */}
-          <div className="aop-node node-dictator">
-            <Circle
-              group="dictator"
-              active={activeGroup === "dictator"}
-              onHover={handleMouseEnter}
-              onSelect={handleMobileSelect}
-            />
+          <div className="aop-orbit">
+            <svg
+              className="aop-connectors"
+              viewBox="0 0 1000 1000"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path className="line" d="M500 500 L500 150" />
+              <path className="line" d="M500 500 L803 675" />
+              <path className="line" d="M500 500 L197 675" />
+            </svg>
+
+            <div className="aop-node node-dictator">
+              <Circle
+                group="dictator"
+                active={displayedGroup === "dictator"}
+                onHover={handleMouseEnter}
+                onSelect={handleGroupSelect}
+              />
+            </div>
+
+            <div className="aop-node node-military">
+              <Circle
+                group="military"
+                active={displayedGroup === "military"}
+                onHover={handleMouseEnter}
+                onSelect={handleGroupSelect}
+              />
+            </div>
+
+            <div className="aop-node node-security">
+              <Circle
+                group="security"
+                active={displayedGroup === "security"}
+                onHover={handleMouseEnter}
+                onSelect={handleGroupSelect}
+              />
+            </div>
+
+            <div className="aop-node node-loyalists">
+              <Circle
+                group="loyalists"
+                active={displayedGroup === "loyalists"}
+                onHover={handleMouseEnter}
+                onSelect={handleGroupSelect}
+              />
+            </div>
           </div>
 
-          {/* MILITARY */}
-          <div className="aop-node node-military">
-            <Circle
-              group="military"
-              active={activeGroup === "military"}
-              onHover={handleMouseEnter}
-              onSelect={handleMobileSelect}
-            />
-          </div>
+          {/* SELECTED GROUP DETAILS — BELOW THE FIXED ORBIT */}
 
-          {/* SECURITY */}
-          <div className="aop-node node-security">
-            <Circle
-              group="security"
-              active={activeGroup === "security"}
-              onHover={handleMouseEnter}
-              onSelect={handleMobileSelect}
-            />
-          </div>
-
-          {/* POLITICAL LOYALISTS */}
-          <div className="aop-node node-loyalists">
-            <Circle
-              group="loyalists"
-              active={activeGroup === "loyalists"}
-              onHover={handleMouseEnter}
-              onSelect={handleMobileSelect}
-            />
-          </div>
-
-          {/* EXPANDED GROUP */}
           {displayedGroup !== null && (
             <div
-              className={`aop-selected-view aop-layout-${activeGroup}`}
-              key={activeGroup}
+              className={`aop-selected-view aop-layout-${displayedGroup}`}
+              key={displayedGroup}
             >
               <h2 className="aop-selected-title">
-                {displayedGroup === "dictator"
-  ? "DICTATOR AND FAMILY"
-  : displayedGroup
-    ? circleLabels[displayedGroup].toUpperCase()
-    : ""}
+                {circleLabels[displayedGroup].toUpperCase()}
               </h2>
 
-              {/* CENTRAL LEADERSHIP */}
               <div className="aop-leader">
                 <Portrait
                   person={groups.dictator[0]}
                   className="aop-leader-person"
                 />
-
                 <p className="aop-leader-label">CENTRAL LEADERSHIP</p>
               </div>
 
-              {/* SELECTED GROUP MEMBERS */}
               <div className="aop-portrait-layout">
-                {(
-  displayedGroup === "dictator"
-    ? groups.dictator.slice(1)
-    : displayedGroup
-      ? groups[displayedGroup]
-      : []
-).map((person, index) => (
+                {selectedPeople.map((person, index) => (
                   <Portrait
                     key={person.name}
                     person={person}
@@ -712,13 +782,9 @@ const displayedGroup = hoveredGroup ?? activeGroup;
       <section id="fear-system" className="fear-section">
         <header className="fear-header">
           <p className="fear-header-label">THE CONSEQUENCES OF DICTATORSHIP</p>
-
           <h2>FEAR</h2>
-
           <h3>THE FEAR SYSTEM: FOUR CHARACTERISTICS OF DICTATORSHIP</h3>
-
           <div className="fear-header-divider" />
-
           <p className="fear-header-intro">
             Explore each characteristic. Select a sector to understand how
             dictatorship operates and sustains its power.
@@ -732,21 +798,7 @@ const displayedGroup = hoveredGroup ?? activeGroup;
               onSelect={handleFearSelect}
             />
 
-            <div className="fear-selected-description">
-              <span>
-                {fearPillars.find((pillar) => pillar.id === activeFear)?.letter}
-              </span>
-
-              <div>
-                <h3>
-                  {fearPillars.find((pillar) => pillar.id === activeFear)?.title}
-                </h3>
-
-                <p>
-                  {fearPillars.find((pillar) => pillar.id === activeFear)?.subtitle}
-                </p>
-              </div>
-            </div>
+            
           </div>
 
           <div className="fear-framework-statement">
@@ -758,8 +810,6 @@ const displayedGroup = hoveredGroup ?? activeGroup;
             <span className="fear-statement-line" />
           </div>
         </div>
-
-        {/* FOUR EXPANDABLE CHARACTERISTICS */}
 
         <div className="fear-pillars-container">
           <div className="fear-pillars-heading">
@@ -790,13 +840,10 @@ const displayedGroup = hoveredGroup ?? activeGroup;
       </section>
 
       {/* =====================================================
-          SECTION 4 — THE SYSTEM OF FEAR: NATIONAL CONSEQUENCES
+          SECTION 4 — NATIONAL CONSEQUENCES
       ===================================================== */}
 
-      <section
-        id="national-consequences"
-        className="consequence-section"
-      >
+      <section id="national-consequences" className="consequence-section">
         <div className="consequence-container">
           <div className="consequence-heading">
             <p>UNDERSTANDING THE CONSEQUENCES</p>
@@ -818,11 +865,8 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           <div className="consequence-diagram">
             <div className="consequence-foundation">
               <span className="consequence-number">01</span>
-
               <p className="consequence-label">THE SYSTEMIC CONSEQUENCE</p>
-
               <h3>A BROKEN STATE</h3>
-
               <p className="consequence-description">
                 National institutions lose their independence, credibility
                 and capacity to serve the public.
@@ -839,11 +883,8 @@ const displayedGroup = hoveredGroup ?? activeGroup;
             <div className="consequence-middle">
               <article className="consequence-card">
                 <span className="consequence-number">02</span>
-
                 <p className="consequence-label">ECONOMIC CONSEQUENCE</p>
-
                 <h3>A WEAKENED ECONOMY</h3>
-
                 <p>
                   Mismanagement, corruption and restrictions on economic
                   freedom undermine prosperity and opportunity.
@@ -852,11 +893,8 @@ const displayedGroup = hoveredGroup ?? activeGroup;
 
               <article className="consequence-card">
                 <span className="consequence-number">03</span>
-
                 <p className="consequence-label">SOCIAL CONSEQUENCE</p>
-
                 <h3>A SILENCED SOCIETY</h3>
-
                 <p>
                   Fear and repression destroy public trust, restrict freedom
                   and weaken civic participation.
@@ -876,11 +914,8 @@ const displayedGroup = hoveredGroup ?? activeGroup;
               <p className="consequence-final-label">
                 THE NATIONAL CONSEQUENCE
               </p>
-
               <h3>A STOLEN FUTURE</h3>
-
               <div className="consequence-final-divider" />
-
               <p className="consequence-final-description">
                 The crisis is not simply a failure of leadership. It is the
                 consequence of a system that places the survival of those in
@@ -928,18 +963,22 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           line-height: 1.9;
         }
 
+        /* The stage contains the orbit and the details beneath it. */
         .aop-stage {
           position: relative;
           width: 100%;
-          max-width: 1150px;
-          height: 600px;
+          max-width: 1050px;
           margin: 0 auto;
-          isolation: isolate;
           overflow: visible;
         }
 
-        .aop-stage.has-selection {
-          height: 790px;
+        /* Fixed square orbit, independent of selection state. */
+        .aop-orbit {
+          position: relative;
+          width: 100%;
+          max-width: 760px;
+          aspect-ratio: 1 / 1;
+          margin: 0 auto;
         }
 
         .aop-connectors {
@@ -949,65 +988,53 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           height: 100%;
           z-index: 0;
           pointer-events: none;
-          transition: opacity 0.25s ease;
         }
 
         .aop-connectors .line {
           fill: none;
           stroke: #c6a45c;
-          stroke-width: 2;
-          opacity: 0.75;
-        }
-
-        .aop-stage.has-selection .aop-connectors {
-          opacity: 0;
+          stroke-width: 2.2;
+          opacity: 0.8;
         }
 
         .aop-node {
           position: absolute;
-          z-index: 3;
+          z-index: 2;
           display: flex;
           align-items: center;
           justify-content: center;
-          transition:
-            left 0.4s ease,
-            right 0.4s ease,
-            top 0.4s ease,
-            bottom 0.4s ease,
-            opacity 0.25s ease,
-            transform 0.4s ease;
-        }
-
-        /* INITIAL CIRCLE POSITIONS */
-
-        .node-dictator {
-          left: 50%;
-          top: 50%;
+          width: 145px;
+          height: 145px;
           transform: translate(-50%, -50%);
         }
 
+        /* Four fixed positions: one centre and three equally spaced. */
+        .node-dictator {
+          left: 50%;
+          top: 50%;
+        }
+
         .node-military {
-          left: 7%;
-          top: 7%;
+          left: 50%;
+          top: 15%;
         }
 
         .node-security {
-          right: 7%;
-          top: 7%;
+          left: 80.3%;
+          top: 67.5%;
         }
 
         .node-loyalists {
-          left: 50%;
-          bottom: 3%;
-          transform: translateX(-50%);
+          left: 19.7%;
+          top: 67.5%;
         }
 
         .aop-circle {
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 145px;
-          height: 145px;
+          width: 100%;
+          height: 100%;
           padding: 18px;
           border: 2px solid #c6a45c;
           border-radius: 50%;
@@ -1019,8 +1046,7 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           transition:
             background 0.3s ease,
             border-color 0.3s ease,
-            box-shadow 0.3s ease,
-            transform 0.3s ease;
+            box-shadow 0.3s ease;
         }
 
         .aop-circle span {
@@ -1043,62 +1069,20 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           outline-offset: 5px;
         }
 
-        /* SELECTED GROUP VIEW */
-
+        /* Selected details are in normal document flow. */
         .aop-selected-view {
-  position: relative !important;
-  inset: auto !important;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  grid-column: 1 / -1;
-  grid-row: auto;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  padding: 30px 0 35px;
-  overflow: visible;
-  transform: none !important;
-  z-index: 1;
-}
-
-.aop-stage.has-selection {
-  display: grid;
-  height: auto !important;
-  min-height: 0;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: min-content;
-  align-content: start;
-  overflow: visible;
-  padding-bottom: 35px;
-}
-
-.aop-section {
-  position: relative;
-  height: auto;
-  min-height: 0;
-  overflow: visible;
-}
-
-.fear-section {
-  position: relative;
-  clear: both;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  margin-top: 0;
-  z-index: 0;
-}
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 22px;
+          width: 100%;
+          margin: 24px auto 0;
+          padding: 28px 0 35px;
+          animation: aopAppear 0.3s ease both;
+        }
 
         .aop-selected-title {
-          position: absolute;
-          top: 190px;
-          left: 50%;
-          width: max-content;
-          max-width: 80%;
-          transform: translateX(-50%);
           margin: 0;
           color: #e4c47c;
           font-size: 17px;
@@ -1107,16 +1091,13 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           text-align: center;
         }
 
-        /* ALL PORTRAITS ARE CIRCULAR */
-
         .aop-person {
           width: 125px;
           max-width: 125px;
           min-width: 0;
           margin: 0;
-          text-align: center;
           color: #ffffff;
-          pointer-events: auto;
+          text-align: center;
         }
 
         .aop-photo {
@@ -1148,34 +1129,20 @@ const displayedGroup = hoveredGroup ?? activeGroup;
         }
 
         .aop-person p {
-          margin: 0 auto;
           max-width: 125px;
+          margin: 0 auto;
           color: #d2dbe3;
           font-size: 10px;
           line-height: 1.5;
         }
 
-        /* CENTRAL LEADERSHIP */
-
         .aop-leader {
-          position: absolute;
-          top: 230px;
-          left: 50%;
           width: 125px;
-          transform: translateX(-50%);
           text-align: center;
         }
 
         .aop-leader-person {
           margin: 0 auto;
-        }
-
-        .aop-leader-person h3 {
-          display: block;
-        }
-
-        .aop-leader-person > p {
-          display: none;
         }
 
         .aop-leader-label {
@@ -1188,151 +1155,18 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           white-space: nowrap;
         }
 
-        /* THREE REMAINING CIRCLES — EVEN TOP ROW */
-
-        .aop-stage.has-selection .aop-node {
-          top: 5%;
-          bottom: auto;
-          left: 50%;
-          right: auto;
-          transform: translateX(-50%);
-        }
-
-        .aop-stage.has-selection .node-dictator,
-        .aop-stage.has-selection .node-military,
-        .aop-stage.has-selection .node-security,
-        .aop-stage.has-selection .node-loyalists {
-          bottom: auto;
-        }
-
-        /* When DICTATOR is selected: military, security, loyalists */
-
-        .aop-stage[data-active="dictator"] .node-dictator {
-          display: none;
-        }
-
-        .aop-stage[data-active="dictator"] .node-military {
-          left: 16.666%;
-        }
-
-        .aop-stage[data-active="dictator"] .node-security {
-          left: 50%;
-        }
-
-        .aop-stage[data-active="dictator"] .node-loyalists {
-          left: 83.333%;
-        }
-
-        /* When MILITARY is selected: dictator, security, loyalists */
-
-        .aop-stage[data-active="military"] .node-military {
-          display: none;
-        }
-
-        .aop-stage[data-active="military"] .node-dictator {
-          left: 16.666%;
-        }
-
-        .aop-stage[data-active="military"] .node-security {
-          left: 50%;
-        }
-
-        .aop-stage[data-active="military"] .node-loyalists {
-          left: 83.333%;
-        }
-
-        /* When SECURITY is selected: dictator, military, loyalists */
-
-        .aop-stage[data-active="security"] .node-security {
-          display: none;
-        }
-
-        .aop-stage[data-active="security"] .node-dictator {
-          left: 16.666%;
-        }
-
-        .aop-stage[data-active="security"] .node-military {
-          left: 50%;
-        }
-
-        .aop-stage[data-active="security"] .node-loyalists {
-          left: 83.333%;
-        }
-
-        /* When LOYALISTS are selected: dictator, military, security */
-
-        .aop-stage[data-active="loyalists"] .node-loyalists {
-          display: none;
-        }
-
-        .aop-stage[data-active="loyalists"] .node-dictator {
-          left: 16.666%;
-        }
-
-        .aop-stage[data-active="loyalists"] .node-military {
-          left: 50%;
-        }
-
-        .aop-stage[data-active="loyalists"] .node-security {
-          left: 83.333%;
-        }
-
-        /* GROUP MEMBER PORTRAITS */
-
         .aop-portrait-layout {
-          position: absolute;
-          top: 475px;
-          left: 50%;
           display: grid;
           grid-template-columns: repeat(3, 125px);
+          justify-content: center;
           gap: 22px;
-          transform: translateX(-50%);
+          width: 100%;
         }
 
-        /* Dictator and Family: only wife and son below Isaias */
-
-        .aop-layout-dictator .aop-selected-title {
-          top: 190px;
-        }
-
-        .aop-layout-dictator .aop-leader {
-          top: 230px;
-        }
-
+        /* Family portraits are centred and spaced evenly. */
         .aop-layout-dictator .aop-portrait-layout {
-          top: 485px;
           grid-template-columns: repeat(2, 125px);
-          gap: 55px;
-        }
-
-        /* Center the two family members as a pair */
-
-        .aop-layout-dictator .aop-group-person-1 {
-          grid-column: 1;
-        }
-
-        .aop-layout-dictator .aop-group-person-2 {
-          grid-column: 2;
-        }
-
-        /* Military, security and loyalist group layouts */
-
-        .aop-layout-military .aop-selected-title,
-        .aop-layout-security .aop-selected-title,
-        .aop-layout-loyalists .aop-selected-title {
-          top: 190px;
-        }
-
-        .aop-layout-military .aop-leader,
-        .aop-layout-security .aop-leader,
-        .aop-layout-loyalists .aop-leader {
-          top: 230px;
-        }
-
-        .aop-layout-military .aop-portrait-layout,
-        .aop-layout-security .aop-portrait-layout,
-        .aop-layout-loyalists .aop-portrait-layout {
-          top: 485px;
+          gap: 45px;
         }
 
         @keyframes aopAppear {
@@ -1351,6 +1185,8 @@ const displayedGroup = hoveredGroup ?? activeGroup;
         ===================================================== */
 
         .fear-section {
+          position: relative;
+          clear: both;
           width: 100%;
           background: #ffffff;
           color: #101f35;
@@ -1415,90 +1251,120 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           margin: 0 auto;
         }
 
-        .fear-circle-wrap {
-          width: 100%;
-          max-width: 430px;
-          margin: 0 auto;
-        }
+       
 
-        .fear-circle-svg {
-          display: block;
-          width: 100%;
-          height: auto;
-          overflow: visible;
-        }
+.fear-circle-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
 
-        .fear-sector {
-          cursor: pointer;
-          outline: none;
-          transform-origin: 180px 180px;
-          transition: transform 0.35s ease;
-        }
+.fear-sector {
+  transition: transform 0.35s ease;
+}
 
-        .fear-sector-shape {
-          fill: #ffffff;
-          stroke: #c6a45c;
-          stroke-width: 2.2;
-          transition:
-            fill 0.3s ease,
-            stroke 0.3s ease,
-            filter 0.3s ease;
-        }
+.fear-sector-shape {
+  fill: #ffffff;
+  stroke: #c6a45c;
+  stroke-width: 2.2;
+  transition:
+    fill 0.3s ease,
+    stroke 0.3s ease,
+    filter 0.3s ease;
+}
 
-        .fear-sector:hover .fear-sector-shape,
-        .fear-sector.is-active .fear-sector-shape {
-          fill: #e6c987;
-          stroke: #ffffff;
-          filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.3));
-        }
+.fear-sector.is-hovered .fear-sector-shape {
+  fill: #203d5c;
+  stroke: #e6c987;
+  stroke-width: 3;
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.3));
+}
 
-        .fear-sector.is-active {
-          transform: scale(1.045);
-        }
+.fear-sector-hit {
+  cursor: pointer;
+  fill: transparent;
+  stroke: transparent;
+  pointer-events: all;
+  outline: none;
+}
 
-        .fear-sector:focus-visible .fear-sector-shape {
-          stroke: #ffffff;
-          stroke-width: 5;
-        }
+.fear-sector-hit:focus-visible {
+  stroke: #c6a45c;
+  stroke-width: 4;
+}
 
-        .fear-sector-letter {
-          fill: #101f35;
-          font-size: 38px;
-          font-weight: 900;
-          pointer-events: none;
-        }
+.fear-sector-letter {
+  fill: #101f35;
+  font-size: 38px;
+  font-weight: 900;
+  pointer-events: none;
+}
 
-        .fear-sector-label {
-          fill: #101f35;
-          font-size: 9px;
-          font-weight: 900;
-          letter-spacing: 0.035em;
-          pointer-events: none;
-        }
+.fear-sector-label {
+  fill: #101f35;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.035em;
+  pointer-events: none;
+}
 
-        .fear-circle-centre {
-          fill: #101f35;
-          stroke: #c6a45c;
-          stroke-width: 3;
-          pointer-events: none;
-        }
+.fear-sector-content {
+  overflow: visible;
+  pointer-events: none;
+}
 
-        .fear-circle-centre-text {
-          fill: #ffffff;
-          font-size: 17px;
-          font-weight: 900;
-          letter-spacing: 0.08em;
-          pointer-events: none;
-        }
+.fear-sector-content-inner {
+  width: 125px;
+  height: 95px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  color: #ffffff;
+  text-align: center;
+}
 
-        .fear-circle-hint {
-          margin: 15px 0 0;
-          color: #d4dce5;
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.18em;
-          text-align: center;
-        }
+.fear-sector-content-letter {
+  margin-bottom: 4px;
+  color: #e6c987;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.fear-sector-content-title {
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.fear-sector-content-description {
+  margin-top: 5px;
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.fear-circle-centre {
+  fill: #101f35;
+  stroke: #c6a45c;
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.fear-circle-centre-text {
+  fill: #ffffff;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
 
         .fear-selected-description {
           display: flex;
@@ -1564,8 +1430,6 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           height: 1px;
           background: #c6a45c;
         }
-
-        /* EXPANDABLE FEAR PILLARS */
 
         .fear-pillars-container {
           max-width: 1200px;
@@ -1813,7 +1677,7 @@ const displayedGroup = hoveredGroup ?? activeGroup;
         }
 
         /* =====================================================
-           FINAL NATIONAL CONSEQUENCES DIAGRAM
+           NATIONAL CONSEQUENCES
         ===================================================== */
 
         .consequence-section {
@@ -2086,17 +1950,16 @@ const displayedGroup = hoveredGroup ?? activeGroup;
         ===================================================== */
 
         @media (max-width: 900px) and (min-width: 601px) {
-          .aop-stage {
-            height: 600px;
+          .aop-orbit {
+            max-width: 650px;
           }
 
-          .aop-stage.has-selection {
-            height: 760px;
+          .aop-node {
+            width: 120px;
+            height: 120px;
           }
 
           .aop-circle {
-            width: 120px;
-            height: 120px;
             padding: 12px;
           }
 
@@ -2131,26 +1994,6 @@ const displayedGroup = hoveredGroup ?? activeGroup;
             gap: 35px;
           }
 
-          .aop-layout-dictator .aop-leader {
-            top: 220px;
-          }
-
-          .aop-layout-dictator .aop-portrait-layout {
-            top: 455px;
-          }
-
-          .aop-layout-military .aop-leader,
-          .aop-layout-security .aop-leader,
-          .aop-layout-loyalists .aop-leader {
-            top: 220px;
-          }
-
-          .aop-layout-military .aop-portrait-layout,
-          .aop-layout-security .aop-portrait-layout,
-          .aop-layout-loyalists .aop-portrait-layout {
-            top: 455px;
-          }
-
           .fear-pillar-overview {
             grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.2fr);
             gap: 24px;
@@ -2167,202 +2010,67 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           }
 
           .aop-heading {
-            margin-bottom: 25px;
+            margin-bottom: 15px;
           }
 
           .aop-heading p {
             font-size: 14px;
           }
 
-          .aop-stage,
-          .aop-stage.has-selection {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            grid-auto-rows: auto;
-            justify-items: center;
-            align-items: center;
-            gap: 22px 5px;
-            height: auto;
-            min-height: 0;
-            padding: 15px 0 25px;
+          /*
+            Keep the same orbit geometry on mobile.
+            The circles remain in fixed positions instead of
+            becoming a grid or changing position when selected.
+          */
+          .aop-orbit {
+            width: 100%;
+            max-width: 430px;
+            aspect-ratio: 1 / 1;
           }
 
           .aop-connectors {
-            display: none;
+            display: block;
+          }
+
+          .aop-connectors .line {
+            stroke-width: 2.5;
           }
 
           .aop-node {
-            position: relative;
-            inset: auto !important;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            transform: none !important;
-          }
-
-          /* Initial mobile arrangement */
-
-          .aop-stage:not(.has-selection) .node-military {
-            grid-column: 1;
-            grid-row: 1;
-          }
-
-          .aop-stage:not(.has-selection) .node-dictator {
-            grid-column: 2;
-            grid-row: 1;
-          }
-
-          .aop-stage:not(.has-selection) .node-security {
-            grid-column: 3;
-            grid-row: 1;
-          }
-
-          .aop-stage:not(.has-selection) .node-loyalists {
-            grid-column: 2;
-            grid-row: 2;
+            width: clamp(78px, 22vw, 105px);
+            height: clamp(78px, 22vw, 105px);
           }
 
           .aop-circle {
-            width: min(100%, 105px);
-            height: auto;
-            aspect-ratio: 1 / 1;
-            padding: 8px;
+            width: 100%;
+            height: 100%;
+            padding: 7px;
           }
 
           .aop-circle span {
-            font-size: 11px;
-            line-height: 1.35;
+            font-size: clamp(9px, 2.7vw, 11px);
+            line-height: 1.3;
           }
-
-          /* Selected mobile arrangement: remaining circles in one row */
-
-          .aop-stage.has-selection .aop-node {
-            position: relative;
-            inset: auto !important;
-            top: auto !important;
-            right: auto !important;
-            bottom: auto !important;
-            left: auto !important;
-            width: 100%;
-            transform: none !important;
-          }
-
-          .aop-stage.has-selection .node-dictator,
-          .aop-stage.has-selection .node-military,
-          .aop-stage.has-selection .node-security,
-          .aop-stage.has-selection .node-loyalists {
-            grid-row: 1;
-          }
-
-          /* Dictator selected: military, security, loyalists */
-
-          .aop-stage[data-active="dictator"] .node-dictator {
-            display: none;
-          }
-
-          .aop-stage[data-active="dictator"] .node-military {
-            grid-column: 1;
-          }
-
-          .aop-stage[data-active="dictator"] .node-security {
-            grid-column: 2;
-          }
-
-          .aop-stage[data-active="dictator"] .node-loyalists {
-            grid-column: 3;
-          }
-
-          /* Military selected: dictator, security, loyalists */
-
-          .aop-stage[data-active="military"] .node-military {
-            display: none;
-          }
-
-          .aop-stage[data-active="military"] .node-dictator {
-            grid-column: 1;
-          }
-
-          .aop-stage[data-active="military"] .node-security {
-            grid-column: 2;
-          }
-
-          .aop-stage[data-active="military"] .node-loyalists {
-            grid-column: 3;
-          }
-
-          /* Security selected: dictator, military, loyalists */
-
-          .aop-stage[data-active="security"] .node-security {
-            display: none;
-          }
-
-          .aop-stage[data-active="security"] .node-dictator {
-            grid-column: 1;
-          }
-
-          .aop-stage[data-active="security"] .node-military {
-            grid-column: 2;
-          }
-
-          .aop-stage[data-active="security"] .node-loyalists {
-            grid-column: 3;
-          }
-
-          /* Loyalists selected: dictator, military, security */
-
-          .aop-stage[data-active="loyalists"] .node-loyalists {
-            display: none;
-          }
-
-          .aop-stage[data-active="loyalists"] .node-dictator {
-            grid-column: 1;
-          }
-
-          .aop-stage[data-active="loyalists"] .node-military {
-            grid-column: 2;
-          }
-
-          .aop-stage[data-active="loyalists"] .node-security {
-            grid-column: 3;
-          }
-
-          /* Expanded details on mobile */
 
           .aop-selected-view {
-            position: relative;
-            inset: auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            grid-column: 1 / -1;
-            width: 100%;
-            padding: 25px 0 10px;
+            gap: 18px;
+            margin-top: 16px;
+            padding: 20px 0 10px;
           }
 
           .aop-selected-title {
-            position: relative;
-            inset: auto;
-            order: 0;
             width: 100%;
-            max-width: 100%;
-            transform: none;
             font-size: 14px;
             line-height: 1.5;
           }
 
           .aop-leader {
-            position: relative;
-            inset: auto;
-            order: 1;
-            width: 115px;
-            transform: none;
+            width: 112px;
           }
 
           .aop-leader-person {
-            width: 115px;
-            max-width: 115px;
+            width: 112px;
+            max-width: 112px;
           }
 
           .aop-leader-label {
@@ -2370,29 +2078,15 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           }
 
           .aop-portrait-layout {
-            position: relative;
-            inset: auto;
-            order: 2;
-            display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            width: 100%;
             gap: 10px;
-            transform: none;
+            width: 100%;
           }
 
           .aop-layout-dictator .aop-portrait-layout {
-            position: relative;
-            inset: auto;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            width: min(100%, 260px);
-            gap: 20px;
-            transform: none;
-          }
-
-          .aop-layout-dictator .aop-group-person-1,
-          .aop-layout-dictator .aop-group-person-2 {
-            grid-column: auto;
-            grid-row: auto;
+            gap: 24px;
+            width: min(100%, 280px);
           }
 
           .aop-person {
@@ -2400,20 +2094,15 @@ const displayedGroup = hoveredGroup ?? activeGroup;
             max-width: none;
           }
 
-          .aop-photo {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-          }
-
           .aop-person h3 {
-            margin-top: 9px;
-            font-size: 11px;
-            line-height: 1.5;
+            margin-top: 8px;
+            font-size: 10px;
+            line-height: 1.45;
           }
 
           .aop-person p {
-            font-size: 10px;
-            line-height: 1.6;
+            font-size: 9px;
+            line-height: 1.5;
           }
 
           .fear-header {
@@ -2438,8 +2127,10 @@ const displayedGroup = hoveredGroup ?? activeGroup;
           }
 
           .fear-circle-wrap {
-            max-width: 350px;
-          }
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
 
           .fear-sector-letter {
             font-size: 35px;
@@ -2607,19 +2298,6 @@ const displayedGroup = hoveredGroup ?? activeGroup;
             height: 34px;
           }
 
-          .branch-horizontal {
-            left: 25%;
-            width: 50%;
-          }
-
-          .branch-left {
-            left: 25%;
-          }
-
-          .branch-right {
-            right: 25%;
-          }
-
           .consequence-middle {
             grid-template-columns: 1fr;
             gap: 13px;
@@ -2673,16 +2351,6 @@ const displayedGroup = hoveredGroup ?? activeGroup;
             transition-duration: 0.01ms !important;
           }
         }
-          /* Keep circles stationary during desktop hover */
-@media (hover: hover) and (pointer: fine) {
-  .aop-stage:not(.has-selection) .aop-node {
-    transition: none;
-  }
-
-  .aop-stage:not(.has-selection) .aop-node:hover {
-    z-index: 5;
-  }
-}
       `}</style>
     </main>
   );
