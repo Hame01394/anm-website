@@ -30,7 +30,7 @@ const groups: Record<GroupId, Person[]> = {
       name: "ኢሰያስ ኣፈወርቂ",
       description:
         "ኣብ ልዕሊ መንግስቲን ትካላቱን ብውልቃዊ ስልጣን ቁጽጽር ዘካይድ ቀንዲ ሰብ።",
-      image: "/images/isaias-afwerki-1.png",
+      image: "/images/isaias-afwerki-2.png",
     },
     {
       name: "ሳባ ሃይለ",

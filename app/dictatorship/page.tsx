@@ -648,23 +648,25 @@ export default function DictatorshipPage() {
     <main className="w-full overflow-hidden">
       
    
+
 {/* =====================================================
     SECTION 1 — HERO
 ===================================================== */}
 
-<section className="relative grid min-h-[100svh] w-full grid-cols-1 items-start overflow-hidden bg-[#101f35] text-white md:min-h-[100svh] md:grid-cols-2 md:items-center md:px-12 lg:px-20">
+<section className="relative grid min-h-screen w-full grid-cols-1 overflow-hidden bg-[#101f35] text-white md:min-h-screen md:grid-cols-2 md:items-stretch">
 
   {/* PORTRAIT */}
-  <div className="relative h-[55svh] min-h-[360px] w-full overflow-hidden md:h-[100svh] md:min-h-0">
+  <div className="relative flex min-h-[55svh] w-full items-center justify-center overflow-hidden bg-[#101f35] md:min-h-screen">
     <img
       src="/images/isaias-afwerki-2.png"
       alt="Isaias Afwerki"
-      className="absolute inset-0 h-full w-full object-cover object-center md:object-contain"
+      className="relative block h-auto max-h-[65svh] w-full object-contain md:absolute md:inset-0 md:h-full md:max-h-none md:w-full md:object-contain"
+      fetchPriority="high"
     />
   </div>
 
   {/* STATEMENT */}
-  <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center justify-center px-6 pb-12 pt-8 text-center md:min-h-[100svh] md:px-8 md:py-16">
+  <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center justify-center px-6 py-12 text-center md:min-h-screen md:px-8 md:py-16">
 
     <p className="text-lg font-bold leading-relaxed tracking-wide sm:text-xl md:text-2xl lg:text-3xl">
       Africa’s Longest-Ruling Dictator. Eritrea’s First and Only
@@ -680,6 +682,7 @@ export default function DictatorshipPage() {
 
   </div>
 </section>
+
 
       {/* =====================================================
           SECTION 2 — ARCHITECTURE OF POWER

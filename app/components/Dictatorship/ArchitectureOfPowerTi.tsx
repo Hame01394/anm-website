@@ -17,7 +17,7 @@ const groups: Record<GroupId, Person[]> = {
       name: "Isaias Afwerki",
       description:
         "ኣብ ልዕሊ መንግስቲን ትካላቱን ውልቃዊ ቁጽጽር ዘካይድ ቀንዲ ሰብ።",
-      image: "/images/isaias-afwerki-1.png",
+      image: "/images/isaias-afwerki-2.png",
     },
     {
       name: "Saba Haile",
