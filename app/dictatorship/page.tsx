@@ -650,17 +650,17 @@ export default function DictatorshipPage() {
           SECTION 1 — HERO
       ===================================================== */}
 
-      <section className="relative flex h-[100svh] min-h-0 w-full items-center justify-center overflow-hidden bg-[#101f35] text-white">
-        <div className="absolute inset-0">
-          <img
-            src="/images/isaias-afwerki-1.png"
-            alt="Isaias Afwerki"
-            className="h-full w-full object-cover object-[center_20%] md:object-center"
-          />
-        </div>
+      <section className="relative flex h-[85svh] min-h-0 w-full items-center justify-center overflow-hidden bg-[#101f35] text-white md:h-[100svh]">
+  <div className="absolute inset-0">
+    <img
+      src="/images/isaias-afwerki-1.png"
+      alt="Isaias Afwerki"
+      className="h-full w-full object-cover object-[center_20%] md:object-center"
+    />
+  </div>
 
-        <div className="pointer-events-none absolute inset-0 bg-[#101f35]/20 md:bg-[#101f35]/55" />
-      </section>
+  <div className="pointer-events-none absolute inset-0 bg-[#101f35]/20 md:bg-[#101f35]/55" />
+</section>
 
       {/* =====================================================
           SECTION 2 — ARCHITECTURE OF POWER
