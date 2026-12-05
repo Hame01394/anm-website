@@ -36,7 +36,7 @@ const groups: Record<GroupId, Person[]> = {
       name: "Isaias Afwerki",
       description:
         "The central figure exercising personal control over the government and its institutions.",
-      image: "/images/isaias-afwerki-1.png",
+      image: "/images/isaias-afwerki-2.png",
     },
     {
       name: "Saba Haile",
@@ -646,19 +646,38 @@ export default function DictatorshipPage() {
 
   return (
     <main className="w-full overflow-hidden">
+      
       {/* =====================================================
           SECTION 1 — HERO
       ===================================================== */}
 
-      <section className="relative h-[100svh] w-full overflow-hidden bg-black text-white">
-  <img
-    src="/images/isaias-afwerki-1.png"
-    alt="Isaias Afwerki"
-    className="absolute inset-0 h-full w-full object-cover object-center"
-  />
+      <section className="relative grid min-h-[100svh] w-full grid-cols-1 items-center overflow-hidden bg-[#101f35] text-white md:grid-cols-2 md:px-12 lg:px-20">
 
-  <div className="pointer-events-none absolute inset-0 bg-[#101f35]/10 md:bg-[#101f35]/55" />
-</section>
+        {/* PORTRAIT */}
+        <div className="relative flex h-[42svh] min-h-[280px] w-full items-center justify-center md:h-[100svh] md:min-h-0">
+          <img
+            src="/images/isaias-afwerki-2.png"
+            alt="Isaias Afwerki"
+            className="h-full w-full object-contain object-center"
+          />
+        </div>
+
+        {/* STATEMENT */}
+        <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center justify-center px-6 pb-12 pt-5 text-center md:min-h-[100svh] md:px-8 md:py-16">
+          <p className="text-lg font-bold leading-relaxed tracking-wide sm:text-xl md:text-2xl lg:text-3xl">
+            Africa’s Longest-Ruling Dictator. Eritrea’s First and Only
+            Dictator. Four Decades of One-Man Rule — Two Generations.
+          </p>
+
+          <div className="my-7 h-[2px] w-20 shrink-0 bg-[#c6a45c] md:my-10" />
+
+          <p className="text-base font-bold leading-relaxed tracking-wide sm:text-lg md:text-xl lg:text-2xl">
+            The Most Backward, Brutal, Corrupt, Incompetent, Cowardly and
+            Isolationist Dictator in World History.
+          </p>
+        </div>
+      </section>
+
 
       {/* =====================================================
           SECTION 2 — ARCHITECTURE OF POWER
