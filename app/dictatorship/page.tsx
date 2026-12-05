@@ -659,7 +659,7 @@ export default function DictatorshipPage() {
           />
         </div>
 
-        <div className="pointer-events-none absolute inset-0 bg-[#101f35]/45 md:bg-[#101f35]/55" />
+        <div className="pointer-events-none absolute inset-0 bg-[#101f35]/20 md:bg-[#101f35]/55" />
       </section>
 
       {/* =====================================================
