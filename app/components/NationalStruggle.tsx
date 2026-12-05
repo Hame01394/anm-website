@@ -1,12 +1,14 @@
 
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Player from "@vimeo/player";
 
 type Documentary = {
   id: string;
   number: string;
   title: string;
+  slogan: string;
   category: string;
   videoUrl: string;
   vimeoId?: string;
@@ -32,16 +34,18 @@ type Metric = {
 
 // ============================================================
 // FONT SETTINGS
-// Adjust these classes to experiment with typography.
-// These settings apply consistently to all nine topics.
 // ============================================================
 
 const FONT_STYLES = {
-  sectionEyebrow: "font-sans text-xs font-bold tracking-[0.2em] sm:text-sm sm:tracking-[0.25em]",
-  sectionTitle: "font-sans text-2xl font-extrabold leading-tight sm:text-4xl lg:text-5xl",
-  sectionDescription: "font-sans text-xs leading-5 sm:text-lg sm:leading-7",
+  sectionEyebrow:
+    "font-sans text-xs font-bold tracking-[0.2em] sm:text-sm sm:tracking-[0.25em]",
+  sectionTitle:
+    "font-sans text-2xl font-extrabold leading-tight sm:text-4xl lg:text-5xl",
+  sectionDescription:
+    "font-sans text-xs leading-5 sm:text-lg sm:leading-7",
 
-  documentaryTitle: "font-sans text-base font-extrabold uppercase tracking-wide sm:text-lg lg:text-xl",
+  documentaryTitle:
+    "font-sans text-base font-extrabold uppercase tracking-wide sm:text-lg lg:text-xl",
 
   legacyLabel: "font-sans text-xs font-bold uppercase tracking-[0.18em]",
   legacyDate: "font-sans text-xs font-medium tracking-wide",
@@ -50,23 +54,20 @@ const FONT_STYLES = {
   metricsEyebrow: "font-sans text-xs font-bold uppercase tracking-[0.2em]",
   metricsTitle: "font-sans text-lg font-bold sm:text-xl",
 
-  metricValue: "font-sans break-words text-xl font-extrabold tracking-tight sm:text-3xl",
-  metricLabel: "font-sans mt-1 text-xs font-bold leading-4 sm:text-sm sm:leading-5",
-  metricDetail: "font-sans mt-1 text-[10px] leading-4 sm:text-xs sm:leading-5",
-  metricSource: "font-sans mt-1 inline-block text-[9px] font-semibold uppercase tracking-wide sm:text-[10px]",
+  metricValue:
+    "font-sans break-words text-xl font-extrabold tracking-tight sm:text-3xl",
+  metricLabel:
+    "font-sans mt-1 text-xs font-bold leading-4 sm:text-sm sm:leading-5",
+  metricDetail:
+    "font-sans mt-1 text-[10px] leading-4 sm:text-xs sm:leading-5",
+  metricSource:
+    "font-sans mt-1 inline-block text-[9px] font-semibold uppercase tracking-wide sm:text-[10px]",
 
   libraryEyebrow: "font-sans text-xs font-bold uppercase tracking-[0.2em]",
   libraryTitle: "font-sans mt-2 text-xl font-bold sm:text-2xl",
-  thumbnailTitle: "font-sans min-h-0 text-xs font-bold leading-4 sm:min-h-[48px] sm:text-sm sm:leading-6",
+  thumbnailTitle:
+    "font-sans min-h-0 text-xs font-bold leading-4 sm:min-h-[48px] sm:text-sm sm:leading-6",
 };
-
-// Font family examples:
-// font-sans
-// font-serif
-// font-mono
-//
-// Example:
-// metricValue: "font-serif break-words text-2xl font-bold sm:text-3xl",
 
 // ============================================================
 // DOCUMENTARY TOPICS
@@ -77,9 +78,10 @@ const documentaries: Documentary[] = [
     id: "governance",
     number: "01",
     title: "Authoritarian Governance",
+    slogan: "A Nation Must Never Belong to One Man.",
     category: "POLITICAL SYSTEM",
     videoUrl: "",
-    vimeoId: "1245387887",
+    vimeoId: "1252845674",
     poster: "/images/authoritarian-governance-1.jpg",
     subtitleUrl: "",
     sourceUrl: "",
@@ -89,6 +91,7 @@ const documentaries: Documentary[] = [
     id: "economy",
     number: "04",
     title: "Economic Destruction",
+    slogan: "Rebuild the Economy. Restore Human Dignity.",
     category: "ECONOMIC CONDITIONS",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -97,10 +100,11 @@ const documentaries: Documentary[] = [
     sourceUrl: "",
   },
 
-    {
+  {
     id: "Environment",
     number: "02",
     title: "Environmental Degradation",
+    slogan: "Protect Our Land. Restore Our Future.",
     category: "CIVIL LIBERTIES",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -113,6 +117,7 @@ const documentaries: Documentary[] = [
     id: "migration",
     number: "05",
     title: "Demographic Decline",
+    slogan: "Our Greatest Wealth Is Our People.",
     category: "POPULATION & MIGRATION",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -120,10 +125,12 @@ const documentaries: Documentary[] = [
     subtitleUrl: "",
     sourceUrl: "",
   },
+
   {
     id: "national-service",
     number: "06",
     title: "The army & National Service",
+    slogan: "Service Must Build a Nation, Not Imprison Its People.",
     category: "NATIONAL SERVICE",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -131,10 +138,12 @@ const documentaries: Documentary[] = [
     subtitleUrl: "",
     sourceUrl: "",
   },
+
   {
     id: "regional-security",
     number: "07",
     title: "Isolation & Foreign Relations",
+    slogan: "Eritrea Deserves Peace, Partnership and Respect.",
     category: "REGIONAL AFFAIRS",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -142,10 +151,12 @@ const documentaries: Documentary[] = [
     subtitleUrl: "",
     sourceUrl: "",
   },
+
   {
     id: "accountability",
     number: "08",
     title: "Corruption",
+    slogan: "Public Power Must Serve the People.",
     category: "PUBLIC ACCOUNTABILITY",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -153,10 +164,12 @@ const documentaries: Documentary[] = [
     subtitleUrl: "",
     sourceUrl: "",
   },
+
   {
     id: "martyrs-veterans",
     number: "09",
     title: "Neglected Martyrs & Veterans",
+    slogan: "Honour Their Sacrifice. Fulfil the Promise of Independence.",
     category: "HISTORY & LEGACY",
     videoUrl: "",
     vimeoId: "1245387887",
@@ -164,8 +177,6 @@ const documentaries: Documentary[] = [
     subtitleUrl: "",
     sourceUrl: "",
   },
-
-
 ];
 
 // ============================================================
@@ -265,7 +276,6 @@ const metric = (
 // ============================================================
 
 const sectionData: Record<string, Metric[]> = {
-
   // ----------------------------------------------------------
   // 01. POLITICAL SYSTEM
   // ----------------------------------------------------------
@@ -311,8 +321,7 @@ const sectionData: Record<string, Metric[]> = {
       "National Constitution",
       "Ratified but never implemented.",
       "#dfaa64",
-      SOURCES.humanRightsWatch,
-
+      SOURCES.humanRightsWatch
     ),
   ],
 
@@ -326,8 +335,7 @@ const sectionData: Record<string, Metric[]> = {
       "Independent press shutdown",
       "Private independent newspapers were closed.",
       "#df7770",
-      SOURCES.freedomHouse,
-
+      SOURCES.freedomHouse
     ),
     metric(
       "3/100",
@@ -376,8 +384,7 @@ const sectionData: Record<string, Metric[]> = {
       "UN Commission of Inquiry",
       "Published a major investigation into human rights violations.",
       "#df7770",
-      SOURCES.unCommission,
-
+      SOURCES.unCommission
     ),
     metric(
       "CRIMES AGAINST HUMANITY",
@@ -426,32 +433,28 @@ const sectionData: Record<string, Metric[]> = {
       "Ease of Doing Business",
       "World Bank's final Doing Business 2020 ranking.",
       "#df7770",
-      SOURCES.doingBusiness,
-
+      SOURCES.doingBusiness
     ),
     metric(
       "21.6/100",
       "Business environment score",
       "World Bank Doing Business 2020.",
       "#c9a45c",
-      SOURCES.doingBusiness,
-
+      SOURCES.doingBusiness
     ),
     metric(
       "84 DAYS",
       "Time to start a business",
       "World Bank 2020 estimate for starting a business in Asmara.",
       "#65a9d5",
-      SOURCES.doingBusiness,
-
+      SOURCES.doingBusiness
     ),
     metric(
       "13",
       "Registration procedures",
       "Procedures reported by Doing Business 2020.",
       "#ad91d8",
-      SOURCES.doingBusiness,
-
+      SOURCES.doingBusiness
     ),
     metric(
       "55.3%",
@@ -529,8 +532,7 @@ const sectionData: Record<string, Metric[]> = {
       "National Service Proclamation",
       "Proclamation No. 82/1995 established national service.",
       "#df7770",
-      SOURCES.nationalService,
-
+      SOURCES.nationalService
     ),
     metric(
       "18 MONTHS",
@@ -580,48 +582,42 @@ const sectionData: Record<string, Metric[]> = {
       "Eritrea–Ethiopia war",
       "A devastating interstate conflict.",
       "#df7770",
-      SOURCES.unPeace,
-
+      SOURCES.unPeace
     ),
     metric(
       "18 JUNE 2000",
       "Cessation of hostilities",
       "Agreement signed by Eritrea and Ethiopia in Algiers.",
       "#c9a45c",
-      SOURCES.unPeace,
-
+      SOURCES.unPeace
     ),
     metric(
       "2000",
       "Algiers Peace Agreement",
       "Agreement established the framework for ending the war.",
       "#65a9d5",
-      SOURCES.unPeace,
-
+      SOURCES.unPeace
     ),
     metric(
       "2009",
       "UN sanctions imposed",
       "Security Council Resolution 1907.",
       "#ad91d8",
-      SOURCES.unSanctions,
-
+      SOURCES.unSanctions
     ),
     metric(
       "2018",
       "UN sanctions lifted",
       "Security Council Resolution 2444.",
       "#70b99a",
-      SOURCES.unSanctions,
-
+      SOURCES.unSanctions
     ),
     metric(
       "2020–2022",
       "Tigray conflict",
       "Eritrean forces were involved in the conflict in Ethiopia.",
       "#dfaa64",
-      SOURCES.humanRightsWatch,
-
+      SOURCES.humanRightsWatch
     ),
   ],
 
@@ -635,24 +631,21 @@ const sectionData: Record<string, Metric[]> = {
       "Corruption Perceptions Index",
       "Transparency International CPI 2024.",
       "#df7770",
-      SOURCES.transparency,
-
+      SOURCES.transparency
     ),
     metric(
       "177/182",
       "CPI country ranking",
       "Transparency International CPI 2024.",
       "#c9a45c",
-      SOURCES.transparency,
-
+      SOURCES.transparency
     ),
     metric(
       "1997",
       "Constitution",
       "Ratified but never implemented.",
       "#65a9d5",
-      SOURCES.humanRightsWatch,
-
+      SOURCES.humanRightsWatch
     ),
     metric(
       "0",
@@ -673,8 +666,7 @@ const sectionData: Record<string, Metric[]> = {
       "G-15 political arrests",
       "Senior government and party officials were detained.",
       "#dfaa64",
-      SOURCES.humanRightsWatch,
-
+      SOURCES.humanRightsWatch
     ),
   ],
 
@@ -688,48 +680,42 @@ const sectionData: Record<string, Metric[]> = {
       "Liberation struggle",
       "The independence war culminated in 1991.",
       "#df7770",
-      SOURCES.unReferendum,
-
+      SOURCES.unReferendum
     ),
     metric(
       "1991",
       "End of the liberation war",
       "Eritrean forces entered Asmara.",
       "#c9a45c",
-      SOURCES.unReferendum,
-
+      SOURCES.unReferendum
     ),
     metric(
       "99.8%",
       "Referendum vote",
       "UN-observed referendum: voters chose independence in April 1993.",
       "#65a9d5",
-      SOURCES.unReferendum,
-
+      SOURCES.unReferendum
     ),
     metric(
       "24 MAY 1993",
       "Formal independence",
       "Eritrea became an independent state.",
       "#ad91d8",
-      SOURCES.unReferendum,
-
+      SOURCES.unReferendum
     ),
     metric(
       "1997",
       "Constitution ratified",
       "The constitution was ratified but never implemented.",
       "#70b99a",
-      SOURCES.humanRightsWatch,
-
+      SOURCES.humanRightsWatch
     ),
     metric(
       "35 YEARS",
       "Since liberation",
       "1991–2026: a generation since the end of the liberation war.",
       "#dfaa64",
-      SOURCES.unReferendum,
-
+      SOURCES.unReferendum
     ),
   ],
 };
@@ -740,7 +726,9 @@ const sectionData: Record<string, Metric[]> = {
 
 export default function NationalStruggle() {
   const [selectedId, setSelectedId] = useState("governance");
+  const [showEndMessage, setShowEndMessage] = useState(false);
 
+  const videoFrameRef = useRef<HTMLIFrameElement>(null);
   const thumbnailRow = useRef<HTMLDivElement>(null);
 
   const activeDocumentary =
@@ -755,6 +743,65 @@ export default function NationalStruggle() {
       behavior: "smooth",
     });
   };
+
+  // ==========================================================
+  // VIMEO END-OF-VIDEO DETECTION
+  // Show the Join ANM button during the final 12 seconds.
+  // ==========================================================
+
+  useEffect(() => {
+    setShowEndMessage(false);
+
+    const iframe = videoFrameRef.current;
+
+    if (!iframe || !activeDocumentary.vimeoId) return;
+
+    const player = new Player(iframe);
+    let isActive = true;
+
+    const handleTimeUpdate = (data: {
+      seconds: number;
+      duration: number;
+    }) => {
+      if (!isActive || !data.duration) return;
+
+      const remaining = data.duration - data.seconds;
+
+      setShowEndMessage(remaining <= 12 && remaining > 0);
+    };
+
+    const handlePlay = () => {
+      if (isActive) {
+        setShowEndMessage(false);
+      }
+    };
+
+    const handlePause = () => {
+      if (isActive) {
+        setShowEndMessage(false);
+      }
+    };
+
+    const handleEnded = () => {
+      if (isActive) {
+        setShowEndMessage(false);
+      }
+    };
+
+    player.on("timeupdate", handleTimeUpdate);
+    player.on("play", handlePlay);
+    player.on("pause", handlePause);
+    player.on("ended", handleEnded);
+
+    return () => {
+      isActive = false;
+
+      player.off("timeupdate", handleTimeUpdate);
+      player.off("play", handlePlay);
+      player.off("pause", handlePause);
+      player.off("ended", handleEnded);
+    };
+  }, [activeDocumentary.id, activeDocumentary.vimeoId]);
 
   return (
     <section
@@ -776,7 +823,9 @@ export default function NationalStruggle() {
               The Challenges We Must Confront
             </h2>
 
-            <p className={`mx-auto mt-4 max-w-2xl text-[#526174] ${FONT_STYLES.sectionDescription}`}>
+            <p
+              className={`mx-auto mt-4 max-w-2xl text-[#526174] ${FONT_STYLES.sectionDescription}`}
+            >
               Severe social, economic, demographic, environmental and human
               rights crises.
             </p>
@@ -793,14 +842,39 @@ export default function NationalStruggle() {
           <div className="relative aspect-video w-full overflow-hidden bg-black">
 
             {activeDocumentary.vimeoId ? (
-              <iframe
-                key={activeDocumentary.vimeoId}
-                src={`https://player.vimeo.com/video/${activeDocumentary.vimeoId}?autoplay=0&muted=0&loop=1&controls=1&title=0&byline=0&portrait=0&playsinline=1`}
-                title={`ANM Documentary — ${activeDocumentary.title}`}
-                className="absolute inset-0 h-full w-full"
-                allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-                allowFullScreen
-              />
+              <>
+                <iframe
+                  key={activeDocumentary.id}
+                  ref={videoFrameRef}
+                  src={`https://player.vimeo.com/video/${activeDocumentary.vimeoId}?autoplay=0&muted=0&loop=1&controls=1&title=0&byline=0&portrait=0&playsinline=1`}
+                  title={`ANM Documentary — ${activeDocumentary.title}`}
+                  className="absolute inset-0 h-full w-full"
+                  allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+                  allowFullScreen
+                />
+
+                {/* DOCUMENTARY SLOGAN / JOIN ANM END MESSAGE */}
+
+{showEndMessage && (
+  <div className="absolute inset-0 z-20 flex flex-col items-center justify-end bg-gradient-to-t from-[#142b45]/95 via-[#142b45]/50 to-transparent px-5 pb-8 text-center sm:pb-14">
+
+    <p className="mb-5 max-w-4xl text-xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
+      {activeDocumentary.slogan}
+    </p>
+
+    <a
+      href="/take-action"
+      className="inline-flex items-center gap-2 border border-[#c9a45c] bg-[#142b45]/90 px-5 py-3 text-xs font-bold tracking-wider text-white transition hover:bg-[#c9a45c] hover:text-[#142b45] sm:px-7 sm:py-4 sm:text-sm"
+    >
+      JOIN ANM
+      <span className="text-[#c9a45c]">|</span>
+      TAKE ACTION
+      <span className="text-[#c9a45c]">→</span>
+    </a>
+
+  </div>
+)}
+              </>
             ) : activeDocumentary.videoUrl ? (
               <video
                 key={activeDocumentary.id}
@@ -860,6 +934,10 @@ export default function NationalStruggle() {
                   {activeDocumentary.title}
                 </h3>
 
+                <p className="mt-3 max-w-lg text-sm font-medium italic leading-6 text-[#e6c987]">
+                  {activeDocumentary.slogan}
+                </p>
+
                 <p className="mt-3 max-w-lg text-sm leading-6 text-gray-300">
                   Documentary footage will appear here when a video is
                   added to this topic.
@@ -873,13 +951,20 @@ export default function NationalStruggle() {
           {/* DOCUMENTARY HEADING AND LEGACY */}
 
           <div className="flex flex-col gap-2 border-b border-[#142b45]/15 bg-white px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8 sm:py-6">
+
             {/* LEFT */}
 
-            <h3 className={`text-center text-[#142b45] sm:text-left ${FONT_STYLES.documentaryTitle}`}>
+            <div className="text-center sm:text-left">
+              <h3
+                className={`text-[#142b45] ${FONT_STYLES.documentaryTitle}`}
+              >
+                <span>{activeDocumentary.title}</span>
+              </h3>
 
-
-              <span>{activeDocumentary.title}</span>
-            </h3>
+              <p className="mt-1 text-xs font-medium italic leading-5 text-[#a77d32] sm:text-sm">
+                {activeDocumentary.slogan}
+              </p>
+            </div>
 
             {/* RIGHT */}
 
@@ -888,9 +973,8 @@ export default function NationalStruggle() {
               <div className="flex flex-wrap items-center justify-center gap-x-3 sm:justify-end">
 
                 <span className={`text-[#a77d32] ${FONT_STYLES.legacyLabel}`}>
-  The Dictator's Legacy — Eritrea 1991–2026
-</span>
-
+                  The Dictator's Legacy — Eritrea 1991–2026
+                </span>
 
               </div>
 
@@ -1109,15 +1193,16 @@ export default function NationalStruggle() {
           >
 
             {documentaries.map((documentary) => {
-
               const isSelected = selectedId === documentary.id;
 
               return (
-
                 <button
                   key={documentary.id}
                   type="button"
-                  onClick={() => setSelectedId(documentary.id)}
+                  onClick={() => {
+                    setSelectedId(documentary.id);
+                    setShowEndMessage(false);
+                  }}
                   aria-pressed={isSelected}
                   className={`group w-[150px] shrink-0 snap-start overflow-hidden rounded-lg border-2 text-left transition duration-200 sm:w-[260px] ${
                     isSelected
@@ -1161,17 +1246,18 @@ export default function NationalStruggle() {
 
                   <div className="p-2 sm:p-4">
 
-
                     <h4 className={`text-[#142b45] ${FONT_STYLES.thumbnailTitle}`}>
                       {documentary.title}
                     </h4>
 
+                    <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-[#a77d32] sm:text-xs sm:leading-5">
+                      {documentary.slogan}
+                    </p>
+
                   </div>
 
                 </button>
-
               );
-
             })}
 
           </div>

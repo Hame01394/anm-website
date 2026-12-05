@@ -138,7 +138,7 @@ const futureTopics: FutureTopic[] = [
       "Explore professional public administration, independent institutions, modern public services and accountable governance. Effective institutions operating under constitutional law can provide continuity, protect rights and serve the public.",
     slogan: "Strong Institutions. Equal Justice. Accountable Government.",
     videoUrl: "",
-    vimeoId: "1252420490",
+    vimeoId: "1252527854",
     poster: "/images/trustworthy-institutions.jpg",
     subtitleUrl: "",
   },

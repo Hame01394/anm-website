@@ -559,26 +559,24 @@ const displayedGroup = hoveredGroup ?? activeGroup;
 
   return (
     <main className="w-full overflow-hidden">
-      {/* =====================================================
+            {/* =====================================================
           SECTION 1 — HERO
       ===================================================== */}
 
       <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#101f35] text-white">
-        <div className="absolute inset-0 overflow-hidden">
-          <iframe
-            src="https://player.vimeo.com/video/1245387887?autoplay=1&muted=1&loop=1&controls=1&title=0&byline=0&portrait=0&playsinline=1"
-            title="The Reality of Dictatorship — Eritrea"
-            className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
-            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-            allowFullScreen
+        {/* DICTATOR HERO IMAGE */}
+        <div className="absolute inset-0">
+          <img
+            src="/images/isaias-afwerki-1.png"
+            alt="Isaias Afwerki"
+            className="h-full w-full object-cover object-center"
           />
         </div>
 
-        <div className="pointer-events-none absolute inset-0 bg-[#101f35]/70" />
+        {/* DARK OVERLAY */}
+        <div className="pointer-events-none absolute inset-0 bg-[#101f35]/55" />
 
-        <div className="pointer-events-none relative z-10 mx-auto max-w-6xl px-6 text-center">
-          <div className="mx-auto mt-8 h-1 w-24 bg-white" />
-        </div>
+        
       </section>
 
       {/* =====================================================
@@ -1048,12 +1046,51 @@ const displayedGroup = hoveredGroup ?? activeGroup;
         /* SELECTED GROUP VIEW */
 
         .aop-selected-view {
-          position: absolute;
-          inset: 0;
-          z-index: 2;
-          pointer-events: none;
-          animation: aopAppear 0.3s ease both;
-        }
+  position: relative !important;
+  inset: auto !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  grid-column: 1 / -1;
+  grid-row: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 30px 0 35px;
+  overflow: visible;
+  transform: none !important;
+  z-index: 1;
+}
+
+.aop-stage.has-selection {
+  display: grid;
+  height: auto !important;
+  min-height: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: min-content;
+  align-content: start;
+  overflow: visible;
+  padding-bottom: 35px;
+}
+
+.aop-section {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.fear-section {
+  position: relative;
+  clear: both;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin-top: 0;
+  z-index: 0;
+}
 
         .aop-selected-title {
           position: absolute;
