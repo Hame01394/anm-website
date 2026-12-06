@@ -669,15 +669,15 @@ export default function DictatorshipPage() {
   <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center justify-center px-6 py-12 text-center md:min-h-screen md:px-8 md:py-16">
 
     <p className="text-lg font-bold leading-relaxed tracking-wide sm:text-xl md:text-2xl lg:text-3xl">
-      Africa’s Longest-Ruling Dictator. Eritrea’s First and Only
-      Dictator. Four Decades of One-Man Rule — Two Generations.
+      Africa’s Longest, Eritrea’s First and Only Ruling Dictator. 
+      Four Decades of One-Man Rule — Two Generations.
     </p>
 
     <div className="my-7 h-[2px] w-20 shrink-0 bg-[#c6a45c] md:my-10" />
 
     <p className="text-base font-bold leading-relaxed tracking-wide sm:text-lg md:text-xl lg:text-2xl">
       The Most Backward, Brutal, Corrupt, Incompetent, Cowardly and
-      Isolationist Dictator in World History.
+      Isolationist Dictator in History.
     </p>
 
   </div>

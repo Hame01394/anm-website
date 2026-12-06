@@ -33,7 +33,7 @@ function MovementMetrics() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.28em] text-[#9b7940]">
-            A Growing National Movement
+            Aga'azian National Movement
           </p>
 
           <h2 className="text-2xl font-bold md:text-3xl">

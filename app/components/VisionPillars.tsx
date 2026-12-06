@@ -30,8 +30,8 @@ const pillars = [
   },
   {
     id: "institutions",
-    title: "Institution Building",
-    lines: ["Institution", "Building"],
+    title: "Trustworthy Institution",
+    lines: ["Trusted", "Institutions"],
     color: "#ffffff",
     description:
       "A nation cannot prosper, its economy cannot grow, and democracy cannot function without trustworthy and competent institutions. We envision professional, efficient, and results-driven institutions that protect property rights, enforce contracts, uphold the rule of law, provide reliable public services, and create a predictable environment for investment and enterprise. Government must be capable, accountable, transparent, and measured by results.",

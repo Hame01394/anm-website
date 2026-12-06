@@ -753,7 +753,7 @@ export default function EritreaOfTomorrow() {
   <div className="absolute inset-0 overflow-hidden">
 
     <iframe
-      src="https://player.vimeo.com/video/1245400007?autoplay=1&muted=1&loop=1&controls=1&title=0&byline=0&portrait=0&playsinline=1"
+      src="https://player.vimeo.com/video/1253126362?autoplay=1&muted=1&loop=1&controls=1&title=0&byline=0&portrait=0&playsinline=1"
       title="Eritrea of Tomorrow — Aga'azian National Movement"
       className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
       allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
@@ -773,14 +773,6 @@ export default function EritreaOfTomorrow() {
   <div className="pointer-events-none relative z-10 mx-auto max-w-5xl px-6 py-20 text-center text-white">
 
     
-    <h1
-      id="tomorrow-hero-title"
-      className="text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
-    >
-      Eritrea of Tomorrow
-    </h1>
-
-    <div className="mx-auto mt-7 h-1 w-24 bg-[#c9a45c]" />
 
   </div>
 

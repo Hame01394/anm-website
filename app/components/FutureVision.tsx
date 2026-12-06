@@ -743,22 +743,18 @@ useEffect(() => {
             </p>
 
             <h2 className="w-full text-center text-2xl font-extrabold leading-tight text-[#142b45] sm:text-4xl lg:text-5xl">
-              <span className="block">
-                Strong Institutions · Prosperity.
-              </span>
-
-              <span className="block">
-                Cultural Renaissance
-              </span>
+              Eritrea's Potential
+           
             </h2>
 
             <p className="mx-auto mt-2 max-w-2xl text-xs leading-5 text-[#526174] sm:mt-3 sm:text-lg sm:leading-7">
-              Ending dictatorship is only the beginning. The task is to build
+              Ending dictatorship is only the beginning. We will build
               strong institutions, create lasting prosperity, and revive the
               nation's cultural heritage.
             </p>
           </div>
         </div>
+        
 
         {/* FEATURED VIDEO AND INFORMATION */}
 

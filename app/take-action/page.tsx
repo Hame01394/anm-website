@@ -126,7 +126,7 @@ export default function TakeActionPage() {
             Or
             <br />
             <span className="text-[#d5b46b]">
-              Build Eritrea.
+              Build Eritrea with Aga'azian.
             </span>
           </h2>
         </div>

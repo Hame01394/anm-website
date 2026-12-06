@@ -78,7 +78,7 @@ const documentaries: Documentary[] = [
     id: "governance",
     number: "01",
     title: "Authoritarian Governance",
-    slogan: "A Nation Must Never Belong to One Man.",
+    slogan: "Political Oppression",
     category: "POLITICAL SYSTEM",
     videoUrl: "",
     vimeoId: "1252845674",
@@ -91,11 +91,11 @@ const documentaries: Documentary[] = [
     id: "economy",
     number: "04",
     title: "Economic Destruction",
-    slogan: "Rebuild the Economy. Restore Human Dignity.",
+    slogan: "Poverty & Lost Opportunities.",
     category: "ECONOMIC CONDITIONS",
     videoUrl: "",
-    vimeoId: "1245387887",
-    poster: "/images/authoritarian-governance-1.jpg",
+    vimeoId: "1253121339",
+    poster: "/images/economic-destruction-1.jpg",
     subtitleUrl: "",
     sourceUrl: "",
   },
@@ -104,37 +104,25 @@ const documentaries: Documentary[] = [
     id: "Environment",
     number: "02",
     title: "Environmental Degradation",
-    slogan: "Protect Our Land. Restore Our Future.",
+    slogan: "Ecological Destruction.",
     category: "CIVIL LIBERTIES",
     videoUrl: "",
-    vimeoId: "1245387887",
-    poster: "/images/Technology-Innovation.png",
+    vimeoId: "1253070760",
+    poster: "/images/eritrea-enviromental-degradation.jpg",
     subtitleUrl: "",
     sourceUrl: "",
   },
 
-  {
-    id: "migration",
-    number: "05",
-    title: "Demographic Decline",
-    slogan: "Our Greatest Wealth Is Our People.",
-    category: "POPULATION & MIGRATION",
-    videoUrl: "",
-    vimeoId: "1245387887",
-    poster: "/images/authoritarian-governance-1.jpg",
-    subtitleUrl: "",
-    sourceUrl: "",
-  },
-
+ 
   {
     id: "national-service",
     number: "06",
     title: "The army & National Service",
-    slogan: "Service Must Build a Nation, Not Imprison Its People.",
+    slogan: "Military Exploitation",
     category: "NATIONAL SERVICE",
     videoUrl: "",
-    vimeoId: "1245387887",
-    poster: "/images/authoritarian-governance-1.jpg",
+    vimeoId: "1253068765",
+    poster: "/images/eritrean-army-today.jpg",
     subtitleUrl: "",
     sourceUrl: "",
   },
@@ -143,24 +131,11 @@ const documentaries: Documentary[] = [
     id: "regional-security",
     number: "07",
     title: "Isolation & Foreign Relations",
-    slogan: "Eritrea Deserves Peace, Partnership and Respect.",
+    slogan: "Diplomatic Isolation.",
     category: "REGIONAL AFFAIRS",
     videoUrl: "",
-    vimeoId: "1245387887",
-    poster: "/images/authoritarian-governance-1.jpg",
-    subtitleUrl: "",
-    sourceUrl: "",
-  },
-
-  {
-    id: "accountability",
-    number: "08",
-    title: "Corruption",
-    slogan: "Public Power Must Serve the People.",
-    category: "PUBLIC ACCOUNTABILITY",
-    videoUrl: "",
-    vimeoId: "1245387887",
-    poster: "/images/authoritarian-governance-1.jpg",
+    vimeoId: "1253070189",
+    poster: "/images/isolotion-iran-eritrea.jpg",
     subtitleUrl: "",
     sourceUrl: "",
   },
@@ -169,11 +144,11 @@ const documentaries: Documentary[] = [
     id: "martyrs-veterans",
     number: "09",
     title: "Neglected Martyrs & Veterans",
-    slogan: "Honour Their Sacrifice. Fulfil the Promise of Independence.",
+    slogan: "Abandoned Heroes.",
     category: "HISTORY & LEGACY",
     videoUrl: "",
-    vimeoId: "1245387887",
-    poster: "/images/authoritarian-governance-1.jpg",
+    vimeoId: "1253120514",
+    poster: "/images/maryters-veterans-1.jpg",
     subtitleUrl: "",
     sourceUrl: "",
   },
@@ -820,7 +795,7 @@ export default function NationalStruggle() {
             </p>
 
             <h2 className={`text-[#142b45] ${FONT_STYLES.sectionTitle}`}>
-              The Challenges We Must Confront
+              The Challenges
             </h2>
 
             <p
@@ -973,14 +948,14 @@ export default function NationalStruggle() {
               <div className="flex flex-wrap items-center justify-center gap-x-3 sm:justify-end">
 
                 <span className={`text-[#a77d32] ${FONT_STYLES.legacyLabel}`}>
-                  The Dictator's Legacy — Eritrea 1991–2026
+                  The Dictator's Legacy
                 </span>
 
               </div>
 
-              <h3 className={`mt-1 text-[#142b45] ${FONT_STYLES.legacyTitle}`}>
+              <p className="text-xs font-semibold text-[#64748b]">
                 35 Years of Destruction
-              </h3>
+              </p>
 
             </div>
 

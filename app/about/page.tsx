@@ -9,7 +9,7 @@ const activities = [
     number: "01",
     title: "Prepare to Fill the Vacuum in Eritrea",
     description:
-      "Prepare the institutional, administrative and human capacity needed for a responsible democratic transition and the reconstruction of national institutions.",
+      "Prepare the institutFional, administrative and human capacity needed for a responsible democratic transition and the reconstruction of national institutions.",
   },
   {
     number: "02",
@@ -158,7 +158,7 @@ export default function AboutPage() {
       {/* FULL-SCREEN VIDEO HERO */}
       <section className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-black text-white">
         <iframe
-          src="https://player.vimeo.com/video/1245373976?autoplay=1&muted=1&loop=1&background=1&controls=0&title=0&byline=0&portrait=0"
+          src="https://player.vimeo.com/video/1253124339?autoplay=1&muted=1&loop=1&background=1&controls=0&title=0&byline=0&portrait=0"
           className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0"
           allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
@@ -171,11 +171,7 @@ export default function AboutPage() {
         {/* HERO TITLE */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4 text-center">
           <div className="max-w-5xl">
-            <h1 className="text-3xl font-extrabold leading-tight text-white drop-shadow-lg sm:text-5xl lg:text-7xl">
-              Aga'azian National Movement
-            </h1>
-
-            <div className="mx-auto my-6 h-1 w-20 rounded-full bg-[#c9a45c]" />
+                       
           </div>
         </div>
       </section>
