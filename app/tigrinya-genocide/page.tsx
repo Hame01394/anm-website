@@ -1,7 +1,9 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+
+const VIMEO_VIDEO_ID = "1253179749";
 
 const sections = [
   {
@@ -11,11 +13,7 @@ const sections = [
     subtitle: "Historical context and the origins of the crisis",
     description:
       "Examine the historical developments, political decisions and events that provide context for understanding the experiences of the Tigrinya population.",
-    topics: [
-      "Historical context",
-      "Political developments",
-      "Timeline of significant events",
-    ],
+    topics: ["Historical context", "Political developments", "Timeline of significant events"],
   },
   {
     number: "02",
@@ -24,11 +22,7 @@ const sections = [
     subtitle: "People, families and lived experiences",
     description:
       "Present personal testimonies, documented experiences and the human consequences of policies and events affecting individuals, families and communities.",
-    topics: [
-      "Personal testimonies",
-      "Family experiences",
-      "Survivor accounts",
-    ],
+    topics: ["Personal testimonies", "Family experiences", "Survivor accounts"],
   },
   {
     number: "03",
@@ -37,11 +31,7 @@ const sections = [
     subtitle: "Communities, territory and displacement",
     description:
       "Document reported displacement, changes affecting communities, land ownership concerns and the experiences of people separated from their homes and villages.",
-    topics: [
-      "Village histories",
-      "Displacement records",
-      "Land and property documentation",
-    ],
+    topics: ["Village histories", "Displacement records", "Land and property documentation"],
   },
   {
     number: "04",
@@ -50,11 +40,7 @@ const sections = [
     subtitle: "Identity, history and cultural continuity",
     description:
       "Explore the historical, linguistic and cultural heritage of the Tigrinya-speaking population, including Ge'ez traditions, cultural institutions and community identity.",
-    topics: [
-      "Language and heritage",
-      "Historical traditions",
-      "Cultural preservation",
-    ],
+    topics: ["Language and heritage", "Historical traditions", "Cultural preservation"],
   },
   {
     number: "05",
@@ -63,11 +49,7 @@ const sections = [
     subtitle: "Human rights and everyday realities",
     description:
       "Examine documented reports concerning compulsory service, restrictions on freedom, living conditions and their social and economic consequences.",
-    topics: [
-      "National service",
-      "Living conditions",
-      "Freedom and fundamental rights",
-    ],
+    topics: ["National service", "Living conditions", "Freedom and fundamental rights"],
   },
   {
     number: "06",
@@ -76,12 +58,7 @@ const sections = [
     subtitle: "Leadership, institutions and responsibility",
     description:
       "Examine the structure of political, military and security authority, including allegations concerning leadership decisions, institutional responsibility and the roles of individuals within the system.",
-    topics: [
-      "Political leadership",
-      "Military command structures",
-      "Security apparatus",
-      "Institutional responsibility",
-    ],
+    topics: ["Political leadership", "Military command structures", "Security apparatus", "Institutional responsibility"],
   },
   {
     number: "07",
@@ -90,11 +67,7 @@ const sections = [
     subtitle: "Public statements and documentary records",
     description:
       "Collect and examine relevant public statements, official declarations, speeches and documentary material. Each record should include its original source, date and context.",
-    topics: [
-      "Public speeches",
-      "Official declarations",
-      "Documentary records",
-    ],
+    topics: ["Public speeches", "Official declarations", "Documentary records"],
   },
   {
     number: "08",
@@ -103,12 +76,7 @@ const sections = [
     subtitle: "International law and accountability",
     description:
       "Examine the applicable principles of international law, including the legal definitions of genocide, crimes against humanity, persecution and other serious human rights violations.",
-    topics: [
-      "Genocide Convention",
-      "Crimes against humanity",
-      "International criminal responsibility",
-      "Accountability and justice",
-    ],
+    topics: ["Genocide Convention", "Crimes against humanity", "International criminal responsibility", "Accountability and justice"],
   },
   {
     number: "09",
@@ -117,12 +85,7 @@ const sections = [
     subtitle: "Documentation, research and verification",
     description:
       "Provide a structured archive of documents, reports, testimonies, photographs and other relevant materials, with clear references and source information.",
-    topics: [
-      "Reports and publications",
-      "Testimonies and records",
-      "Photographic documentation",
-      "Research and references",
-    ],
+    topics: ["Reports and publications", "Testimonies and records", "Photographic documentation", "Research and references"],
   },
 ];
 
@@ -134,12 +97,7 @@ const genocideDimensions = [
     subtitle: "Killing, injury and bodily harm",
     description:
       "Document evidence and allegations of killing, serious bodily or mental harm, attacks on civilians, torture, disappearance and other forms of physical violence.",
-    topics: [
-      "Killings and deaths",
-      "Serious bodily injury",
-      "Torture and disappearance",
-      "Attacks against civilians",
-    ],
+    topics: ["Killings and deaths", "Serious bodily injury", "Torture and disappearance", "Attacks against civilians"],
   },
   {
     id: "biological",
@@ -148,12 +106,7 @@ const genocideDimensions = [
     subtitle: "Measures affecting the group's continued existence",
     description:
       "Examine evidence concerning measures intended to prevent births within the group, reproductive harm and the forcible transfer of children.",
-    topics: [
-      "Prevention of births",
-      "Reproductive violence",
-      "Forced separation of families",
-      "Forcible transfer of children",
-    ],
+    topics: ["Prevention of births", "Reproductive violence", "Forced separation of families", "Forcible transfer of children"],
   },
   {
     id: "living-conditions",
@@ -162,12 +115,7 @@ const genocideDimensions = [
     subtitle: "Conditions threatening the group's survival",
     description:
       "Document the deliberate infliction of conditions of life calculated to bring about the group's physical destruction, in whole or in part.",
-    topics: [
-      "Denial of food and water",
-      "Destruction of homes and livelihoods",
-      "Forced displacement into life-threatening conditions",
-      "Denial of essential healthcare",
-    ],
+    topics: ["Denial of food and water", "Destruction of homes and livelihoods", "Forced displacement into life-threatening conditions", "Denial of essential healthcare"],
   },
   {
     id: "psychological",
@@ -176,12 +124,7 @@ const genocideDimensions = [
     subtitle: "Serious mental harm and lasting trauma",
     description:
       "Record serious mental harm, threats, intimidation, trauma and other forms of psychological abuse, distinguishing documented harm from the legal elements required to establish genocide.",
-    topics: [
-      "Serious mental harm",
-      "Threats and intimidation",
-      "Trauma affecting individuals and families",
-      "Long-term psychological consequences",
-    ],
+    topics: ["Serious mental harm", "Threats and intimidation", "Trauma affecting individuals and families", "Long-term psychological consequences"],
   },
   {
     id: "cultural",
@@ -190,12 +133,7 @@ const genocideDimensions = [
     subtitle: "Language, heritage and collective identity",
     description:
       "Examine attacks on language, religious and cultural heritage, historical memory and institutions that sustain community identity.",
-    topics: [
-      "Language and cultural suppression",
-      "Religious and historical heritage",
-      "Destruction or appropriation of cultural sites",
-      "Attacks on collective identity",
-    ],
+    topics: ["Language and cultural suppression", "Religious and historical heritage", "Destruction or appropriation of cultural sites", "Attacks on collective identity"],
   },
   {
     id: "institutional",
@@ -204,16 +142,10 @@ const genocideDimensions = [
     subtitle: "Community structures and social continuity",
     description:
       "Document the dismantling or weakening of community institutions, family and social structures, local leadership, education and systems of mutual support.",
-    topics: [
-      "Disruption of family and community structures",
-      "Suppression of local leadership",
-      "Disruption of education and social institutions",
-      "Erosion of community support networks",
-    ],
+    topics: ["Disruption of family and community structures", "Suppression of local leadership", "Disruption of education and social institutions", "Erosion of community support networks"],
   },
 ];
 
-// CENTRAL LEGAL ELEMENT
 const intentDimension = {
   id: "intent",
   number: "CORE LEGAL ELEMENT",
@@ -240,126 +172,60 @@ const positions = [
 ];
 
 export default function TigrinyaGenocidePage() {
-  const videoSrc = "/videos/tigrinya-genocide.mp4";
-
-  const [isPlaying, setIsPlaying] = useState(true);
   const [activeDimension, setActiveDimension] = useState("physical");
 
   const selectedDimension =
     activeDimension === "intent"
       ? intentDimension
-      : genocideDimensions.find(
-          (item) => item.id === activeDimension
-        ) ?? genocideDimensions[0];
-
-  useEffect(() => {
-    const video = document.getElementById(
-      "genocide-hero-video"
-    ) as HTMLVideoElement | null;
-
-    if (!video) return;
-
-    const syncPlaybackState = () => setIsPlaying(!video.paused);
-
-    video.addEventListener("play", syncPlaybackState);
-    video.addEventListener("pause", syncPlaybackState);
-    syncPlaybackState();
-
-    return () => {
-      video.removeEventListener("play", syncPlaybackState);
-      video.removeEventListener("pause", syncPlaybackState);
-    };
-  }, []);
-
-  const toggleVideo = async () => {
-    const video = document.getElementById(
-      "genocide-hero-video"
-    ) as HTMLVideoElement | null;
-
-    if (!video) return;
-
-    if (video.paused) {
-      try {
-        await video.play();
-      } catch (error) {
-        console.error("Unable to play hero video:", error);
-      }
-    } else {
-      video.pause();
-    }
-  };
+      : genocideDimensions.find((item) => item.id === activeDimension) ??
+        genocideDimensions[0];
 
   return (
     <main className="min-h-screen bg-[#f8f5ed] text-[#142b45]">
-
-      {/* HERO */}
+      {/* HERO VIDEO */}
       <section
         className="relative flex min-h-[75svh] w-full items-center justify-center overflow-hidden bg-[#091725] md:min-h-[85svh]"
         aria-labelledby="genocide-hero-title"
       >
-        <video
-          id="genocide-hero-video"
-          className="absolute inset-0 h-full w-full object-cover"
-          src={videoSrc}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/images/tigrinya-genocide-poster.jpg"
-        />
+        <div className="absolute inset-0 overflow-hidden">
+          <iframe
+            key={VIMEO_VIDEO_ID}
+            src={`https://player.vimeo.com/video/${VIMEO_VIDEO_ID}?autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0`}
+            title="Tigrinya Genocide Documentary"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+            loading="eager"
+            className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0"
+          />
+        </div>
 
-        <div className="absolute inset-0 bg-[#091725]/65" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#091725]/80 via-transparent to-[#091725]/30" />
+        <div className="pointer-events-none absolute inset-0 z-10 bg-[#091725]/60" />
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#091725]/80 via-transparent to-[#091725]/30" />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-6 py-20 text-center text-white">
-          <p className="mb-6 text-xs font-bold uppercase tracking-[0.35em] text-[#d5b46b] md:text-sm">
-            Aga&apos;azian National Movement
-          </p>
+        <div className="pointer-events-none relative z-20 mx-auto max-w-5xl px-6 py-20 text-center text-white">
+          
 
-          <h1
-            id="genocide-hero-title"
-            className="text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
-          >
-            Tigrinya Genocide
-          </h1>
-
-          <div className="mx-auto mt-7 h-1 w-24 bg-[#c9a45c]" />
-
-          <button
-            type="button"
-            onClick={toggleVideo}
-            aria-label={isPlaying ? "Pause hero video" : "Play hero video"}
-            className="mt-12 inline-flex items-center gap-3 rounded-full border border-[#c9a45c] bg-[#142b45]/80 px-8 py-3.5 text-sm font-bold uppercase tracking-[0.15em] text-white shadow-lg transition duration-300 hover:bg-[#c9a45c] hover:text-[#142b45]"
-          >
-            <span aria-hidden="true">
-              {isPlaying ? "Ⅱ" : "▶"}
-            </span>
-            {isPlaying ? "Pause Video" : "Play Video"}
-          </button>
+                  
         </div>
       </section>
 
       {/* INTRODUCTION */}
-<section className="bg-white">
-  <div className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-20">
-    <div className="mx-auto max-w-4xl text-center">
-      <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#a77d32]">
-        GENOCIDE ALLEGATIONS & DOCUMENTATION
-      </p>
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-20">
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#a77d32]">
+              GENOCIDE ALLEGATIONS & DOCUMENTATION
+            </p>
 
-      <h2 className="mb-5 text-2xl font-extrabold leading-tight text-[#142b45] md:text-3xl">
-        Six Dimensions of Destruction. Evidence. Accountability.
-      </h2>
-
-      <p className="text-base leading-8 text-[#42536a] md:text-lg">
-        We examine the destruction of the Tigrinya people under Isaias Afwerki&apos;s
-        rule, documenting allegations through six dimensions and examining
-        evidence of genocidal intent and the pursuit of justice.
-      </p>
-    </div>
-  </div>
-</section>
+            <p className="text-base leading-8 text-[#42536a] md:text-lg">
+              Examining six dimensions of destruction through historical
+              records, survivor testimonies, evidence and legal analysis, with
+              a focus on genocidal intent and accountability under Isaias
+              Afwerki&apos;s rule.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* CIRCULAR FRAMEWORK */}
       <section
@@ -367,8 +233,6 @@ export default function TigrinyaGenocidePage() {
         className="overflow-hidden bg-[#101f35] px-5 py-20 text-white md:px-10 md:py-24"
       >
         <div className="mx-auto max-w-7xl">
-
-          {/* FRAMEWORK HEADING */}
           <div className="mb-20 text-center md:mb-24">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#d5b46b]">
               Analytical Framework
@@ -384,15 +248,10 @@ export default function TigrinyaGenocidePage() {
 
           {/* CIRCULAR DIAGRAM */}
           <div className="relative mx-auto w-full max-w-[820px] pt-8 md:pt-12">
-
             <div className="relative mx-auto aspect-square w-full max-w-[740px]">
-
-              {/* OUTER RING */}
               <div className="absolute inset-[4%] rounded-full border border-[#c9a45c]/35" />
-
               <div className="absolute inset-[9%] rounded-full border border-dashed border-white/20" />
 
-              {/* SVG CONNECTING LINES */}
               <svg
                 className="pointer-events-none absolute inset-0 h-full w-full"
                 viewBox="0 0 740 740"
@@ -407,7 +266,6 @@ export default function TigrinyaGenocidePage() {
                   strokeOpacity="0.35"
                   strokeWidth="1.5"
                 />
-
                 <circle
                   cx="370"
                   cy="370"
@@ -421,11 +279,10 @@ export default function TigrinyaGenocidePage() {
                 {positions.map((position, index) => {
                   const x =
                     370 +
-                    300 * Math.cos((index * 60 - 90) * Math.PI / 180);
-
+                    300 * Math.cos(((index * 60 - 90) * Math.PI) / 180);
                   const y =
                     370 +
-                    300 * Math.sin((index * 60 - 90) * Math.PI / 180);
+                    300 * Math.sin(((index * 60 - 90) * Math.PI) / 180);
 
                   return (
                     <g key={index}>
@@ -438,19 +295,13 @@ export default function TigrinyaGenocidePage() {
                         strokeOpacity="0.28"
                         strokeWidth="1.5"
                       />
-
-                      <circle
-                        cx={x}
-                        cy={y}
-                        r="5"
-                        fill="#c9a45c"
-                      />
+                      <circle cx={x} cy={y} r="5" fill="#c9a45c" />
                     </g>
                   );
                 })}
               </svg>
 
-              {/* CENTRAL CIRCLE — GENOCIDAL INTENT */}
+              {/* CENTRAL CIRCLE */}
               <button
                 type="button"
                 onClick={() => setActiveDimension("intent")}
@@ -463,7 +314,6 @@ export default function TigrinyaGenocidePage() {
                 }`}
               >
                 <div className="flex h-full w-full flex-col items-center justify-center rounded-full border-2 border-[#c9a45c]/70 px-2 text-center">
-
                   <span
                     className={`text-[8px] font-bold uppercase tracking-[0.16em] sm:text-[10px] ${
                       activeDimension === "intent"
@@ -489,14 +339,12 @@ export default function TigrinyaGenocidePage() {
                   />
 
                   <p className="max-w-[150px] text-[9px] leading-4 opacity-75 sm:text-xs sm:leading-5">
-                    {activeDimension === "intent"
-                      ? "Selected"
-                      : "Explore Intent"}
+                    {activeDimension === "intent" ? "Selected" : "Explore Intent"}
                   </p>
                 </div>
               </button>
 
-              {/* SIX INTERACTIVE DIMENSIONS */}
+              {/* SIX DIMENSIONS */}
               {genocideDimensions.map((dimension, index) => {
                 const isActive = activeDimension === dimension.id;
                 const position = positions[index];
@@ -521,9 +369,7 @@ export default function TigrinyaGenocidePage() {
                   >
                     <span
                       className={`text-[10px] font-extrabold tracking-[0.15em] sm:text-xs ${
-                        isActive
-                          ? "text-[#142b45]"
-                          : "text-[#a77d32]"
+                        isActive ? "text-[#142b45]" : "text-[#a77d32]"
                       }`}
                     >
                       {dimension.number}
@@ -535,9 +381,7 @@ export default function TigrinyaGenocidePage() {
 
                     <span
                       className={`mt-2 hidden text-[9px] font-bold uppercase tracking-wider sm:block ${
-                        isActive
-                          ? "text-[#142b45]/70"
-                          : "text-[#42536a]"
+                        isActive ? "text-[#142b45]/70" : "text-[#42536a]"
                       }`}
                     >
                       {isActive ? "Selected" : "Explore"}
@@ -545,18 +389,13 @@ export default function TigrinyaGenocidePage() {
 
                     <span
                       className={`mt-1 h-1 w-5 ${
-                        isActive
-                          ? "bg-[#142b45]"
-                          : "bg-[#c9a45c]"
+                        isActive ? "bg-[#142b45]" : "bg-[#c9a45c]"
                       }`}
                     />
                   </button>
                 );
               })}
             </div>
-
-            {/* OUTER RING LABELS */}
-
           </div>
 
           {/* SELECTED DIMENSION */}
@@ -594,7 +433,6 @@ export default function TigrinyaGenocidePage() {
                     <span className="mt-0.5 text-xs font-bold text-[#d5b46b]">
                       0{index + 1}
                     </span>
-
                     <span className="text-sm font-semibold leading-6 text-white/85">
                       {topic}
                     </span>
@@ -612,22 +450,22 @@ export default function TigrinyaGenocidePage() {
 
             <p className="mt-4 text-sm leading-8 text-white/70">
               The 1948 Genocide Convention identifies five prohibited acts:
-              killing members of a protected group; causing serious bodily
-              or mental harm; deliberately inflicting conditions of life
+              killing members of a protected group; causing serious bodily or
+              mental harm; deliberately inflicting conditions of life
               calculated to bring about the group&apos;s physical destruction,
               in whole or in part; imposing measures intended to prevent
-              births within the group; and forcibly transferring children
-              of the group to another group.
+              births within the group; and forcibly transferring children of
+              the group to another group.
             </p>
 
             <p className="mt-3 text-sm leading-8 text-white/70">
-              Cultural and institutional destruction are important areas
-              of historical and social investigation. They may provide
-              context or evidence, but they are not separately enumerated
-              prohibited acts under the Convention. A legal determination
-              of genocide requires proof of the specific intent to destroy
-              a protected group, in whole or in part, as such, alongside
-              at least one of the five prohibited acts.
+              Cultural and institutional destruction are important areas of
+              historical and social investigation. They may provide context or
+              evidence, but they are not separately enumerated prohibited acts
+              under the Convention. A legal determination of genocide requires
+              proof of the specific intent to destroy a protected group, in
+              whole or in part, as such, alongside at least one of the five
+              prohibited acts.
             </p>
           </div>
         </div>
@@ -635,7 +473,6 @@ export default function TigrinyaGenocidePage() {
 
       {/* DOCUMENTATION SECTIONS */}
       <section className="mx-auto max-w-7xl space-y-12 px-5 py-20 md:space-y-16 md:px-10">
-
         <div className="mx-auto max-w-4xl text-center">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#a77d32]">
             Historical Record & Evidence
@@ -646,9 +483,9 @@ export default function TigrinyaGenocidePage() {
           </h2>
 
           <p className="mt-4 text-base leading-8 text-[#526176]">
-            Explore the historical record, personal experiences,
-            documentary evidence and legal materials through nine
-            dedicated research sections.
+            Explore the historical record, personal experiences, documentary
+            evidence and legal materials through nine dedicated research
+            sections.
           </p>
         </div>
 
@@ -687,7 +524,6 @@ export default function TigrinyaGenocidePage() {
                       className="flex items-center gap-3 border border-[#e7e0d3] bg-[#f8f5ed] px-5 py-4"
                     >
                       <span className="h-2 w-2 shrink-0 bg-[#c9a45c]" />
-
                       <span className="text-sm font-semibold text-[#142b45]">
                         {topic}
                       </span>
