@@ -199,7 +199,7 @@ const fearPillars: FearPillar[] = [
       "Weak leadership, failed administration and the destruction of institutional capacity.",
     description:
       "Examines the consequences of unqualified leadership, centralised decision-making, institutional weakness and failed economic and public policies. It considers how the absence of professional administration undermines national development and public services.",
-    image: "/images/administrative-incompetence.jpg",
+    image: "/images/administrative-incompetence.jpeg",
     areas: [
       {
         number: "01",
