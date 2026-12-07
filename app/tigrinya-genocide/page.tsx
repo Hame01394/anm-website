@@ -1,9 +1,8 @@
-
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
-const VIMEO_VIDEO_ID = "1253179749";
+const VIMEO_VIDEO_ID = "1253247913";
 
 const sections = [
   {
@@ -172,7 +171,35 @@ const positions = [
 ];
 
 export default function TigrinyaGenocidePage() {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [audioEnabled, setAudioEnabled] = useState(false);
   const [activeDimension, setActiveDimension] = useState("physical");
+
+  const toggleAudio = () => {
+    const iframe = iframeRef.current;
+
+    if (!iframe?.contentWindow) return;
+
+    const enableSound = !audioEnabled;
+
+    iframe.contentWindow.postMessage(
+      JSON.stringify({
+        method: "setVolume",
+        value: enableSound ? 1 : 0,
+      }),
+      "https://player.vimeo.com"
+    );
+
+    iframe.contentWindow.postMessage(
+      JSON.stringify({
+        method: "setMuted",
+        value: !enableSound,
+      }),
+      "https://player.vimeo.com"
+    );
+
+    setAudioEnabled(enableSound);
+  };
 
   const selectedDimension =
     activeDimension === "intent"
@@ -189,8 +216,8 @@ export default function TigrinyaGenocidePage() {
       >
         <div className="absolute inset-0 overflow-hidden">
           <iframe
-            key={VIMEO_VIDEO_ID}
-            src={`https://player.vimeo.com/video/${VIMEO_VIDEO_ID}?autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0`}
+            ref={iframeRef}
+            src={`https://player.vimeo.com/video/${VIMEO_VIDEO_ID}?autoplay=1&muted=1&loop=1&background=1&controls=0&title=0&byline=0&portrait=0`}
             title="Tigrinya Genocide Documentary"
             allow="autoplay; fullscreen; picture-in-picture"
             allowFullScreen
@@ -202,10 +229,63 @@ export default function TigrinyaGenocidePage() {
         <div className="pointer-events-none absolute inset-0 z-10 bg-[#091725]/60" />
         <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#091725]/80 via-transparent to-[#091725]/30" />
 
-        <div className="pointer-events-none relative z-20 mx-auto max-w-5xl px-6 py-20 text-center text-white">
-          
+        {/* AUDIO CONTROL */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-8 z-20 flex justify-center md:bottom-10">
+          <button
+            type="button"
+            onClick={toggleAudio}
+            aria-label={audioEnabled ? "Mute video" : "Enable video sound"}
+            aria-pressed={audioEnabled}
+            className="pointer-events-auto flex flex-col items-center gap-1.5 text-white/90 transition-colors duration-300 hover:text-[#c9a45c]"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/45 bg-[#142b45]/65 shadow-md backdrop-blur-sm transition-colors hover:border-[#c9a45c] hover:bg-[#142b45]/90">
+              {audioEnabled ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  className="h-9 w-9"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M11 5 6 9H3v6h3l5 4V5Z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  className="h-9 w-9"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M11 5 6 9H3v6h3l5 4V5Z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="m17 9 5 6m0-6-5 6"
+                  />
+                </svg>
+              )}
+            </span>
 
-                  
+            <span className="text-[9px] font-medium uppercase tracking-[0.16em] text-white/85">
+              {audioEnabled ? "Mute Sound" : "Enable Sound"}
+            </span>
+          </button>
         </div>
       </section>
 
@@ -339,7 +419,9 @@ export default function TigrinyaGenocidePage() {
                   />
 
                   <p className="max-w-[150px] text-[9px] leading-4 opacity-75 sm:text-xs sm:leading-5">
-                    {activeDimension === "intent" ? "Selected" : "Explore Intent"}
+                    {activeDimension === "intent"
+                      ? "Selected"
+                      : "Explore Intent"}
                   </p>
                 </div>
               </button>
