@@ -37,11 +37,11 @@ function MovementMetrics() {
           </p>
 
           <h2 className="text-2xl font-bold md:text-3xl">
-            Building a Connected Community
+            A National Movement for a Free, Prosperous and Sovereign Eritrea.
           </h2>
 
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#142b45]/70">
-            Building a connected, engaged and informed national community.
+            Ending one-man rule. Establishing direct democracy. Building strong institutions. Creating a prosperous nation rooted in its cultural heritage.
           </p>
         </div>
 
