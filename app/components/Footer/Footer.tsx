@@ -15,7 +15,7 @@ const socialLinks = [
 const mainNavigation = [
   { label: "About ANM", labelTi: "ብዛዕባ ANM", href: "/about" },
   { label: "Dictatorship", labelTi: "ምልኪ", href: "/dictatorship" },
-  { label: "# National Priorities", labelTi: "ሃገራዊ ቀዳምነት", href: "/national-question" },
+  { label: "National Priorities", labelTi: "ሃገራዊ ቀዳምነት", href: "/national-question" },
   { label: "Foreign Policy", labelTi: "ወጻኢ ፖሊሲ", href: "/foreign-policy" },
   { label: "Tigrinya Genocide", labelTi: "ተቓውሞን ጎስጓስን", href: "/tigrinya-genocide" },
   { label: "News & Media", labelTi: "ዜናን ሚድያን", href: "/media" },
