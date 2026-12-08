@@ -41,6 +41,11 @@ const menus = [
     ],
   },
   {
+    title: "Foreign Policy",
+    href: "/foreign-policy",
+    items: [],
+  },
+  {
     title: "Our Vision",
     href: "/platform",
     items: [
@@ -92,7 +97,6 @@ export default function Navigation() {
   return (
     <header className="relative z-50 w-full border-b-4 border-[#c9a45c] bg-[#142b45] text-white shadow-lg">
       <div className="mx-auto flex min-h-[100px] max-w-[1800px] items-center justify-between gap-6 px-5 py-4 lg:px-8">
-
         {/* ANM BRAND */}
         <Link
           href="/"
@@ -105,7 +109,7 @@ export default function Navigation() {
 
           <span className="flex flex-col">
             <span className="text-sm font-extrabold tracking-wide sm:text-base lg:text-lg">
-              AGA'AZIAN NATIONAL
+              AGA&apos;AZIAN NATIONAL
             </span>
             <span className="text-sm font-extrabold tracking-wide sm:text-base lg:text-lg">
               MOVEMENT
@@ -126,20 +130,28 @@ export default function Navigation() {
                   className="flex items-center gap-1 whitespace-nowrap rounded px-2 py-3 text-[12px] font-semibold transition-colors hover:bg-white/10 hover:text-[#c9a45c] 2xl:px-3 2xl:text-sm"
                 >
                   {menu.title}
-                  <span className="text-[10px] text-[#c9a45c]">▼</span>
+
+                  {menu.items.length > 0 && (
+                    <span className="text-[10px] text-[#c9a45c]">
+                      ▼
+                    </span>
+                  )}
                 </Link>
 
-                <div className="invisible absolute left-0 top-full min-w-[260px] translate-y-2 rounded-b-md border-t-2 border-[#c9a45c] bg-white py-2 text-[#142b45] opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                  {menu.items.map(([label, href]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      className="block px-5 py-3 text-sm transition-colors hover:bg-[#f8f5ed] hover:text-[#a77d32]"
-                    >
-                      {label}
-                    </Link>
-                  ))}
-                </div>
+                {/* DESKTOP DROPDOWN */}
+                {menu.items.length > 0 && (
+                  <div className="invisible absolute left-0 top-full min-w-[260px] translate-y-2 rounded-b-md border-t-2 border-[#c9a45c] bg-white py-2 text-[#142b45] opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    {menu.items.map(([label, href]) => (
+                      <Link
+                        key={href}
+                        href={href}
+                        className="block px-5 py-3 text-sm transition-colors hover:bg-[#f8f5ed] hover:text-[#a77d32]"
+                      >
+                        {label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -182,32 +194,53 @@ export default function Navigation() {
         <nav className="border-t border-white/15 bg-[#142b45] px-5 py-4 xl:hidden">
           <div className="flex flex-col">
             {menus.map((menu) => (
-              <details key={menu.title} className="border-b border-white/10">
-                <summary className="cursor-pointer list-none py-4 text-sm font-semibold hover:text-[#c9a45c]">
-                  {menu.title}
-                  <span className="float-right text-[#c9a45c]">＋</span>
-                </summary>
+              <div key={menu.title} className="border-b border-white/10">
+                {menu.items.length === 0 ? (
+                  <Link
+                    href={menu.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="block py-4 text-sm font-semibold transition-colors hover:text-[#c9a45c]"
+                  >
+                    {menu.title}
+                  </Link>
+                ) : (
+                  <details>
+                    <summary className="cursor-pointer list-none py-4 text-sm font-semibold hover:text-[#c9a45c]">
+                      {menu.title}
+                      <span className="float-right text-[#c9a45c]">
+                        ＋
+                      </span>
+                    </summary>
 
-                <div className="flex flex-col pb-3 pl-4">
-                  {menu.items.map(([label, href]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      onClick={() => setMobileOpen(false)}
-                      className="py-2 text-sm text-white/75 hover:text-[#c9a45c]"
-                    >
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              </details>
+                    <div className="flex flex-col pb-3 pl-4">
+                      {menu.items.map(([label, href]) => (
+                        <Link
+                          key={href}
+                          href={href}
+                          onClick={() => setMobileOpen(false)}
+                          className="py-2 text-sm text-white/75 hover:text-[#c9a45c]"
+                        >
+                          {label}
+                        </Link>
+                      ))}
+                    </div>
+                  </details>
+                )}
+              </div>
             ))}
 
             <div className="flex items-center gap-4 py-4 text-sm">
-              <Link href="/?lang=en" onClick={() => setMobileOpen(false)}>
+              <Link
+                href="/?lang=en"
+                onClick={() => setMobileOpen(false)}
+              >
                 ENG
               </Link>
-              <Link href="/?lang=ti" onClick={() => setMobileOpen(false)}>
+
+              <Link
+                href="/?lang=ti"
+                onClick={() => setMobileOpen(false)}
+              >
                 ትግርኛ
               </Link>
             </div>

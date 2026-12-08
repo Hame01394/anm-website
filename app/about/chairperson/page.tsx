@@ -75,10 +75,7 @@ export default function ChairpersonPage() {
               Biography
             </p>
 
-            <h2 className="mt-3 text-2xl font-extrabold leading-tight sm:text-3xl lg:text-4xl">
-              Dr. Habtom Mehari Ghebrezghiabher
-            </h2>
-
+            
             <div className="my-5 h-1 w-12 bg-[#c9a45c]" />
 
             <div className="space-y-6 text-sm leading-7 text-[#526174] sm:text-base sm:leading-8">

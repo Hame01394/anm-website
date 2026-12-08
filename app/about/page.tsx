@@ -305,47 +305,76 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* CHAIRPERSON */}
-          <div className="mx-auto max-w-[230px] sm:max-w-sm">
-            <Link
-              href="/about/chairperson"
-              aria-label={`Read the biography of ${chairperson.name}`}
-              className="group block overflow-hidden border border-[#c9a45c]/60 bg-[#173653] transition duration-300 hover:-translate-y-1 hover:border-[#c9a45c] hover:shadow-xl"
-            >
-              <div className="relative aspect-[4/5] w-full">
-                {chairperson.image ? (
-                  <Image
-                    src={chairperson.image}
-                    alt={chairperson.name}
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 85vw, 380px"
-                    className="object-cover transition duration-500 group-hover:scale-[1.02]"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center text-white/45">
-                    Photograph unavailable
-                  </div>
-                )}
+          
+          {/* CHAIRPERSON PROFILE */}
+          <section
+            id="chairperson"
+            className="mx-auto max-w-5xl overflow-hidden border border-[#c9a45c]/50 bg-[#173653]"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-[0.8fr_1.2fr]">
+              {/* PORTRAIT AND NAME */}
+              <div>
+                <div className="relative aspect-[4/5] w-full">
+                  {chairperson.image ? (
+                    <Image
+                      src={chairperson.image}
+                      alt={chairperson.name}
+                      fill
+                      priority
+                      sizes="(max-width: 768px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-white/45">
+                      Photograph unavailable
+                    </div>
+                  )}
+                </div>
+
+                <div className="border-t-4 border-[#c9a45c] px-4 py-5 text-center sm:px-6">
+                  <h3 className="text-lg font-extrabold text-white sm:text-2xl">
+                    {chairperson.name}
+                  </h3>
+
+                  <p className="mt-2 text-xs font-bold uppercase tracking-wider text-[#c9a45c] sm:text-sm">
+                    {chairperson.position}
+                  </p>
+                </div>
               </div>
 
-              <div className="p-3 text-center sm:p-6">
-                <h3 className="text-sm font-extrabold text-white sm:text-xl">
-                  {chairperson.name}
+              {/* BIOGRAPHY INTRODUCTION */}
+              <div className="flex flex-col justify-center px-5 py-7 sm:px-8 sm:py-10 lg:px-12">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#c9a45c]">
+                  National Leadership
+                </p>
+
+                <h3 className="mt-3 text-2xl font-extrabold text-white sm:text-3xl">
+                  Biography
                 </h3>
 
-                <p className="mt-2 text-xs font-bold uppercase tracking-wider text-[#c9a45c] sm:text-sm">
-                  {chairperson.position}
+                <div className="my-5 h-1 w-12 bg-[#c9a45c]" />
+
+                <p className="text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
+                  Dr. Habtom Mehari Ghebrezghiabher is the Founder and
+                  Chairperson of the Aga'azian National Movement (ANM),
+                  established to fill Eritrea's leadership vacuum and
+                  provide the Tigrinya nation with a clear political
+                  direction and a national vision.
                 </p>
 
-                <p className="mt-3 text-[9px] font-bold uppercase tracking-[0.16em] text-[#c9a45c] sm:text-xs">
-                  View Biography →
-                </p>
+                <Link
+                  href="/about/chairperson"
+                  className="mt-7 inline-flex w-fit items-center gap-3 border border-[#c9a45c] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#c9a45c] transition duration-300 hover:bg-[#c9a45c] hover:text-[#142b45] sm:text-sm"
+                >
+                  Read Full Biography
+                  <span aria-hidden="true">→</span>
+                </Link>
               </div>
-            </Link>
-          </div>
+            </div>
+          </section>
 
           <div className="mx-auto my-6 h-8 w-px bg-[#c9a45c] sm:my-10 sm:h-12" />
+
 
           {/* NATIONAL EXECUTIVE COUNCIL */}
           <div className="mb-10 sm:mb-16">

@@ -44,6 +44,12 @@ const menus: NavigationMenu[] = [
     items: [],
   },
   {
+    title: "Foreign Policy",
+    titleTi: "ወጻኢ ፖሊሲ",
+    href: "/foreign-policy",
+    items: [],
+  },
+  {
     title: "Tigrinya Genocide",
     titleTi: "ጃምላዊ ምጽናት ትግርኛ",
     href: "/tigrinya-genocide",
