@@ -669,7 +669,7 @@ export default function DictatorshipPage() {
   <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center justify-center px-6 py-12 text-center md:min-h-screen md:px-8 md:py-16">
 
     <p className="text-lg font-bold leading-relaxed tracking-wide sm:text-xl md:text-2xl lg:text-3xl">
-      Africa’s Longest, Eritrea’s First and Only Ruling Dictator. 
+      Africa's Longest-Ruling Dictator. Eritrea’s First and Only Dictator. 
       Four Decades of One-Man Rule — Two Generations.
     </p>
 
