@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -225,14 +226,15 @@ export default function AboutPage() {
         className="bg-[#142b45] px-3 py-9 text-white sm:px-8 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-7 max-w-3xl text-center sm:mb-12">
+          {/* FULL-WIDTH WHITE INTRODUCTION */}
+          <div className="relative left-1/2 mb-7 w-screen -translate-x-1/2 bg-white px-5 py-8 text-center text-[#142b45] sm:mb-12 sm:px-10 sm:py-12">
             <h2 className="text-2xl font-extrabold sm:text-4xl lg:text-5xl">
               Who We Are
             </h2>
 
             <div className="mx-auto my-3 h-1 w-10 rounded-full bg-[#c9a45c] sm:my-5 sm:w-14" />
 
-            <p className="text-xs font-semibold leading-6 text-white/85 sm:text-lg sm:leading-8">
+            <p className="mx-auto max-w-4xl text-xs font-semibold leading-6 text-[#526174] sm:text-lg sm:leading-8">
               The Aga'azian National Movement (ANM) is a national
               political movement of the Tigrinya nation, committed
               to direct democracy and a prosperous future.
@@ -305,7 +307,6 @@ export default function AboutPage() {
             </p>
           </div>
 
-          
           {/* CHAIRPERSON PROFILE */}
           <section
             id="chairperson"
@@ -374,7 +375,6 @@ export default function AboutPage() {
           </section>
 
           <div className="mx-auto my-6 h-8 w-px bg-[#c9a45c] sm:my-10 sm:h-12" />
-
 
           {/* NATIONAL EXECUTIVE COUNCIL */}
           <div className="mb-10 sm:mb-16">
@@ -465,19 +465,19 @@ export default function AboutPage() {
 
             <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-3 gap-y-8 px-2 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-14 sm:px-8 lg:grid-cols-4 lg:px-12">
               {departments.map((department) => (
-  <article
-    key={department.leader}
-    className="min-w-0"
-  >
-    <PersonCard
-      name={department.leader}
-      image={department.image}
-      title={department.title}
-      responsibility={department.responsibility}
-      location={department.location}
-    />
-  </article>
-))}
+                <article
+                  key={department.leader}
+                  className="min-w-0"
+                >
+                  <PersonCard
+                    name={department.leader}
+                    image={department.image}
+                    title={department.title}
+                    responsibility={department.responsibility}
+                    location={department.location}
+                  />
+                </article>
+              ))}
             </div>
           </section>
         </div>
@@ -528,6 +528,117 @@ export default function AboutPage() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ANM MEDIA PLATFORMS */}
+      <section
+        id="media-platforms"
+        className="w-full bg-[#142b45] pb-9 text-white sm:pb-20"
+      >
+        {/* FULL-WIDTH WHITE INTRODUCTION */}
+        <div className="w-full bg-white px-5 py-8 text-center text-[#142b45] sm:px-10 sm:py-10">
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#a77d32] sm:text-xs">
+            Media & Communications
+          </p>
+
+          <h3 className="text-2xl font-extrabold text-[#142b45] sm:text-3xl">
+            Our Media Platforms
+          </h3>
+
+          <div className="mx-auto my-3 h-1 w-10 bg-[#c9a45c] sm:w-14" />
+
+          <p className="mx-auto max-w-3xl text-xs leading-6 text-[#526174] sm:text-sm sm:leading-7">
+            ANM advances its media and public communication activities
+            through platforms that inform audiences, amplify the Tigrinya
+            voice, and bring regional, national and international affairs
+            into public discussion.
+          </p>
+        </div>
+
+        {/* THREE MEDIA CARDS */}
+        <div className="mx-auto mt-8 max-w-7xl px-3 sm:mt-12 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
+
+            {/* RED SEA NEXUS */}
+            <a
+              href="https://redseanexus.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full flex-col border border-gray-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#c9a45c] sm:p-8"
+            >
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c9a45c]">
+                Regional & International Media
+              </p>
+
+              <h4 className="mt-3 text-xl font-extrabold text-[#142b45] sm:text-2xl">
+                Red Sea Nexus
+              </h4>
+
+              <p className="mt-3 flex-1 text-xs leading-6 text-gray-600 sm:text-sm sm:leading-7">
+                An English-language media and analysis platform focused
+                on the Red Sea region, the Horn of Africa, geopolitics,
+                regional developments and international affairs.
+              </p>
+
+              <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#c9a45c] transition group-hover:text-[#142b45]">
+                Visit Red Sea Nexus <span aria-hidden="true">→</span>
+              </span>
+            </a>
+
+            {/* ZENA AGAZIAN */}
+            <a
+              href="https://www.zenaagazian.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full flex-col border border-gray-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#c9a45c] sm:p-8"
+            >
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c9a45c]">
+                Tigrinya-Language Media
+              </p>
+
+              <h4 className="mt-3 text-xl font-extrabold text-[#142b45] sm:text-2xl">
+                Zena Agazian – ዜና ኣግኣዝያን
+              </h4>
+
+              <p className="mt-3 flex-1 text-xs leading-6 text-gray-600 sm:text-sm sm:leading-7">
+                A Tigrinya-language news and media platform dedicated
+                to informing the public, covering political and social
+                developments, and providing a voice for public discussion.
+              </p>
+
+              <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#c9a45c] transition group-hover:text-[#142b45]">
+                Visit Zena Agazian <span aria-hidden="true">→</span>
+              </span>
+            </a>
+
+            {/* ANM FACEBOOK */}
+            <a
+              href="https://www.facebook.com/AGAAZIANISRAEL"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full flex-col border border-gray-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#c9a45c] sm:p-8"
+            >
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c9a45c]">
+                Official Social Media
+              </p>
+
+              <h4 className="mt-3 text-xl font-extrabold text-[#142b45] sm:text-2xl">
+                ANM Facebook
+              </h4>
+
+              <p className="mt-3 flex-1 text-xs leading-6 text-gray-600 sm:text-sm sm:leading-7">
+                ANM's official Facebook platform for movement updates,
+                public announcements, advocacy, news and engagement
+                with supporters and the wider community.
+              </p>
+
+              <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#c9a45c] transition group-hover:text-[#142b45]">
+                Visit ANM Facebook <span aria-hidden="true">→</span>
+              </span>
+            </a>
+
           </div>
         </div>
       </section>
