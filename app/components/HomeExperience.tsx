@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import FutureVision from "./FutureVision";
 import VisionPillars from "./VisionPillars";
@@ -10,6 +10,54 @@ import NationalStruggle from "./NationalStruggle";
 const VIMEO_VIDEO_ID = "1252304041";
 
 function MovementMetrics() {
+  const [count, setCount] = useState(0);
+  const [started, setStarted] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started) {
+          setStarted(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    const element = sectionRef.current;
+
+    if (element) observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [started]);
+
+  useEffect(() => {
+    if (!started) return;
+
+    const duration = 2000;
+    const startTime = performance.now();
+    let frame: number;
+
+    const animate = (now: number) => {
+      const progress = Math.min(
+        (now - startTime) / duration,
+        1
+      );
+
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      setCount(Math.floor(eased * 26000));
+
+      if (progress < 1) {
+        frame = requestAnimationFrame(animate);
+      }
+    };
+
+    frame = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(frame);
+  }, [started]);
+
   const metrics = [
     {
       value: "500+",
@@ -17,9 +65,10 @@ function MovementMetrics() {
       description: "People formally affiliated with ANM.",
     },
     {
-      value: "26K+",
+      value: `${count.toLocaleString()}+`,
       label: "Social Media Followers",
-      description: "People following ANM's official channels.",
+      description: "People following ANM's official Facebook page.",
+      link: "https://www.facebook.com/AGAAZIANISRAEL",
     },
     {
       value: "10K+",
@@ -29,7 +78,9 @@ function MovementMetrics() {
   ];
 
   return (
-    <section className="w-full bg-white px-6 py-14 text-[#142b45] md:py-16">
+    <section
+      className="w-full bg-white px-6 py-14 text-[#142b45] md:py-16"
+    >
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.28em] text-[#9b7940]">
@@ -45,25 +96,47 @@ function MovementMetrics() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 divide-y divide-[#142b45]/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {metrics.map((metric) => (
-            <div
-              key={metric.label}
-              className="px-5 py-7 text-center sm:py-3"
-            >
-              <div className="text-4xl font-extrabold tracking-tight text-[#9b7940] md:text-5xl">
-                {metric.value}
+        <div
+          ref={sectionRef}
+          className="grid grid-cols-1 divide-y divide-[#142b45]/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+        >
+          {metrics.map((metric) => {
+            const content = (
+              <>
+                <div className="text-4xl font-extrabold tracking-tight text-[#9b7940] md:text-5xl">
+                  {metric.value}
+                </div>
+
+                <h3 className="mt-3 text-sm font-bold uppercase tracking-wider text-[#142b45]">
+                  {metric.label}
+                </h3>
+
+                <p className="mt-2 text-xs leading-6 text-[#142b45]/65">
+                  {metric.description}
+                </p>
+              </>
+            );
+
+            return metric.link ? (
+              <a
+                key={metric.label}
+                href={metric.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit the official ANM Facebook page"
+                className="group block px-5 py-7 text-center transition-colors sm:py-3"
+              >
+                {content}
+              </a>
+            ) : (
+              <div
+                key={metric.label}
+                className="px-5 py-7 text-center sm:py-3"
+              >
+                {content}
               </div>
-
-              <h3 className="mt-3 text-sm font-bold uppercase tracking-wider text-[#142b45]">
-                {metric.label}
-              </h3>
-
-              <p className="mt-2 text-xs leading-6 text-[#142b45]/65">
-                {metric.description}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -81,7 +154,6 @@ export default function HomeExperience() {
 
     const enableSound = !audioEnabled;
 
-    // Vimeo Player postMessage API
     iframe.contentWindow.postMessage(
       JSON.stringify({
         method: "setVolume",
@@ -110,8 +182,6 @@ export default function HomeExperience() {
         className="relative min-h-[calc(100svh-80px)] w-full overflow-hidden bg-[#142b45]"
         aria-label="ANM introductory film"
       >
-        {/* VIMEO BACKGROUND VIDEO */}
-
         <iframe
           ref={iframeRef}
           src={`https://player.vimeo.com/video/${VIMEO_VIDEO_ID}?autoplay=1&muted=1&loop=1&background=1&controls=0&title=0&byline=0&portrait=0`}
