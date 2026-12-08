@@ -62,6 +62,28 @@ const departments = [
   },
 ];
 
+const executiveResponsibilities: Record<
+  string,
+  { role: string; responsibility: string }
+> = {
+  "Daniel Temelso": {
+    role: "Research & Policy",
+    responsibility: "Research and policy development",
+  },
+  "Yehshelu Gebremariam": {
+    role: "Political Affairs",
+    responsibility: "Political strategy and political affairs",
+  },
+  "Futsum Kidane": {
+    role: "Communications & Media",
+    responsibility: "Public communication, media and advocacy",
+  },
+  "Asmerom Tesfahuney": {
+    role: "Foreign Affairs",
+    responsibility: "International relations and external engagement",
+  },
+};
+
 function PersonCard({
   name,
   image,
@@ -154,7 +176,6 @@ function SectionHeading({
 export default function AboutPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#142b45] text-white">
-
       {/* FULL-SCREEN VIDEO HERO */}
       <section className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-black text-white">
         <iframe
@@ -285,15 +306,11 @@ export default function AboutPage() {
               </div>
 
               <div className="p-3 text-center sm:p-6">
-                <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.14em] text-[#c9a45c] sm:mb-2 sm:text-xs sm:tracking-[0.2em]">
-                  Chairperson
-                </p>
-
                 <h3 className="text-sm font-extrabold text-white sm:text-xl">
                   {chairperson.name}
                 </h3>
 
-                <p className="mt-1 text-[10px] text-white/65 sm:mt-2 sm:text-sm">
+                <p className="mt-2 text-xs font-bold uppercase tracking-wider text-[#c9a45c] sm:text-sm">
                   {chairperson.position}
                 </p>
 
@@ -307,7 +324,7 @@ export default function AboutPage() {
           <div className="mx-auto my-6 h-8 w-px bg-[#c9a45c] sm:my-10 sm:h-12" />
 
           {/* NATIONAL EXECUTIVE COUNCIL */}
-          <div className="mb-10 sm:mb-20">
+          <div className="mb-10 sm:mb-16">
             <div className="mb-5 text-center sm:mb-9">
               <h3 className="text-lg font-extrabold sm:text-3xl">
                 ANM National Executive Council
@@ -321,67 +338,83 @@ export default function AboutPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-              {nationalLeadership.map((leader) => (
-                <div
-                  key={leader.name}
-                  className="min-w-0 overflow-hidden border border-white/15 bg-[#173653] transition duration-300 hover:-translate-y-1 hover:border-[#c9a45c]/70"
-                >
-                  <div className="relative aspect-[4/5]">
-                    {leader.image ? (
-                      <Image
-                        src={leader.image}
-                        alt={leader.name}
-                        fill
-                        sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 25vw"
-                        className="object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-full items-center justify-center bg-[#173653] text-white/45">
-                        Photograph unavailable
-                      </div>
-                    )}
-                  </div>
+              {nationalLeadership.map((leader) => {
+                const assignment = executiveResponsibilities[leader.name];
 
-                  <div className="min-h-[100px] p-2.5 text-center sm:min-h-[130px] sm:p-5">
-                    <p className="mb-1 text-[8px] font-bold uppercase tracking-[0.12em] text-[#c9a45c] sm:mb-2 sm:text-[10px] sm:tracking-[0.16em]">
-                      Executive Council Member
-                    </p>
+                return (
+                  <div
+                    key={leader.name}
+                    className="min-w-0 overflow-hidden border border-white/15 bg-[#173653] transition duration-300 hover:-translate-y-1 hover:border-[#c9a45c]/70"
+                  >
+                    <div className="relative aspect-[4/5]">
+                      {leader.image ? (
+                        <Image
+                          src={leader.image}
+                          alt={leader.name}
+                          fill
+                          sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 25vw"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center bg-[#173653] text-white/45">
+                          Photograph unavailable
+                        </div>
+                      )}
+                    </div>
 
-                    <h4 className="text-xs font-extrabold leading-snug text-white sm:text-base">
-                      {leader.name}
-                    </h4>
+                    <div className="min-h-[145px] p-2.5 text-center sm:min-h-[175px] sm:p-5">
+                      <p className="mb-1 text-[8px] font-bold uppercase tracking-[0.12em] text-[#c9a45c] sm:mb-2 sm:text-[10px] sm:tracking-[0.16em]">
+                        Executive Council Member
+                      </p>
+
+                      <h4 className="text-xs font-extrabold leading-snug text-white sm:text-base">
+                        {leader.name}
+                      </h4>
+
+                      {assignment && (
+                        <>
+                          <p className="mt-2 text-[10px] font-bold uppercase leading-snug tracking-wide text-[#c9a45c] sm:mt-3 sm:text-xs">
+                            {assignment.role}
+                          </p>
+
+                          <p className="mt-1 text-[10px] leading-relaxed text-white/70 sm:text-xs sm:leading-5">
+                            {assignment.responsibility}
+                          </p>
+                        </>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
+
+          {/* DEPARTMENTS */}
+          <section
+            id="departments"
+            className="scroll-mt-24 pb-9 sm:pb-16"
+          >
+            <SectionHeading
+              eyebrow="Organizational Leadership"
+              title="ANM Leadership"
+              description="Meet the leaders responsible for coordinating the movement's departments and organizational activities."
+            />
+
+            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-3 gap-y-8 px-2 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-14 sm:px-8 lg:grid-cols-4 lg:px-12">
+              {departments.map((department) => (
+                <article
+                  key={department.leader}
+                  className="min-w-0"
+                >
+                  <PersonCard
+                    name={department.leader}
+                    image={department.image}
+                  />
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
-
-        {/* DEPARTMENTS */}
-        <section
-          id="departments"
-          className="scroll-mt-24 pb-9 sm:pb-16"
-        >
-          <SectionHeading
-            eyebrow="Organizational Leadership"
-            title="ANM Leadership"
-            description="Meet the leaders responsible for coordinating the movement's departments and organizational activities."
-          />
-
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-3 gap-y-8 px-2 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-14 sm:px-8 lg:grid-cols-4 lg:px-12">
-            {departments.map((department) => (
-              <article
-                key={department.leader}
-                className="min-w-0"
-              >
-                <PersonCard
-                  name={department.leader}
-                  image={department.image}
-                />
-              </article>
-            ))}
-          </div>
-        </section>
       </section>
 
       {/* WHAT WE DO */}
@@ -435,7 +468,6 @@ export default function AboutPage() {
 
       {/* WHITE SEPARATION BEFORE FOOTER */}
       <div className="h-6 w-full bg-white sm:h-10" />
-
     </main>
   );
 }
