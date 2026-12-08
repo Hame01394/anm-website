@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -43,93 +42,120 @@ const departments = [
   {
     leader: "Semere Tekle",
     image: "/images/semere-leader.png",
+    title: "Defence & Security",
+    responsibility: "National defence and security policy.",
+    location: "Israel",
   },
   {
     leader: "Efrem Teklu",
     image: "/images/efrem-leader.png",
+    title: "Organization",
+    responsibility: "Organizational development and coordination.",
+    location: "Israel",
   },
   {
     leader: "Habtom Habteslassie",
     image: "/images/habtom-leader.png",
+    title: "Educational Affairs",
+    responsibility: "Education policy and cultural revival.",
+    location: "Israel",
   },
   {
     leader: "Okbay Aynealem",
     image: "/images/okbay-leader.png",
+    title: "Israel Chapter Chair",
+    responsibility: "ANM coordination and activities in Israel.",
+    location: "Israel",
   },
   {
     leader: "Mhreteab Tesfay",
     image: "/images/mhreteab-leader.png",
+    title: "Public Affairs",
+    responsibility: "Public engagement and communications.",
+    location: " United Kingdom",
   },
 ];
 
 const executiveResponsibilities: Record<
   string,
-  { role: string; responsibility: string }
+  {
+    role: string;
+    responsibility: string;
+    location: string;
+  }
 > = {
   "Daniel Temelso": {
-    role: "Research & Policy",
-    responsibility: "Research and policy development",
+    role: "Organizational Structure & Development",
+    responsibility:
+      "Strengthening ANM's organizational structure and capacity.",
+    location: "Israel",
   },
   "Yehshelu Gebremariam": {
     role: "Political Affairs",
-    responsibility: "Political strategy and political affairs",
+    responsibility: "Political strategy and political affairs.",
+    location: "Israel",
   },
   "Futsum Kidane": {
     role: "Communications & Media",
-    responsibility: "Public communication, media and advocacy",
+    responsibility: "Public communication, media and advocacy.",
+    location: "Germany",
   },
   "Asmerom Tesfahuney": {
     role: "Foreign Affairs",
-    responsibility: "International relations and external engagement",
+    responsibility: "International relations and external engagement.",
+    location: "United Kingdom",
   },
 };
 
 function PersonCard({
   name,
   image,
-  vacant = false,
+  title,
+  responsibility,
+  location,
 }: {
   name: string;
   image?: string;
-  vacant?: boolean;
+  title: string;
+  responsibility: string;
+  location: string;
 }) {
   return (
-    <div className="mx-auto w-full max-w-[250px] text-center">
+    <div className="mx-auto w-full max-w-[280px] text-center">
       <div className="relative aspect-[4/5] w-full overflow-hidden border border-white/15 bg-[#173653]">
         {image ? (
           <Image
             src={image}
             alt={name}
             fill
-            sizes="(max-width: 640px) 85vw, (max-width: 1024px) 40vw, 250px"
+            sizes="(max-width: 640px) 85vw, (max-width: 1024px) 40vw, 280px"
             className="object-cover"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-white/45 sm:gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#c9a45c]/50 sm:h-20 sm:w-20">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.2"
-                className="h-6 w-6 sm:h-10 sm:w-10"
-              >
-                <circle cx="12" cy="8" r="3.5" />
-                <path d="M5 21c0-4 3-7 7-7s7 3 7 7" />
-              </svg>
-            </div>
-
-            <span className="text-[9px] font-semibold uppercase tracking-wider sm:text-xs">
-              {vacant ? "Appointment Pending" : "Leadership"}
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-white/45">
+            <span className="text-xs font-semibold uppercase tracking-wider">
+              Photograph unavailable
             </span>
           </div>
         )}
       </div>
 
-      <div className="px-1 pt-2 sm:px-2 sm:pt-4">
+      <div className="px-2 pt-3 sm:px-3 sm:pt-4">
         <h4 className="text-xs font-extrabold leading-snug text-white sm:text-base">
-          {name || "To Be Appointed"}
+          {name}
         </h4>
+
+        <p className="mt-2 text-[10px] font-bold uppercase leading-snug tracking-wide text-[#c9a45c] sm:text-xs">
+          {title}
+        </p>
+
+        <p className="mt-2 text-[10px] leading-relaxed text-white/70 sm:text-xs sm:leading-5">
+          {responsibility}
+        </p>
+
+        <p className="mt-2 text-[10px] font-semibold text-white/55 sm:text-xs">
+          Location: {location}
+        </p>
       </div>
     </div>
   );
@@ -186,10 +212,8 @@ export default function AboutPage() {
           title="Aga'azian National Movement – About"
         />
 
-        {/* DARK OVERLAY */}
         <div className="pointer-events-none absolute inset-0 z-[1] bg-black/35" />
 
-        {/* HERO TITLE */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4 text-center">
           <div className="max-w-5xl" />
         </div>
@@ -281,7 +305,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* CHAIRPERSON - CLICK TO VIEW BIOGRAPHY */}
+          {/* CHAIRPERSON */}
           <div className="mx-auto max-w-[230px] sm:max-w-sm">
             <Link
               href="/about/chairperson"
@@ -362,7 +386,7 @@ export default function AboutPage() {
                       )}
                     </div>
 
-                    <div className="min-h-[145px] p-2.5 text-center sm:min-h-[175px] sm:p-5">
+                    <div className="min-h-[165px] p-2.5 text-center sm:min-h-[195px] sm:p-5">
                       <p className="mb-1 text-[8px] font-bold uppercase tracking-[0.12em] text-[#c9a45c] sm:mb-2 sm:text-[10px] sm:tracking-[0.16em]">
                         Executive Council Member
                       </p>
@@ -380,7 +404,17 @@ export default function AboutPage() {
                           <p className="mt-1 text-[10px] leading-relaxed text-white/70 sm:text-xs sm:leading-5">
                             {assignment.responsibility}
                           </p>
+
+                          <p className="mt-2 text-[10px] font-semibold text-white/55 sm:text-xs">
+                            Location: {assignment.location}
+                          </p>
                         </>
+                      )}
+
+                      {!assignment && (
+                        <p className="mt-2 text-[10px] font-semibold text-white/55 sm:text-xs">
+                          Location: To be confirmed
+                        </p>
                       )}
                     </div>
                   </div>
@@ -389,7 +423,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* DEPARTMENTS */}
+          {/* ANM LEADERSHIP */}
           <section
             id="departments"
             className="scroll-mt-24 pb-9 sm:pb-16"
@@ -402,16 +436,19 @@ export default function AboutPage() {
 
             <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-3 gap-y-8 px-2 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-14 sm:px-8 lg:grid-cols-4 lg:px-12">
               {departments.map((department) => (
-                <article
-                  key={department.leader}
-                  className="min-w-0"
-                >
-                  <PersonCard
-                    name={department.leader}
-                    image={department.image}
-                  />
-                </article>
-              ))}
+  <article
+    key={department.leader}
+    className="min-w-0"
+  >
+    <PersonCard
+      name={department.leader}
+      image={department.image}
+      title={department.title}
+      responsibility={department.responsibility}
+      location={department.location}
+    />
+  </article>
+))}
             </div>
           </section>
         </div>
