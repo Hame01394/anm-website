@@ -55,7 +55,7 @@ export default function ChairpersonPage() {
 
             <div className="bg-[#142b45] px-5 py-6 text-center text-white">
               <h2 className="text-xl font-extrabold sm:text-2xl">
-                Habtom Mehari Ghebrezghiabher
+                Dr. Habtom Mehari Ghebrezghiabher
               </h2>
 
               <p className="mt-2 text-sm font-semibold text-[#c9a45c]">
@@ -76,7 +76,7 @@ export default function ChairpersonPage() {
             </p>
 
             <h2 className="mt-3 text-2xl font-extrabold leading-tight sm:text-3xl lg:text-4xl">
-              Habtom Mehari Ghebrezghiabher
+              Dr. Habtom Mehari Ghebrezghiabher
             </h2>
 
             <div className="my-5 h-1 w-12 bg-[#c9a45c]" />
@@ -84,7 +84,7 @@ export default function ChairpersonPage() {
             <div className="space-y-6 text-sm leading-7 text-[#526174] sm:text-base sm:leading-8">
 
               <p>
-                Habtom Mehari Ghebrezghiabher is the Founder and
+                Dr. Habtom Mehari Ghebrezghiabher is the Founder and
                 Chairperson of the Agazian National Movement (ANM),
                 established to fill Eritrea's leadership vacuum and
                 provide the Tigrinya nation with a clear political

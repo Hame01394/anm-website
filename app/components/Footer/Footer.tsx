@@ -130,6 +130,25 @@ export default function Footer() {
               <span>+972 54-236-6696</span>
             </a>
 
+            {/* Official email addresses */}
+            <div className="mt-3 space-y-2">
+              <a
+                href="mailto:info@agazianmovement.com"
+                className="block text-xs text-white/75 transition-colors hover:text-[#c9a45c]"
+              >
+                <span className="font-semibold text-white">Info:</span>{" "}
+                info@agazianmovement.com
+              </a>
+
+              <a
+                href="mailto:membership@agazianmovement.com"
+                className="block text-xs text-white/75 transition-colors hover:text-[#c9a45c]"
+              >
+                <span className="font-semibold text-white">Membership:</span>{" "}
+                membership@agazianmovement.com
+              </a>
+            </div>
+
             <h3 className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-[#c9a45c]">
               {isTigrinya ? "ተኸታተሉና" : "Follow ANM"}
             </h3>

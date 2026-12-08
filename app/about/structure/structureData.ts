@@ -41,7 +41,7 @@ export const nationalLeadership: OrganizationPerson[] = [
 ];
 
 export const chairperson: OrganizationPerson = {
-  name: "Habtom Mehari",
+  name: "Dr. Habtom Mehari",
   position: "Chairperson",
   image: "/images/chairperson.png",
   bio: "Provides national leadership and represents the movement in accordance with its principles and organizational framework.",
