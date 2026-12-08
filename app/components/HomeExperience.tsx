@@ -37,11 +37,11 @@ function MovementMetrics() {
           </p>
 
           <h2 className="text-2xl font-bold md:text-3xl">
-            A National Movement for a Free, Prosperous and Sovereign Eritrea.
+            A National Movement of the Tigrinya Nation for Freedom, Prosperity and National Dignity.
           </h2>
 
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#142b45]/70">
-            Ending one-man rule. Establishing direct democracy. Building strong institutions. Creating a prosperous nation rooted in its cultural heritage.
+            Ending one-man rule. Establishing direct democracy. Building strong institutions. Creating a prosperous Eritrea rooted in its cultural heritage.
           </p>
         </div>
 

@@ -1,4 +1,6 @@
+
 import Image from "next/image";
+import Link from "next/link";
 import {
   chairperson,
   nationalLeadership,
@@ -9,7 +11,7 @@ const activities = [
     number: "01",
     title: "Prepare to Fill the Vacuum in Eritrea",
     description:
-      "Prepare the institutFional, administrative and human capacity needed for a responsible democratic transition and the reconstruction of national institutions.",
+      "Prepare the institutional, administrative and human capacity needed for a responsible democratic transition and the reconstruction of national institutions.",
   },
   {
     number: "02",
@@ -153,8 +155,6 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#142b45] text-white">
 
-      
-      
       {/* FULL-SCREEN VIDEO HERO */}
       <section className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-black text-white">
         <iframe
@@ -170,13 +170,9 @@ export default function AboutPage() {
 
         {/* HERO TITLE */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4 text-center">
-          <div className="max-w-5xl">
-                       
-          </div>
+          <div className="max-w-5xl" />
         </div>
       </section>
-
-
 
       {/* WHO WE ARE */}
       <section
@@ -264,9 +260,13 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* CHAIRPERSON */}
+          {/* CHAIRPERSON - CLICK TO VIEW BIOGRAPHY */}
           <div className="mx-auto max-w-[230px] sm:max-w-sm">
-            <div className="overflow-hidden border border-[#c9a45c]/60 bg-[#173653]">
+            <Link
+              href="/about/chairperson"
+              aria-label={`Read the biography of ${chairperson.name}`}
+              className="group block overflow-hidden border border-[#c9a45c]/60 bg-[#173653] transition duration-300 hover:-translate-y-1 hover:border-[#c9a45c] hover:shadow-xl"
+            >
               <div className="relative aspect-[4/5] w-full">
                 {chairperson.image ? (
                   <Image
@@ -275,7 +275,7 @@ export default function AboutPage() {
                     fill
                     priority
                     sizes="(max-width: 640px) 85vw, 380px"
-                    className="object-cover"
+                    className="object-cover transition duration-500 group-hover:scale-[1.02]"
                   />
                 ) : (
                   <div className="flex h-full items-center justify-center text-white/45">
@@ -296,8 +296,12 @@ export default function AboutPage() {
                 <p className="mt-1 text-[10px] text-white/65 sm:mt-2 sm:text-sm">
                   {chairperson.position}
                 </p>
+
+                <p className="mt-3 text-[9px] font-bold uppercase tracking-[0.16em] text-[#c9a45c] sm:text-xs">
+                  View Biography →
+                </p>
               </div>
-            </div>
+            </Link>
           </div>
 
           <div className="mx-auto my-6 h-8 w-px bg-[#c9a45c] sm:my-10 sm:h-12" />
