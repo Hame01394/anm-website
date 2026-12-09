@@ -73,10 +73,9 @@ const menus = [
     href: "/media",
     items: [
       ["Latest News", "/media/news"],
-      ["Analysis & Commentary", "/media/analysis"],
+      ["Policy Papers", "/media/analysis"],
       ["Press Releases", "/media/press-releases"],
-      ["Videos & Interviews", "/media/videos"],
-      ["Publications & Reports", "/media/publications"],
+      ["Videos & Interviews", "/media/videos"],     
     ],
   },
   {

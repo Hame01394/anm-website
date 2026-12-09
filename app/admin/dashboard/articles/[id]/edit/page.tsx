@@ -33,11 +33,10 @@ type ArticleData = {
 
 const categories = [
   { id: "latest-news", label: "Latest News" },
-  { id: "analysis-commentary", label: "Analysis & Commentary" },
+  { id: "analysis-commentary", label: "Policy Papers" },
   { id: "press-releases", label: "Press Releases" },
   { id: "speeches-statements", label: "Speeches & Statements" },
   { id: "videos-interviews", label: "Videos & Interviews" },
-  { id: "publications-reports", label: "Publications & Reports" },
 ];
 
 const emptyDocument = (): JSONContent => ({

@@ -7,11 +7,10 @@ import { useCallback, useEffect, useState } from "react";
 
 const categories = [
   { id: "latest-news", title: "Latest News" },
-  { id: "analysis-commentary", title: "Analysis & Commentary" },
+  { id: "analysis-commentary", title: "Policy Papers" },
   { id: "press-releases", title: "Press Releases" },
   { id: "speeches-statements", title: "Speeches & Statements" },
-  { id: "videos-interviews", title: "Videos & Interviews" },
-  { id: "publications-reports", title: "Publications & Reports" },
+  { id: "videos-interviews", title: "Videos & Interviews" },  
 ];
 
 type Article = {

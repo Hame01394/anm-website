@@ -96,11 +96,10 @@ const statements = [
       (id, name_en, sort_order)
     VALUES
       ('latest-news', 'Latest News', 1),
-      ('analysis-commentary', 'Analysis & Commentary', 2),
+      ('analysis-commentary', 'Policy Papers', 2),
       ('press-releases', 'Press Releases', 3),
       ('speeches-statements', 'Speeches & Statements', 4),
-      ('videos-interviews', 'Videos & Interviews', 5),
-      ('publications-reports', 'Publications & Reports', 6)
+      ('videos-interviews', 'Videos & Interviews', 5),      
     ON CONFLICT (id) DO NOTHING
   `,
   // 8. Useful indexes

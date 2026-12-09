@@ -5,11 +5,10 @@ export type Publication = {
   id: string;
   category:
     | "Latest News"
-    | "Analysis & Commentary"
+    | "Policy Papers"
     | "Press Releases"
     | "Speeches & Statements"
     | "Videos & Interviews"
-    | "Publications & Reports";
   headline: string;
   date: string;
   summary: string;
@@ -25,11 +24,10 @@ type NewsMediaProps = {
 
 const categories = [
   "Latest News",
-  "Analysis & Commentary",
+  "Policy Papers",
   "Press Releases",
   "Speeches & Statements",
   "Videos & Interviews",
-  "Publications & Reports",
 ];
 
 // Temporary demonstration content.
@@ -49,8 +47,8 @@ const demonstrationPublications: Publication[] = [
   },
   {
     id: "sample-2",
-    category: "Analysis & Commentary",
-    headline: "Your First Featured Political Analysis",
+    category: "Policy Papers",
+    headline: "Your First Featured Policy Paper",
     date: "Publication date",
     summary:
       "Present informed analysis of national developments, political questions and the challenges facing Eritrea, with clear references and supporting material.",

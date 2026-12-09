@@ -64,7 +64,7 @@ const departments = [
   {
     leader: "Okbay Aynealem",
     image: "/images/okbay-leader.png",
-    title: "Israel Chapter Chair",
+    title: "Chairperson of ANM Israel",
     responsibility: "ANM coordination and activities in Israel.",
     location: "Israel",
   },
@@ -74,6 +74,20 @@ const departments = [
     title: "Public Affairs",
     responsibility: "Public engagement and communications.",
     location: " United Kingdom",
+  },
+  {
+    leader: "Solomon Ftwi",
+    image: "/images/solomon-leader.png",
+    title: "Chairperson of ANM Europe",
+    responsibility: "European coordination and leadership.",
+    location: "Holland",
+  },
+  {
+    leader: "Ghirmay Berhe",
+    image: "/images/ghirmay-leader.png",
+    title: "Chairperson of ANM Ethiopia",
+    responsibility: "Political leadership and coordination.",
+    location: "Ethiopia",
   },
 ];
 

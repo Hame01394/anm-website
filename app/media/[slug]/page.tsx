@@ -26,11 +26,10 @@ type Article = {
 
 const categoryLabels: Record<string, string> = {
   "latest-news": "Latest News",
-  "analysis-commentary": "Analysis & Commentary",
+  "analysis-commentary": "Policy Papers",
   "press-releases": "Press Releases",
   "speeches-statements": "Speeches & Statements",
-  "videos-interviews": "Videos & Interviews",
-  "publications-reports": "Publications & Reports",
+  "videos-interviews": "Videos & Interviews",  
 };
 
 async function getArticle(slug: string): Promise<Article | null> {

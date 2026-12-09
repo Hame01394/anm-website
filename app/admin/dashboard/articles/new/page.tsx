@@ -37,11 +37,10 @@ const createEmptyTranslation = (): Translation => ({
 
 const categories = [
   { id: "latest-news", en: "Latest News", ti: "ዜና" },
-  { id: "analysis-commentary", en: "Analysis & Commentary", ti: "ትንተናን ርእይቶን" },
+  { id: "analysis-commentary", en: "Policy Papers", ti: "ትንተናን ርእይቶን" },
   { id: "press-releases", en: "Press Releases", ti: "መግለጺታት ፕረስ" },
   { id: "speeches-statements", en: "Speeches & Statements", ti: "መደረታትን መግለጺታትን" },
   { id: "videos-interviews", en: "Videos & Interviews", ti: "ቪድዮታትን ቃለ-መሕትታትን" },
-  { id: "publications-reports", en: "Publications & Reports", ti: "ሕትመታትን ጸብጻባትን" },
 ];
 
 function slugify(value: string) {
