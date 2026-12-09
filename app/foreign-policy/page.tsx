@@ -1,157 +1,214 @@
 
 import Image from "next/image";
-
-type PartnerMedia =
-  | {
-      type: "image";
-      src: string;
-      alt: string;
-    }
-  | {
-      type: "vimeo";
-      videoId: string;
-      title: string;
-    };
+import Link from "next/link";
 
 type Partnership = {
   number: string;
   country: string;
   heading: string;
-  media: PartnerMedia;
-  paragraphs: string[];
-  priorities: string;
+  image: string;
+  alt: string;
+  subtitle: string;
+  href: string;
+  sections: {
+    title: string;
+    points: string[];
+  }[];
 };
 
 const partnerships: Partnership[] = [
   {
     number: "01",
     country: "ISRAEL",
-    heading: "A Strategic National-Security Partnership",
-
-    // CHANGE MEDIA HERE: image or vimeo
-    media: {
-      type: "image",
-      src: "/images/israel-partnership.jpg",
-      alt: "Israeli flag",
-    },
-
-    paragraphs: [
-      "Israel occupies a central place in ANM's foreign-policy vision. The security of the future Tigrinya nation-state is inseparable from the security and stability of the Red Sea and its surrounding maritime routes.",
-      "Our vision is to build a close strategic relationship with Israel, grounded in shared Abrahamic heritage, overlapping security interests and long-term cooperation.",
-      "A future democratic Eritrea can become a strategic partner on the western shore of the Red Sea, contributing to maritime security, freedom of navigation and regional stability.",
+    heading: "A Strategic Partnership with Israel",
+    image: "/images/israel-partnership.jpg",
+    alt: "Israeli national flag",
+    subtitle: "Red Sea security · Technology · Strategic cooperation",
+    href: "/foreign-policy/israel",
+    sections: [
+      {
+        title: "How We See Israel",
+        points: [
+          "Shared Abrahamic heritage",
+          "Historical and people-to-people connections",
+          "Common Red Sea security interests",
+          "A strategic relationship between two peoples",
+        ],
+      },
+      {
+        title: "What Eritrea Can Offer",
+        points: [
+          "A strategic Red Sea partner",
+          "A gateway to Africa",
+          "Maritime security cooperation",
+          "Investment and economic opportunities",
+        ],
+      },
+      {
+        title: "What We Seek from Israel",
+        points: [
+          "Security and technology cooperation",
+          "Industrialization and infrastructure",
+          "Agriculture and water management",
+          "Investment, education and healthcare",
+        ],
+      },
     ],
-    priorities:
-      "National security · Maritime cooperation · Intelligence cooperation · Advanced technology · Agriculture · Water security · Healthcare · Industrial development.",
   },
   {
     number: "02",
     country: "UNITED STATES",
-    heading: "Strategic Security and Economic Transformation",
-
-    media: {
-      type: "image",
-      src: "/images/us-partnership.jpg",
-      alt: "United States flag",
-    },
-
-    paragraphs: [
-      "The United States is an essential partner in building a secure, sovereign and prosperous Eritrea. ANM seeks a strong relationship based on shared strategic interests, democratic principles, economic cooperation and regional stability.",
+    heading: "A Strategic Partnership with the United States",
+    image: "/images/us-partnership.jpg",
+    alt: "United States national flag",
+    subtitle: "Security cooperation · Investment · International relations",
+    href: "/foreign-policy/united-states",
+    sections: [
+      {
+        title: "How We See the United States",
+        points: [
+          "A major international strategic partner",
+          "Shared interests in regional stability",
+          "Democratic principles and accountable institutions",
+          "Strong economic and diplomatic connections",
+        ],
+      },
+      {
+        title: "What Eritrea Can Offer",
+        points: [
+          "Strategic Red Sea geography",
+          "Regional security cooperation",
+          "Access to African markets",
+          "Investment and trade opportunities",
+        ],
+      },
+      {
+        title: "What We Seek",
+        points: [
+          "Security and diplomatic cooperation",
+          "Infrastructure and industrial investment",
+          "Education and technology transfer",
+          "Trade and economic development",
+        ],
+      },
     ],
-    priorities:
-      "Security cooperation · Investment · Technology · Education · Infrastructure · Trade and market access.",
   },
   {
     number: "03",
     country: "GULF STATES",
-    heading: "Investment, Connectivity and Regional Prosperity",
-
-    media: {
-      type: "image",
-      src: "/images/gulf-partnership.jpg",
-      alt: "Gulf states flags",
-    },
-
-    paragraphs: [
-      "Eritrea's location across the Red Sea from the Arabian Peninsula creates exceptional opportunities for economic and strategic cooperation with Gulf states.",
-      "ANM envisions partnerships that connect Eritrea to regional investment, logistics, energy, infrastructure and trade networks.",
+    heading: "Partnership for Investment and Regional Prosperity",
+    image: "/images/gulf-partnership.jpg",
+    alt: "Gulf states national flags",
+    subtitle: "Investment · Ports · Energy · Regional connectivity",
+    href: "/foreign-policy/gulf-states",
+    sections: [
+      {
+        title: "How We See the Gulf",
+        points: [
+          "Natural geographical proximity",
+          "Shared Red Sea interests",
+          "Strong commercial connections",
+          "Opportunities for regional integration",
+        ],
+      },
+      {
+        title: "What Eritrea Can Offer",
+        points: [
+          "Strategic ports and maritime access",
+          "Agricultural and tourism potential",
+          "Regional logistics opportunities",
+          "Long-term investment opportunities",
+        ],
+      },
+      {
+        title: "What We Seek",
+        points: [
+          "Investment capital",
+          "Port and infrastructure development",
+          "Energy and industrial projects",
+          "Agriculture and tourism partnerships",
+        ],
+      },
     ],
-    priorities:
-      "Ports · Logistics · Energy · Agriculture · Tourism · Infrastructure · Investment.",
   },
   {
     number: "04",
-    country: "WESTERN DEMOCRACIES",
-    heading: "Institutions, Technology and Development",
-
-    media: {
-      type: "image",
-      src: "/images/western-partnership.jpg",
-      alt: "Western democracies flags",
-    },
-
-    paragraphs: [
-      "ANM seeks constructive partnerships with European democracies and other Western nations to support institutional development, technological advancement and economic modernization.",
+    country: "EUROPEAN UNION",
+    heading:
+      "A Strategic Partnership for Trade, Technology and Sustainable Development",
+    image: "/images/european-union-partnership.jpg",
+    alt: "European Union flag",
+    subtitle: "Trade · Investment · Technology · Education · Development",
+    href: "/foreign-policy/european-union",
+    sections: [
+      {
+        title: "How We See the European Union",
+        points: [
+          "A major economic and international partner",
+          "Opportunities for stronger trade relations",
+          "Advanced research and technological capabilities",
+          "Experience in institutional and economic development",
+        ],
+      },
+      {
+        title: "What Eritrea Can Offer",
+        points: [
+          "Strategic access to the Red Sea",
+          "Connections to African and regional markets",
+          "Emerging investment opportunities",
+          "Agricultural, energy and infrastructure potential",
+        ],
+      },
+      {
+        title: "What We Seek",
+        points: [
+          "Expanded trade and investment",
+          "Education, research and innovation",
+          "Modern infrastructure and technology",
+          "Institutional development and sustainable growth",
+        ],
+      },
     ],
-    priorities:
-      "Industrial technology · Higher education · Healthcare · Research · Renewable energy · Water management · Institutional expertise.",
   },
   {
     number: "05",
-    country: "INDIA, JAPAN, AUSTRALIA AND SOUTH KOREA",
-    heading: "Industrialization, Innovation and Technical Expertise",
-
-    media: {
-      type: "image",
-      src: "/images/asian-partnership.jpg",
-      alt: "India, Japan, Australia and South Korea flags",
-    },
-
-    paragraphs: [
-      "India and Japan offer valuable experience in manufacturing, engineering, infrastructure, technology and large-scale economic development.",
-      "ANM seeks partnerships that transfer knowledge, develop local capabilities and establish a productive industrial economy.",
+    country: "ASIA-PACIFIC",
+    heading: "A Partnership for Red Sea Security, Technology and Trade",
+    image: "/images/asian-partnership.jpg",
+    alt: "Flags of India, Japan, Australia and South Korea",
+    subtitle:
+      "Maritime security · Technology · Trade · Industrial development",
+    href: "/foreign-policy/asia-pacific",
+    sections: [
+      {
+        title: "How We See These Partners",
+        points: [
+          "Advanced industrial and technological capabilities",
+          "Strong maritime and commercial interests",
+          "Global leadership in innovation and manufacturing",
+          "Opportunities for stronger Indo-Pacific and African connections",
+        ],
+      },
+      {
+        title: "What Eritrea Can Offer",
+        points: [
+          "Strategic position along the Red Sea",
+          "Proximity to major international shipping routes",
+          "Access to African and regional markets",
+          "Ports, logistics and industrial investment opportunities",
+        ],
+      },
+      {
+        title: "What We Seek",
+        points: [
+          "Red Sea maritime security cooperation",
+          "Advanced technology and digital transformation",
+          "Trade, investment and industrial partnerships",
+          "Ports, logistics and infrastructure development",
+        ],
+      },
     ],
-    priorities:
-      "Manufacturing · Engineering · Pharmaceuticals · Digital technology · Infrastructure · Technical education.",
   },
-];
-
-const strategicValue = [
-  {
-    title: "Strategic geography",
-    description:
-      "A position along one of the world's most important maritime corridors, connecting the Red Sea to the Indian Ocean through Bab el-Mandab.",
-  },
-  {
-    title: "Maritime potential",
-    description:
-      "Access to the Red Sea coastline, ports and surrounding islands.",
-  },
-  {
-    title: "Regional security",
-    description:
-      "The potential to become a responsible partner in maritime security and freedom of navigation.",
-  },
-  {
-    title: "Human potential",
-    description:
-      "A young population with the capacity to build a productive, skilled and modern economy.",
-  },
-  {
-    title: "Historical connections",
-    description:
-      "A distinctive African civilization with deep historical, cultural and religious connections across the Red Sea and Mediterranean world.",
-  },
-];
-
-const partnerNeeds = [
-  "Investment capital to rebuild the national economy.",
-  "Advanced technology and industrial know-how.",
-  "Access to international markets and global supply chains.",
-  "Expertise in manufacturing, engineering and infrastructure.",
-  "Agricultural innovation and modern water-management systems.",
-  "Renewable energy to overcome energy constraints.",
-  "Environmental technology to combat desertification, water scarcity and land degradation.",
-  "Education, research and professional training.",
 ];
 
 function SectionHeading({
@@ -165,18 +222,15 @@ function SectionHeading({
 }) {
   return (
     <div className="max-w-4xl">
-      <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#a77d32] sm:text-xs">
+      <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#a77d32]">
         {eyebrow}
       </p>
-
-      <h2 className="text-2xl font-extrabold leading-tight text-[#142b45] sm:text-3xl lg:text-4xl">
+      <h2 className="text-3xl font-extrabold leading-tight text-[#142b45] sm:text-4xl lg:text-5xl">
         {title}
       </h2>
-
       <div className="my-4 h-1 w-12 bg-[#c9a45c]" />
-
       {description && (
-        <p className="text-sm leading-7 text-[#526174] sm:text-base sm:leading-8">
+        <p className="text-sm leading-7 text-[#526174] sm:text-base">
           {description}
         </p>
       )}
@@ -184,42 +238,12 @@ function SectionHeading({
   );
 }
 
-/* =========================================================
-   PARTNERSHIP MEDIA
-   Supports IMAGE or VIMEO VIDEO
-========================================================= */
-
-function PartnerMedia({ media }: { media: PartnerMedia }) {
-  return (
-    <div className="relative min-h-[230px] h-full w-full overflow-hidden bg-[#142b45] sm:min-h-[280px]">
-
-      {media.type === "image" ? (
-        <Image
-          src={media.src}
-          alt={media.alt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 40vw"
-          className="object-cover"
-        />
-      ) : (
-        <iframe
-          src={`https://player.vimeo.com/video/${media.videoId}?autoplay=0&muted=0&title=0&byline=0&portrait=0`}
-          title={media.title}
-          className="absolute inset-0 h-full w-full border-0"
-          allow="autoplay; fullscreen; picture-in-picture"
-          allowFullScreen
-        />
-      )}
-    </div>
-  );
-}
-
-export default function ForeignPolicyPage() {
+export default function InternationalPartnershipsPage() {
   return (
     <main className="min-h-screen bg-[#f8f5ed] text-[#142b45]">
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#142b45] px-5 py-20 text-white sm:px-8 sm:py-28 lg:py-32">
+      <section className="relative overflow-hidden bg-[#142b45] px-5 py-20 text-white sm:px-8 sm:py-24">
         <div className="absolute right-0 top-0 h-full w-1/3 border-l border-white/5" />
 
         <div className="relative mx-auto max-w-7xl">
@@ -227,220 +251,253 @@ export default function ForeignPolicyPage() {
             Aga'azian National Movement
           </p>
 
-          <h1 className="max-w-4xl text-4xl font-extrabold leading-tight sm:text-6xl lg:text-7xl">
-            ANM Foreign Policy
+          <h1 className="max-w-5xl text-4xl font-extrabold leading-tight sm:text-6xl lg:text-7xl">
+            International Partnerships
           </h1>
 
-          <p className="mt-5 text-lg font-semibold text-[#c9a45c] sm:text-2xl">
-            Strategic Alliances. National Security. Economic Transformation.
+          <p className="mt-4 text-sm font-bold uppercase tracking-[0.18em] text-[#c9a45c] sm:text-base">
+            Our Foreign-Policy Vision
           </p>
 
-          <div className="my-7 h-1 w-16 bg-[#c9a45c]" />
+          <div className="my-5 h-1 w-14 bg-[#c9a45c]" />
 
-          <p className="max-w-3xl text-sm leading-7 text-white/80 sm:text-lg sm:leading-9">
-            The Agazian National Movement envisions a sovereign, democratic
-            and internationally engaged Eritrea: a stable partner in the
-            Red Sea region, committed to regional security, peaceful
-            cooperation and economic development.
+          <p className="max-w-3xl text-base leading-7 text-white/85 sm:text-lg">
+            Building strategic relationships that strengthen national
+            security, expand economic opportunities and establish Eritrea
+            as a constructive international partner.
           </p>
 
-          <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70 sm:text-base sm:leading-8">
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-white/65 sm:text-base">
             Our foreign policy will be guided by national interest,
-            strategic independence, mutual respect and partnerships that
-            advance the security and prosperity of the Tigrinya nation.
+            strategic independence, mutual respect and peaceful
+            international cooperation.
           </p>
         </div>
       </section>
 
-      {/* NATIONAL ASSETS */}
-      <section className="bg-white px-5 py-14 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="National Assets"
-            title="The Strategic Value of Eritrea"
-            description="What Eritrea brings to its international partners."
-          />
-
-          <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-            <div className="relative min-h-[280px] overflow-hidden bg-[#142b45] sm:min-h-[400px]">
-              <Image
-                src="/images/eritrea-strategic-map.png"
-                alt="Map highlighting Eritrea's strategic position along the Red Sea and Bab el-Mandab"
-                fill
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-cover"
-                priority
-              />
-            </div>
-
-            <div className="flex flex-col justify-center divide-y divide-[#142b45]/10">
-              {strategicValue.map((item, index) => (
-                <article
-                  key={item.title}
-                  className="flex gap-4 py-5 first:pt-0 last:pb-0"
-                >
-                  <span className="shrink-0 text-2xl font-extrabold text-[#c9a45c]">
-                    0{index + 1}
-                  </span>
-
-                  <div>
-                    <h3 className="text-lg font-extrabold text-[#142b45]">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-7 text-[#526174]">
-                      {item.description}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* DEVELOPMENT PRIORITIES */}
-      <section className="bg-[#f8f5ed] px-5 py-14 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Development Priorities"
-            title="What Eritrea Needs"
-            description="From strategic partners."
-          />
-
-          <p className="mt-5 max-w-4xl text-sm leading-7 text-[#526174] sm:text-base sm:leading-8">
-            International cooperation should translate into practical
-            capabilities, productive investment and opportunities that
-            benefit the people and strengthen the national economy.
-          </p>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {partnerNeeds.map((need, index) => (
-              <article
-                key={need}
-                className="flex gap-4 border border-[#142b45]/10 bg-white p-5 sm:p-6"
-              >
-                <span className="shrink-0 text-xl font-extrabold text-[#c9a45c]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <p className="text-sm leading-7 text-[#394b5e]">
-                  {need}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* STRATEGIC PARTNERSHIPS */}
-      <section className="bg-white px-5 py-14 sm:px-8 sm:py-20">
+      {/* INTERNATIONAL PARTNERSHIPS */}
+      <section className="bg-white px-5 py-12 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="International Engagement"
-            title="Strategic Partnerships"
-            description="ANM seeks constructive international relationships that strengthen national security, expand economic opportunity and support Eritrea's long-term development."
+            title="Our Strategic Partners"
+            description="ANM seeks constructive relationships with countries whose cooperation can contribute to Eritrea's security, sovereignty, economic transformation and long-term prosperity."
           />
 
-          <div className="mt-10 space-y-8">
+          <div className="mt-8 space-y-7">
             {partnerships.map((partner) => (
               <article
                 key={partner.number}
-                className="grid overflow-hidden border border-[#142b45]/10 bg-white shadow-sm lg:grid-cols-[0.85fr_1.15fr]"
+                className="overflow-hidden border border-[#142b45]/10 bg-white"
               >
-                {/* IMAGE OR VIMEO VIDEO */}
-                <div className="relative min-h-[230px] bg-[#142b45] lg:min-h-full">
-                  <PartnerMedia media={partner.media} />
+                <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
 
-                  <div className="absolute bottom-0 left-0 right-0 bg-[#142b45]/90 px-5 py-3 text-center">
-                    <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-white">
-                      {partner.country}
-                    </p>
-                  </div>
-                </div>
-
-                {/* PARTNERSHIP CONTENT */}
-                <div className="p-5 sm:p-8 lg:p-10">
-                  <div className="flex items-start gap-4">
-                    <span className="text-3xl font-extrabold text-[#c9a45c] sm:text-4xl">
-                      {partner.number}
-                    </span>
-
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a77d32]">
+                  {/* COUNTRY IMAGE */}
+                  <div className="relative min-h-[220px] bg-[#142b45] sm:min-h-[260px] lg:min-h-full">
+                    <Image
+                      src={partner.image}
+                      alt={partner.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-[#142b45]/90 px-5 py-3">
+                      <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-white">
                         {partner.country}
                       </p>
-
-                      <h3 className="mt-2 text-xl font-extrabold text-[#142b45] sm:text-2xl">
-                        {partner.heading}
-                      </h3>
                     </div>
                   </div>
 
-                  <div className="mt-6 space-y-3">
-                    {partner.paragraphs.map((paragraph) => (
-                      <p
-                        key={paragraph}
-                        className="text-sm leading-7 text-[#526174] sm:text-base sm:leading-8"
+                  {/* PARTNERSHIP OVERVIEW */}
+                  <div className="p-5 sm:p-7 lg:p-8">
+                    <div className="flex items-start gap-4">
+                      <span className="text-3xl font-extrabold text-[#c9a45c]">
+                        {partner.number}
+                      </span>
+
+                      <div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a77d32]">
+                          International Partnership
+                        </p>
+
+                        <h3 className="mt-1.5 text-xl font-extrabold leading-tight text-[#142b45] sm:text-2xl lg:text-3xl">
+                          {partner.heading}
+                        </h3>
+
+                        <p className="mt-2 text-xs font-semibold leading-6 text-[#a77d32] sm:text-sm">
+                          {partner.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 grid gap-6 md:grid-cols-3">
+                      {partner.sections.map((section) => (
+                        <div key={section.title}>
+                          <h4 className="border-b-2 border-[#c9a45c] pb-2.5 text-xs font-extrabold uppercase tracking-wider text-[#142b45]">
+                            {section.title}
+                          </h4>
+
+                          <ul className="mt-3 space-y-2">
+                            {section.points.map((point) => (
+                              <li
+                                key={point}
+                                className="flex gap-2 text-sm leading-6 text-[#526174]"
+                              >
+                                <span className="text-[#c9a45c]">•</span>
+                                <span>{point}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-6 border-t border-[#142b45]/10 pt-4">
+                      <Link
+                        href={partner.href}
+                        className="inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.16em] text-[#142b45] transition-colors hover:text-[#a77d32]"
                       >
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 border-l-4 border-[#c9a45c] bg-[#f8f5ed] px-4 py-4">
-                    <p className="mb-2 text-xs font-extrabold uppercase tracking-wider text-[#142b45]">
-                      Priority Areas
-                    </p>
-
-                    <p className="text-sm leading-7 text-[#526174]">
-                      {partner.priorities}
-                    </p>
+                        Explore the Partnership
+                        <span className="text-lg text-[#c9a45c]">→</span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ERITREA — NATIONAL OVERVIEW */}
+      <section className="bg-[#f8f5ed] px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="National Priorities"
+            title="Eritrea: Our National Assets and Vision"
+            description="A strategic nation with the potential to become a secure, productive and internationally connected economy."
+          />
+
+          <article className="mt-7 overflow-hidden border border-[#142b45]/10 bg-white">
+            <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
+
+              {/* ERITREA IMAGE */}
+              <div className="relative min-h-[240px] bg-[#142b45] sm:min-h-[300px] lg:min-h-full">
+                <Image
+                  src="/images/eritrea-strategic-map.png"
+                  alt="Map showing Eritrea's strategic position along the Red Sea"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-[#142b45]/90 px-5 py-3">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-white">
+                    ERITREA / NATIONAL VISION
+                  </p>
+                </div>
+              </div>
+
+              {/* ERITREA HIGHLIGHTS */}
+              <div className="p-5 sm:p-7 lg:p-8">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a77d32]">
+                  National Assets & Development
+                </p>
+
+                <h3 className="mt-2 text-2xl font-extrabold leading-tight text-[#142b45] sm:text-3xl">
+                  Building on Eritrea&apos;s Strategic Potential
+                </h3>
+
+                <p className="mt-3 max-w-2xl text-sm leading-7 text-[#526174] sm:text-base">
+                  Eritrea&apos;s Red Sea geography, maritime potential and
+                  human resources provide a foundation for national
+                  transformation. Our vision is to turn these strengths
+                  into lasting prosperity.
+                </p>
+
+                <div className="mt-6 grid gap-5 sm:grid-cols-3">
+                  <div className="border-t-2 border-[#c9a45c] pt-3">
+                    <h4 className="text-sm font-extrabold text-[#142b45]">
+                      National Assets
+                    </h4>
+                    <p className="mt-1.5 text-sm leading-6 text-[#526174]">
+                      Strategic geography, maritime resources and human potential.
+                    </p>
+                  </div>
+
+                  <div className="border-t-2 border-[#c9a45c] pt-3">
+                    <h4 className="text-sm font-extrabold text-[#142b45]">
+                      Economic Transformation
+                    </h4>
+                    <p className="mt-1.5 text-sm leading-6 text-[#526174]">
+                      Investment, industrialization, technology and international trade.
+                    </p>
+                  </div>
+
+                  <div className="border-t-2 border-[#c9a45c] pt-3">
+                    <h4 className="text-sm font-extrabold text-[#142b45]">
+                      Human Development
+                    </h4>
+                    <p className="mt-1.5 text-sm leading-6 text-[#526174]">
+                      Education, healthcare, skills and strong national institutions.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 border-t border-[#142b45]/10 pt-4">
+                  <Link
+                    href="/foreign-policy/eritrea"
+                    className="inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.16em] text-[#142b45] transition-colors hover:text-[#a77d32]"
+                  >
+                    Explore Eritrea
+                    <span className="text-lg text-[#c9a45c]">→</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
       {/* FOREIGN POLICY DOCTRINE */}
-      <section className="bg-[#142b45] px-5 py-16 text-white sm:px-8 sm:py-24">
+      <section className="bg-[#142b45] px-5 py-14 text-white sm:px-8 sm:py-20">
         <div className="mx-auto max-w-5xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#c9a45c] sm:text-sm">
             ANM's Foreign-Policy Doctrine
           </p>
 
-          <h2 className="mt-4 text-2xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-            Strategic Independence. International Cooperation. National Interest.
+          <h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+            Strategic Independence.
+            <span className="block text-[#c9a45c]">
+              International Cooperation.
+            </span>
+            National Interest.
           </h2>
 
-          <div className="mx-auto my-7 h-1 w-14 bg-[#c9a45c]" />
+          <div className="mx-auto my-6 h-1 w-12 bg-[#c9a45c]" />
 
-          <p className="text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
-            ANM believes that Eritrea's future must be built on a clear
-            understanding of its strategic position and national interests.
+          <p className="text-sm leading-7 text-white/80 sm:text-base">
+            Eritrea's future must be built on national sovereignty,
+            strategic independence and constructive international
+            relationships.
           </p>
 
-          <p className="mt-5 text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
-            We will pursue partnerships without surrendering national
-            sovereignty, build alliances without becoming dependent on
-            any single power, and engage internationally from a position
-            of mutual respect.
+          <p className="mt-3 text-sm leading-7 text-white/80 sm:text-base">
+            We will pursue partnerships without surrendering sovereignty,
+            build alliances without becoming dependent on any single power,
+            and engage internationally on the basis of mutual respect.
           </p>
 
-          <p className="mt-5 text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
-            Our objective is to transform Eritrea from an isolated and
-            impoverished country into a secure, productive and
-            internationally connected nation.
+          <p className="mt-3 text-sm leading-7 text-white/80 sm:text-base">
+            Our objective is to transform Eritrea into a secure,
+            productive and internationally connected nation.
           </p>
         </div>
       </section>
 
-      {/* CLOSING STATEMENT */}
-      <section className="bg-[#f8f5ed] px-5 py-16 text-center sm:px-8 sm:py-24">
+      {/* CLOSING */}
+      <section className="bg-[#f8f5ed] px-5 py-14 text-center sm:px-8 sm:py-20">
         <div className="mx-auto max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#a77d32] sm:text-sm">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#a77d32]">
             Aga'azian National Movement
           </p>
 
@@ -451,9 +508,9 @@ export default function ForeignPolicyPage() {
             </span>
           </h2>
 
-          <div className="mx-auto my-7 h-1 w-14 bg-[#c9a45c]" />
+          <div className="mx-auto my-6 h-1 w-12 bg-[#c9a45c]" />
 
-          <p className="text-base font-semibold leading-8 text-[#394b5e] sm:text-xl sm:leading-9">
+          <p className="text-base font-semibold leading-7 text-[#394b5e] sm:text-lg">
             The Red Sea is our geography. Our people are our greatest
             asset. Strategic partnerships are a pathway to national
             transformation.
