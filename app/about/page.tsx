@@ -43,7 +43,7 @@ const departments = [
   {
     leader: "Semere Tekle",
     image: "/images/semere-leader.png",
-    title: "Defence & Security",
+    title: "Defence & Security Policy and Programs",
     responsibility: "National defence and security policy.",
     location: "Israel",
   },
@@ -57,14 +57,14 @@ const departments = [
   {
     leader: "Habtom Habteslassie",
     image: "/images/habtom-leader.png",
-    title: "Educational Affairs",
+    title: "Education Policy & Programs",
     responsibility: "Education policy and cultural revival.",
     location: "Israel",
   },
   {
     leader: "Okbay Aynealem",
     image: "/images/okbay-leader.png",
-    title: "Chairperson of ANM Israel",
+    title: "ANM Israel Chairperson",
     responsibility: "ANM coordination and activities in Israel.",
     location: "Israel",
   },
@@ -78,14 +78,14 @@ const departments = [
   {
     leader: "Solomon Ftwi",
     image: "/images/solomon-leader.png",
-    title: "Chairperson of ANM Europe",
+    title: "ANM Europe Chairperson",
     responsibility: "European coordination and leadership.",
     location: "Holland",
   },
   {
     leader: "Ghirmay Berhe",
     image: "/images/ghirmay-leader.png",
-    title: "Chairperson of ANM Ethiopia",
+    title: "ANM Ethiopia Chairperson",
     responsibility: "Political leadership and coordination.",
     location: "Ethiopia",
   },
