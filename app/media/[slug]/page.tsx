@@ -22,6 +22,7 @@ type Article = {
   seoTitle: string | null;
   seoDescription: string | null;
   publishedAt: string | null;
+  featuredImageUrl: string | null;
 };
 
 const categoryLabels: Record<string, string> = {
@@ -29,7 +30,8 @@ const categoryLabels: Record<string, string> = {
   "analysis-commentary": "Policy Papers",
   "press-releases": "Press Releases",
   "speeches-statements": "Speeches & Statements",
-  "videos-interviews": "Videos & Interviews",  
+  "videos-interviews": "Videos & Interviews",
+  "publications-reports": "Publications & Reports",
 };
 
 async function getArticle(slug: string): Promise<Article | null> {
@@ -39,6 +41,7 @@ async function getArticle(slug: string): Promise<Article | null> {
         a.id,
         a.category_id AS category,
         a.published_at AS "publishedAt",
+        a.featured_image_url AS "featuredImageUrl",
         t.locale,
         t.title,
         t.subtitle,
@@ -78,6 +81,17 @@ export async function generateMetadata({
     alternates: {
       canonical: `/media/${encodeURIComponent(article.slug)}`,
     },
+    openGraph: {
+      title: article.seoTitle || article.title,
+      description:
+        article.seoDescription ||
+        article.subtitle ||
+        article.title,
+      type: "article",
+      images: article.featuredImageUrl
+        ? [{ url: article.featuredImageUrl }]
+        : [],
+    },
   };
 }
 
@@ -104,12 +118,21 @@ export default async function MediaArticlePage({ params }: Props) {
     <main className="min-h-screen bg-[#f8f5ed]">
       <header className="bg-[#142b45] px-6 py-16 text-white md:py-24">
         <div className="mx-auto max-w-4xl">
-          <Link
-            href="/media"
-            className="text-sm font-semibold text-[#d5b46b] transition hover:text-white"
-          >
-            ← Back to Media
-          </Link>
+          <div className="flex flex-wrap items-center gap-6">
+  <Link
+    href="/media"
+    className="text-sm font-semibold text-[#d5b46b] transition hover:text-white"
+  >
+    ← Back to Media
+  </Link>
+
+  <Link
+    href="/media-library"
+    className="text-sm font-semibold text-white/75 transition hover:text-[#c9a45c]"
+  >
+    Explore Media Library →
+  </Link>
+</div>
 
           <p className="mt-10 text-xs font-bold uppercase tracking-[0.22em] text-[#c9a45c]">
             {category}
@@ -138,19 +161,40 @@ export default async function MediaArticlePage({ params }: Props) {
           </p>
         </div>
 
+        {/* FEATURED ARTICLE IMAGE */}
+        {article.featuredImageUrl && (
+          <figure className="mt-10 overflow-hidden">
+            <img
+              src={article.featuredImageUrl}
+              alt={article.title}
+              className="block h-auto max-h-[600px] w-full object-cover"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </figure>
+        )}
+
+        {/* ARTICLE BODY */}
         <div className="anm-public-article mt-10">
-          <ArticleRichTextPreview
-  value={article.body}
-/>
+          <ArticleRichTextPreview value={article.body} />
         </div>
 
         <div className="mt-16 border-t border-[#d9d4c8] pt-8">
-          <Link
-            href="/media"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#142b45] transition hover:text-[#a98438]"
-          >
-            ← Return to ANM Media
-          </Link>
+          <div className="flex flex-wrap items-center gap-6">
+  <Link
+    href="/media"
+    className="inline-flex items-center gap-2 text-sm font-bold text-[#142b45] transition hover:text-[#a98438]"
+  >
+    ← Return to ANM Media
+  </Link>
+
+  <Link
+    href="/media-library"
+    className="inline-flex items-center gap-2 text-sm font-bold text-[#a98438] transition hover:text-[#142b45]"
+  >
+    Browse Media Library →
+  </Link>
+</div>
         </div>
       </article>
     </main>

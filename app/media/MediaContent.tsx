@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -10,7 +9,8 @@ const categories = [
   { id: "analysis-commentary", title: "Policy Papers" },
   { id: "press-releases", title: "Press Releases" },
   { id: "speeches-statements", title: "Speeches & Statements" },
-  { id: "videos-interviews", title: "Videos & Interviews" },  
+  { id: "videos-interviews", title: "Videos & Interviews" },
+  { id: "publications-reports", title: "Publications & Reports" },
 ];
 
 type Article = {
@@ -21,6 +21,7 @@ type Article = {
   subtitle: string | null;
   slug: string;
   publishedAt: string | null;
+  featuredImageUrl: string | null;
 };
 
 type Pagination = {
@@ -40,6 +41,64 @@ function formatDate(value: string | null) {
   }).format(new Date(value));
 }
 
+/* Convert Google Drive links into embeddable thumbnail URLs. */
+function getDisplayImageUrl(url: string) {
+  try {
+    const parsedUrl = new URL(url);
+
+    if (
+      parsedUrl.hostname === "drive.google.com" ||
+      parsedUrl.hostname === "www.drive.google.com"
+    ) {
+      const fileId = parsedUrl.searchParams.get("id");
+
+      if (fileId) {
+        return `https://drive.google.com/thumbnail?id=${encodeURIComponent(
+          fileId
+        )}&sz=w1600`;
+      }
+    }
+
+    return url;
+  } catch {
+    return url;
+  }
+}
+
+/* Featured image with the existing ANM branded fallback. */
+function FeaturedMedia({ article }: { article: Article }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  const articleUrl = `/media/${encodeURIComponent(article.slug)}`;
+
+  if (!article.featuredImageUrl || imageFailed) {
+    return (
+      <div className="flex aspect-[16/9] items-center justify-center bg-[#142b45]">
+        <span className="px-5 text-center text-xs font-bold uppercase tracking-[0.25em] text-[#c9a45c]">
+          Aga'azian National Movement
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <Link
+      href={articleUrl}
+      className="block aspect-[16/9] overflow-hidden bg-[#142b45]"
+      aria-label={`Read ${article.title}`}
+    >
+      <img
+        src={getDisplayImageUrl(article.featuredImageUrl)}
+        alt={article.title}
+        loading="lazy"
+        decoding="async"
+        onError={() => setImageFailed(true)}
+        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+      />
+    </Link>
+  );
+}
+
 export default function MediaContent() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category");
@@ -49,7 +108,7 @@ export default function MediaContent() {
     categories.find(
       (item) =>
         item.title.toLowerCase() ===
-        decodeURIComponent(categoryParam || "").toLowerCase()
+        (categoryParam || "").toLowerCase()
     );
 
   const [articles, setArticles] = useState<Article[]>([]);
@@ -62,42 +121,45 @@ export default function MediaContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const loadArticles = useCallback(async (page = 1) => {
-    setLoading(true);
-    setError("");
+  const loadArticles = useCallback(
+    async (page = 1) => {
+      setLoading(true);
+      setError("");
 
-    try {
-      const query = new URLSearchParams({
-        page: String(page),
-        limit: "12",
-      });
+      try {
+        const query = new URLSearchParams({
+          page: String(page),
+          limit: "12",
+        });
 
-      if (activeCategory) {
-        query.set("category", activeCategory.id);
+        if (activeCategory) {
+          query.set("category", activeCategory.id);
+        }
+
+        const response = await fetch(`/api/media?${query.toString()}`, {
+          cache: "no-store",
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Unable to load articles.");
+        }
+
+        setArticles(data.articles ?? []);
+        setPagination(data.pagination);
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Unable to load articles."
+        );
+      } finally {
+        setLoading(false);
       }
-
-      const response = await fetch(`/api/media?${query.toString()}`, {
-        cache: "no-store",
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "Unable to load articles.");
-      }
-
-      setArticles(data.articles ?? []);
-      setPagination(data.pagination);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to load articles."
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, [activeCategory]);
+    },
+    [activeCategory]
+  );
 
   useEffect(() => {
     loadArticles(1);
@@ -105,29 +167,42 @@ export default function MediaContent() {
 
   return (
     <main className="min-h-screen bg-[#f8f5ed]">
-      <section className="relative overflow-hidden bg-[#142b45] px-6 py-24 text-white md:py-32">
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-[#c9a45c]">
-            Aga'azian National Movement
-          </p>
+      {/* HERO */}
+<section className="relative overflow-hidden bg-[#142b45] px-6 py-24 text-white md:py-32">
+  <div className="mx-auto max-w-7xl">
+    <p className="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-[#c9a45c]">
+      Aga'azian National Movement
+    </p>
 
-          <h1 className="max-w-4xl text-5xl font-bold leading-tight md:text-7xl">
-            Media & Newsroom
-          </h1>
+    <h1 className="max-w-4xl text-5xl font-bold leading-tight md:text-7xl">
+      Media & Newsroom
+    </h1>
 
-          <div className="mt-7 h-1 w-20 bg-[#c9a45c]" />
+    <div className="mt-7 h-1 w-20 bg-[#c9a45c]" />
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
-            News, analysis, official statements, speeches,
-            interviews and publications from the Aga'azian
-            National Movement.
-          </p>
-        </div>
+    <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
+      News, analysis, official statements, speeches,
+      interviews and publications from the Aga'azian
+      National Movement.
+    </p>
 
-        <div className="pointer-events-none absolute -bottom-24 -right-20 h-80 w-80 rounded-full border border-[#c9a45c]/20" />
-        <div className="pointer-events-none absolute -bottom-16 -right-12 h-64 w-64 rounded-full border border-[#c9a45c]/20" />
-      </section>
+    {/* MEDIA LIBRARY LINK */}
+    <div className="mt-8">
+      <Link
+        href="/media-library"
+        className="inline-flex items-center gap-3 border border-[#c9a45c] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#c9a45c] hover:text-[#142b45]"
+      >
+        Explore the Media Library
+        <span aria-hidden="true">→</span>
+      </Link>
+    </div>
+  </div>
 
+  <div className="pointer-events-none absolute -bottom-24 -right-20 h-80 w-80 rounded-full border border-[#c9a45c]/20" />
+  <div className="pointer-events-none absolute -bottom-16 -right-12 h-64 w-64 rounded-full border border-[#c9a45c]/20" />
+</section>
+
+      {/* CATEGORY NAVIGATION */}
       <section className="border-b border-[#d9d4c8] bg-white">
         <div className="mx-auto max-w-7xl px-6 py-5">
           <div className="flex flex-wrap gap-x-7 gap-y-4">
@@ -159,6 +234,7 @@ export default function MediaContent() {
         </div>
       </section>
 
+      {/* ARTICLES */}
       <section className="mx-auto max-w-7xl px-6 py-16 md:py-20">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
           <div>
@@ -182,12 +258,14 @@ export default function MediaContent() {
             {Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="animate-pulse border border-[#e2ddd2] bg-white p-7"
+                className="animate-pulse overflow-hidden border border-[#e2ddd2] bg-white"
               >
-                <div className="h-3 w-28 bg-[#eee9df]" />
-                <div className="mt-6 h-7 w-full bg-[#eee9df]" />
-                <div className="mt-3 h-7 w-3/4 bg-[#eee9df]" />
-                <div className="mt-8 h-3 w-24 bg-[#eee9df]" />
+                <div className="aspect-[16/9] bg-[#eee9df]" />
+                <div className="p-7">
+                  <div className="h-3 w-28 bg-[#eee9df]" />
+                  <div className="mt-6 h-7 w-full bg-[#eee9df]" />
+                  <div className="mt-3 h-7 w-3/4 bg-[#eee9df]" />
+                </div>
               </div>
             ))}
           </div>
@@ -229,8 +307,11 @@ export default function MediaContent() {
                 return (
                   <article
                     key={article.id}
-                    className="group flex flex-col border border-[#e2ddd2] bg-white transition hover:-translate-y-1 hover:border-[#c9a45c] hover:shadow-lg"
+                    className="group flex flex-col overflow-hidden border border-[#e2ddd2] bg-white transition hover:-translate-y-1 hover:border-[#c9a45c] hover:shadow-lg"
                   >
+                    {/* FEATURED IMAGE OR ANM BRANDING */}
+                    <FeaturedMedia article={article} />
+
                     <div className="h-1 w-full bg-[#c9a45c]" />
 
                     <div className="flex flex-1 flex-col p-7">
@@ -269,6 +350,7 @@ export default function MediaContent() {
               })}
             </div>
 
+            {/* PAGINATION */}
             {pagination.totalPages > 1 && (
               <div className="mt-12 flex items-center justify-center gap-5">
                 <button
@@ -298,6 +380,7 @@ export default function MediaContent() {
         )}
       </section>
 
+      {/* FOOTER CTA */}
       <section className="bg-[#142b45] px-6 py-16 text-white">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#c9a45c]">

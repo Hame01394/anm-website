@@ -25,6 +25,7 @@ type ArticleData = {
   category: string;
   status: ArticleStatus;
   featured: boolean;
+  featuredImageUrl: string | null;
   published_at: string | null;
   scheduled_at: string | null;
   created_at: string;
@@ -37,6 +38,7 @@ const categories = [
   { id: "press-releases", label: "Press Releases" },
   { id: "speeches-statements", label: "Speeches & Statements" },
   { id: "videos-interviews", label: "Videos & Interviews" },
+  { id: "publications-reports", label: "Publications & Reports" },
 ];
 
 const emptyDocument = (): JSONContent => ({
@@ -59,7 +61,10 @@ function toLocalDateTime(value: string | null) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
 
-  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  const local = new Date(
+    date.getTime() - date.getTimezoneOffset() * 60000
+  );
+
   return local.toISOString().slice(0, 16);
 }
 
@@ -95,6 +100,7 @@ export default function EditArticlePage() {
   const [scheduledAt, setScheduledAt] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
@@ -116,7 +122,9 @@ export default function EditArticlePage() {
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.error || "Unable to load this article.");
+          throw new Error(
+            result.error || "Unable to load this article."
+          );
         }
 
         if (cancelled) return;
@@ -124,19 +132,28 @@ export default function EditArticlePage() {
         const loadedArticle = result.article as ArticleData;
         const loadedTranslations = result.translations || {};
 
-        setArticle(loadedArticle);
-        setScheduledAt(toLocalDateTime(loadedArticle.scheduled_at));
+        setArticle({
+          ...loadedArticle,
+          featuredImageUrl:
+            loadedArticle.featuredImageUrl || null,
+        });
+
+        setScheduledAt(
+          toLocalDateTime(loadedArticle.scheduled_at)
+        );
 
         setTranslations({
           en: {
             ...emptyTranslation(),
             ...(loadedTranslations.en || {}),
-            body: loadedTranslations.en?.body || emptyDocument(),
+            body:
+              loadedTranslations.en?.body || emptyDocument(),
           },
           ti: {
             ...emptyTranslation(),
             ...(loadedTranslations.ti || {}),
-            body: loadedTranslations.ti?.body || emptyDocument(),
+            body:
+              loadedTranslations.ti?.body || emptyDocument(),
           },
         });
       } catch (err) {
@@ -183,6 +200,73 @@ export default function EditArticlePage() {
     }));
   }
 
+  async function uploadFeaturedImage(file: File) {
+    if (!article) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError("The image must not exceed 5 MB.");
+      return;
+    }
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif",
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      setError("Please select a JPG, PNG, WebP or GIF image.");
+      return;
+    }
+
+    setUploadingImage(true);
+    setError("");
+    setMessage("");
+
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
+
+      const response = await fetch(
+        "/api/admin/articles/featured-image",
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.url) {
+        throw new Error(
+          result.error || "Unable to upload the featured image."
+        );
+      }
+
+      setArticle((current) =>
+        current
+          ? {
+              ...current,
+              featuredImageUrl: result.url,
+            }
+          : current
+      );
+
+      setMessage(
+        "Image uploaded successfully. Select Save Changes to attach it to this article."
+      );
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to upload the featured image."
+      );
+    } finally {
+      setUploadingImage(false);
+    }
+  }
+
   async function saveArticle() {
     if (!article) return;
 
@@ -191,33 +275,41 @@ export default function EditArticlePage() {
     setMessage("");
 
     try {
-      const response = await fetch(`/api/admin/articles/${articleId}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          category: article.category,
-          status: article.status,
-          featured: article.featured,
-          scheduledAt:
-            article.status === "scheduled" && scheduledAt
-              ? new Date(scheduledAt).toISOString()
-              : null,
-          translations,
-        }),
-      });
+      const response = await fetch(
+        `/api/admin/articles/${articleId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            category: article.category,
+            status: article.status,
+            featured: article.featured,
+            featuredImageUrl: article.featuredImageUrl,
+            scheduledAt:
+              article.status === "scheduled" && scheduledAt
+                ? new Date(scheduledAt).toISOString()
+                : null,
+            translations,
+          }),
+        }
+      );
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "Unable to save the article.");
+        throw new Error(
+          result.error || "Unable to save the article."
+        );
       }
 
-      setMessage("Article saved successfully.");
+      setMessage("Article and featured image saved successfully.");
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Unable to save the article."
+        err instanceof Error
+          ? err.message
+          : "Unable to save the article."
       );
     } finally {
       setSaving(false);
@@ -241,11 +333,15 @@ export default function EditArticlePage() {
           <h1 className="text-xl font-bold text-[#142b45]">
             Unable to open article
           </h1>
+
           <p className="mt-3 text-sm text-red-700">
             {error || "The requested article could not be found."}
           </p>
+
           <button
-            onClick={() => router.push("/admin/dashboard/articles")}
+            onClick={() =>
+              router.push("/admin/dashboard/articles")
+            }
             className="mt-6 bg-[#142b45] px-5 py-3 text-sm font-semibold text-white"
           >
             Back to Articles
@@ -258,8 +354,9 @@ export default function EditArticlePage() {
   const current = translations[activeLocale];
 
   const categoryLabel =
-    categories.find((category) => category.id === article.category)?.label ||
-    article.category;
+    categories.find(
+      (category) => category.id === article.category
+    )?.label || article.category;
 
   return (
     <div className="min-h-screen bg-[#f8f5ed]">
@@ -269,6 +366,7 @@ export default function EditArticlePage() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a18445]">
               ANM Newsroom
             </p>
+
             <h1 className="mt-1 text-2xl font-bold text-[#142b45]">
               {previewMode ? "Article Preview" : "Edit Article"}
             </h1>
@@ -287,7 +385,9 @@ export default function EditArticlePage() {
               <>
                 <button
                   type="button"
-                  onClick={() => router.push("/admin/dashboard/articles")}
+                  onClick={() =>
+                    router.push("/admin/dashboard/articles")
+                  }
                   className="border border-[#142b45]/25 px-4 py-2.5 text-sm font-semibold text-[#142b45] hover:bg-[#142b45]/5"
                 >
                   Back to Articles
@@ -310,7 +410,7 @@ export default function EditArticlePage() {
             <button
               type="button"
               onClick={saveArticle}
-              disabled={saving}
+              disabled={saving || uploadingImage}
               className="bg-[#142b45] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#203d60] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? "Saving..." : "Save Changes"}
@@ -327,9 +427,10 @@ export default function EditArticlePage() {
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#a18445]">
                   Preview Mode
                 </p>
+
                 <p className="mt-1 text-sm text-[#142b45]/70">
-                  This preview reflects your current edits. It does not publish
-                  the article.
+                  This preview reflects your current edits. It does not
+                  publish the article.
                 </p>
               </div>
 
@@ -412,20 +513,23 @@ export default function EditArticlePage() {
               </div>
             </header>
 
-            <div
-              className={
-                activeLocale === "ti"
-                  ? "[&_ .anm-article-preview-content]:leading-[2.1]"
-                  : ""
-              }
-            >
-              <ArticleRichTextPreview value={current.body} />
-            </div>
+            {article.featuredImageUrl && (
+              <figure className="mb-12">
+                <img
+                  src={article.featuredImageUrl}
+                  alt={current.title || "Article featured image"}
+                  className="max-h-[560px] w-full object-cover"
+                />
+              </figure>
+            )}
+
+            <ArticleRichTextPreview value={current.body} />
 
             <div className="mt-16 border-t-2 border-[#c9a45c] pt-6">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a18445]">
                 Aga'azian National Movement
               </p>
+
               <p className="mt-2 text-sm text-[#526174]">
                 News, statements and publications.
               </p>
@@ -468,6 +572,7 @@ export default function EditArticlePage() {
               <h2 className="text-lg font-bold text-[#142b45]">
                 Article Settings
               </h2>
+
               <p className="mt-1 text-sm text-gray-500">
                 Manage the article category, publication status and visibility.
               </p>
@@ -478,6 +583,7 @@ export default function EditArticlePage() {
                 <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#142b45]">
                   Category
                 </span>
+
                 <select
                   value={article.category}
                   onChange={(event) =>
@@ -500,6 +606,7 @@ export default function EditArticlePage() {
                 <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#142b45]">
                   Publication Status
                 </span>
+
                 <select
                   value={article.status}
                   onChange={(event) =>
@@ -529,6 +636,7 @@ export default function EditArticlePage() {
                   }
                   className="h-4 w-4 accent-[#142b45]"
                 />
+
                 <span className="text-sm font-semibold text-[#142b45]">
                   Featured Article
                 </span>
@@ -541,10 +649,13 @@ export default function EditArticlePage() {
                   <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#142b45]">
                     Scheduled Publication Date and Time
                   </span>
+
                   <input
                     type="datetime-local"
                     value={scheduledAt}
-                    onChange={(event) => setScheduledAt(event.target.value)}
+                    onChange={(event) =>
+                      setScheduledAt(event.target.value)
+                    }
                     className="w-full border border-gray-300 bg-white px-3 py-3 text-sm text-[#142b45] outline-none focus:border-[#c9a45c]"
                   />
                 </label>
@@ -552,11 +663,88 @@ export default function EditArticlePage() {
             )}
           </section>
 
+          {/* FEATURED IMAGE */}
+          <section className="mb-8 border border-[#142b45]/15 bg-white p-6">
+            <div className="mb-5">
+              <h2 className="text-lg font-bold text-[#142b45]">
+                Featured Image
+              </h2>
+
+              <p className="mt-1 text-sm text-gray-500">
+                This image will be used as the main image for the article.
+              </p>
+            </div>
+
+            {article.featuredImageUrl ? (
+              <div className="max-w-3xl">
+                <div className="overflow-hidden border border-[#142b45]/10 bg-[#f8f5ed]">
+                  <img
+                    src={article.featuredImageUrl}
+                    alt="Current article featured image"
+                    className="max-h-[420px] w-full object-cover"
+                  />
+                </div>
+
+                <p className="mt-2 text-xs text-green-700">
+                  An image is currently attached to this article.
+                </p>
+              </div>
+            ) : (
+              <div className="flex min-h-40 max-w-3xl items-center justify-center border border-dashed border-[#142b45]/25 bg-[#f8f5ed] p-8 text-center">
+                <div>
+                  <p className="font-semibold text-[#142b45]">
+                    No featured image selected
+                  </p>
+                  <p className="mt-1 text-sm text-gray-500">
+                    Upload an image to accompany this article.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <div className="mt-6">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#142b45]">
+                {article.featuredImageUrl
+                  ? "Replace Featured Image"
+                  : "Upload Featured Image"}
+              </label>
+
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                disabled={uploadingImage}
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+
+                  if (file) {
+                    void uploadFeaturedImage(file);
+                  }
+
+                  event.target.value = "";
+                }}
+                className="mt-3 block w-full max-w-xl text-sm text-[#142b45] file:mr-4 file:border-0 file:bg-[#142b45] file:px-5 file:py-3 file:text-sm file:font-semibold file:text-white hover:file:bg-[#203d60]"
+              />
+
+              <p className="mt-2 text-xs text-gray-500">
+                JPG, PNG, WebP or GIF. Maximum file size: 5 MB.
+                Images are uploaded to Google Drive.
+              </p>
+
+              {uploadingImage && (
+                <p className="mt-3 text-sm font-semibold text-[#a18445]">
+                  Uploading image to Google Drive...
+                </p>
+              )}
+            </div>
+          </section>
+
+          {/* ARTICLE CONTENT */}
           <section className="border border-[#142b45]/15 bg-white">
             <div className="border-b border-[#142b45]/15 px-6 py-5">
               <h2 className="text-lg font-bold text-[#142b45]">
                 Article Content
               </h2>
+
               <p className="mt-1 text-sm text-gray-500">
                 Edit the article in English or Tigrinya.
               </p>
@@ -593,11 +781,16 @@ export default function EditArticlePage() {
                 <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#142b45]">
                   Article Title
                 </span>
+
                 <input
                   type="text"
                   value={current.title}
                   onChange={(event) =>
-                    updateTranslation(activeLocale, "title", event.target.value)
+                    updateTranslation(
+                      activeLocale,
+                      "title",
+                      event.target.value
+                    )
                   }
                   placeholder="Enter article title"
                   className="w-full border border-gray-300 px-4 py-3 text-base font-semibold text-[#142b45] outline-none focus:border-[#c9a45c]"
@@ -608,6 +801,7 @@ export default function EditArticlePage() {
                 <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#142b45]">
                   Subtitle / Summary
                 </span>
+
                 <textarea
                   rows={3}
                   value={current.subtitle}
@@ -627,15 +821,21 @@ export default function EditArticlePage() {
                 <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#142b45]">
                   URL Slug
                 </span>
+
                 <input
                   type="text"
                   value={current.slug}
                   onChange={(event) =>
-                    updateTranslation(activeLocale, "slug", event.target.value)
+                    updateTranslation(
+                      activeLocale,
+                      "slug",
+                      event.target.value
+                    )
                   }
                   placeholder="article-url-slug"
                   className="w-full border border-gray-300 px-4 py-3 text-sm text-[#142b45] outline-none focus:border-[#c9a45c]"
                 />
+
                 <span className="mt-2 block text-xs text-gray-500">
                   Use lowercase letters, numbers and hyphens.
                 </span>
@@ -648,7 +848,9 @@ export default function EditArticlePage() {
 
                 <ArticleRichTextEditor
                   value={current.body}
-                  onChange={(value) => updateBody(activeLocale, value)}
+                  onChange={(value) =>
+                    updateBody(activeLocale, value)
+                  }
                   placeholder="Write your article here..."
                 />
               </div>
@@ -663,6 +865,7 @@ export default function EditArticlePage() {
                     <span className="mb-2 block text-xs font-bold text-[#142b45]">
                       SEO Title
                     </span>
+
                     <input
                       type="text"
                       value={current.seoTitle}
@@ -682,6 +885,7 @@ export default function EditArticlePage() {
                     <span className="mb-2 block text-xs font-bold text-[#142b45]">
                       SEO Description
                     </span>
+
                     <textarea
                       rows={3}
                       value={current.seoDescription}
@@ -701,22 +905,28 @@ export default function EditArticlePage() {
             </div>
           </section>
 
-{/* Article Publication Controls */}
-<div className="mt-6">
-  <ArticlePublicationActions
-    articleId={article.id}
-    status={article.status}
-    onUpdated={(newStatus) => {
-      setArticle((current) =>
-        current ? { ...current, status: newStatus } : current
-      );
-      setMessage(`Article status updated to ${newStatus}.`);
-      setError("");
-    }}
-  />
-</div>
+          {/* ARTICLE PUBLICATION CONTROLS */}
+          <div className="mt-6">
+            <ArticlePublicationActions
+              articleId={article.id}
+              status={article.status}
+              onUpdated={(newStatus) => {
+                setArticle((current) =>
+                  current
+                    ? { ...current, status: newStatus }
+                    : current
+                );
 
-<div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                setMessage(
+                  `Article status updated to ${newStatus}.`
+                );
+
+                setError("");
+              }}
+            />
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
             <p className="text-xs text-gray-500">
               Article ID: {article.id}
             </p>
@@ -733,7 +943,7 @@ export default function EditArticlePage() {
               <button
                 type="button"
                 onClick={saveArticle}
-                disabled={saving}
+                disabled={saving || uploadingImage}
                 className="bg-[#142b45] px-8 py-3 text-sm font-bold text-white hover:bg-[#203d60] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving ? "Saving..." : "Save Changes"}

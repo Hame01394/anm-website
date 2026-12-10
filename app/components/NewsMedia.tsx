@@ -105,13 +105,23 @@ export function NewsMedia({
             </p>
           </div>
 
-          <Link
-            href="/media"
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-md bg-[#142b45] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#294d70] md:self-auto"
-          >
-            View All News & Media
-            <span aria-hidden="true">→</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
+  <Link
+    href="/media"
+    className="inline-flex items-center gap-2 rounded-md bg-[#142b45] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#294d70]"
+  >
+    View All News & Media
+    <span aria-hidden="true">→</span>
+  </Link>
+
+  <Link
+    href="/media-library"
+    className="inline-flex items-center gap-2 rounded-md border border-[#c9a45c] px-6 py-3 text-sm font-bold text-[#142b45] transition hover:bg-[#f8f5ed]"
+  >
+    Explore Media Library
+    <span aria-hidden="true">→</span>
+  </Link>
+</div>
         </div>
 
         {/* CATEGORY LINKS */}

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { JSONContent } from "@tiptap/react";
@@ -39,8 +39,25 @@ const categories = [
   { id: "latest-news", en: "Latest News", ti: "ዜና" },
   { id: "analysis-commentary", en: "Policy Papers", ti: "ትንተናን ርእይቶን" },
   { id: "press-releases", en: "Press Releases", ti: "መግለጺታት ፕረስ" },
-  { id: "speeches-statements", en: "Speeches & Statements", ti: "መደረታትን መግለጺታትን" },
-  { id: "videos-interviews", en: "Videos & Interviews", ti: "ቪድዮታትን ቃለ-መሕትታትን" },
+  {
+    id: "speeches-statements",
+    en: "Speeches & Statements",
+    ti: "መደረታትን መግለጺታትን",
+  },
+  {
+    id: "videos-interviews",
+    en: "Videos & Interviews",
+    ti: "ቪድዮታትን ቃለ-መሕትታትን",
+  },
+];
+
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+const ALLOWED_IMAGE_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
 ];
 
 function slugify(value: string) {
@@ -51,15 +68,6 @@ function slugify(value: string) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-}
-
-function getDocumentText(node: JSONContent): string {
-  const ownText = node.text ?? "";
-  const childText = (node.content ?? [])
-    .map((child) => getDocumentText(child))
-    .join(" ");
-
-  return `${ownText} ${childText}`.trim();
 }
 
 function hasArticleContent(node: JSONContent): boolean {
@@ -84,11 +92,27 @@ export default function NewArticlePage() {
     ti: createEmptyTranslation(),
   });
 
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState("");
+  const [imageError, setImageError] = useState("");
+
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
   const current = translations[locale];
+
+  useEffect(() => {
+    if (!imageFile) {
+      setImagePreview("");
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(imageFile);
+    setImagePreview(objectUrl);
+
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [imageFile]);
 
   function updateField(field: TranslationField, value: string) {
     setTranslations((previous) => ({
@@ -123,9 +147,56 @@ export default function NewArticlePage() {
     );
   }
 
+  function handleImageChange(file?: File) {
+    setImageError("");
+    setError("");
+
+    if (!file) return;
+
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      setImageError("Please select a JPG, PNG, WebP or GIF image.");
+      return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+      setImageError("Image size must not exceed 5 MB.");
+      return;
+    }
+
+    setImageFile(file);
+  }
+
+  async function uploadFeaturedImage(): Promise<string | null> {
+    if (!imageFile) return null;
+
+    const formData = new FormData();
+    formData.append("image", imageFile);
+
+    const response = await fetch(
+      "/api/admin/articles/featured-image",
+      {
+        method: "POST",
+        body: formData,
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Image upload failed.");
+    }
+
+    return result.url;
+  }
+
   async function saveArticle() {
     setError("");
     setSuccess("");
+
+    if (imageError) {
+      setError("Please correct the featured image before saving.");
+      return;
+    }
 
     const hasEnglish = isTranslationComplete("en");
     const hasTigrinya = isTranslationComplete("ti");
@@ -145,6 +216,12 @@ export default function NewArticlePage() {
     setSaving(true);
 
     try {
+      let featuredImageUrl: string | null = null;
+
+      if (imageFile) {
+        featuredImageUrl = await uploadFeaturedImage();
+      }
+
       const response = await fetch("/api/admin/articles", {
         method: "POST",
         headers: {
@@ -154,6 +231,7 @@ export default function NewArticlePage() {
           category,
           status,
           featured,
+          featuredImageUrl,
           translations,
         }),
       });
@@ -234,9 +312,12 @@ export default function NewArticlePage() {
               <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#142b45]/65">
                 Article Title
               </label>
+
               <input
                 value={current.title}
-                onChange={(event) => updateField("title", event.target.value)}
+                onChange={(event) =>
+                  updateField("title", event.target.value)
+                }
                 placeholder="Enter article title"
                 className="w-full border-b border-[#142b45]/20 bg-transparent py-3 text-2xl font-bold text-[#142b45] outline-none placeholder:text-[#142b45]/25 focus:border-[#c9a45c]"
               />
@@ -244,6 +325,7 @@ export default function NewArticlePage() {
               <label className="mb-2 mt-7 block text-xs font-bold uppercase tracking-wider text-[#142b45]/65">
                 Subtitle
               </label>
+
               <input
                 value={current.subtitle}
                 onChange={(event) =>
@@ -256,18 +338,130 @@ export default function NewArticlePage() {
               <label className="mb-2 mt-7 block text-xs font-bold uppercase tracking-wider text-[#142b45]/65">
                 URL Slug
               </label>
+
               <input
                 value={current.slug}
-                onChange={(event) => updateField("slug", event.target.value)}
+                onChange={(event) =>
+                  updateField("slug", event.target.value)
+                }
                 placeholder="article-url-slug"
                 className="w-full border border-[#142b45]/15 px-4 py-3 text-sm text-[#142b45] outline-none focus:border-[#c9a45c]"
               />
+
               <p className="mt-2 text-xs text-[#142b45]/45">
                 Used in the article URL. Use lowercase letters, numbers and
                 hyphens.
               </p>
             </div>
 
+            {/* FEATURED IMAGE */}
+            <div className="bg-white p-6 shadow-sm">
+              <div className="mb-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#c9a45c]">
+                  Publication Image
+                </p>
+                <h2 className="mt-1 text-lg font-bold text-[#142b45]">
+                  Featured Image
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-[#142b45]/55">
+                  Upload one main image to represent this article or policy
+                  paper on the ANM website.
+                </p>
+              </div>
+
+              {imagePreview ? (
+                <div>
+                  <div className="relative overflow-hidden border border-[#142b45]/10 bg-[#f8f5ed]">
+                    <img
+                      src={imagePreview}
+                      alt="Featured image preview"
+                      className="aspect-video w-full object-cover"
+                    />
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-[#142b45]">
+                        {imageFile?.name}
+                      </p>
+                      <p className="text-xs text-[#142b45]/45">
+                        {imageFile
+                          ? `${(imageFile.size / (1024 * 1024)).toFixed(2)} MB`
+                          : ""}
+                      </p>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <label className="cursor-pointer text-sm font-semibold text-[#142b45] underline underline-offset-4 hover:text-[#c9a45c]">
+                        Replace
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,image/gif"
+                          className="hidden"
+                          onChange={(event) =>
+                            handleImageChange(event.target.files?.[0])
+                          }
+                        />
+                      </label>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setImageFile(null);
+                          setImageError("");
+                        }}
+                        className="text-sm font-semibold text-red-700 hover:text-red-900"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <label className="flex aspect-video cursor-pointer flex-col items-center justify-center border-2 border-dashed border-[#142b45]/20 bg-[#f8f5ed]/50 px-5 text-center transition hover:border-[#c9a45c] hover:bg-[#f8f5ed]">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    className="mb-3 h-10 w-10 text-[#142b45]/45"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <path d="m21 15-5-5L5 21" />
+                  </svg>
+
+                  <span className="text-sm font-bold text-[#142b45]">
+                    Select Featured Image
+                  </span>
+
+                  <span className="mt-2 text-xs text-[#142b45]/50">
+                    JPG, PNG, WebP or GIF · Maximum 5 MB
+                  </span>
+
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    className="hidden"
+                    onChange={(event) =>
+                      handleImageChange(event.target.files?.[0])
+                    }
+                  />
+                </label>
+              )}
+
+              {imageError && (
+                <p className="mt-3 text-sm text-red-700">{imageError}</p>
+              )}
+
+              <p className="mt-4 text-xs leading-5 text-[#142b45]/45">
+                Recommended dimensions: 1200 × 675 pixels. The image will
+                appear on article cards and can be displayed at the top of
+                the published article.
+              </p>
+            </div>
+
+            {/* ARTICLE CONTENT */}
             <div className="bg-white p-6 shadow-sm">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -278,6 +472,7 @@ export default function NewArticlePage() {
                     Use the toolbar to format your article.
                   </p>
                 </div>
+
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#c9a45c]">
                   Rich Text Editor
                 </span>
@@ -290,6 +485,7 @@ export default function NewArticlePage() {
               />
             </div>
 
+            {/* SEO */}
             <div className="bg-white p-6 shadow-sm">
               <h2 className="mb-5 text-lg font-bold text-[#142b45]">
                 Search Engine Optimisation
@@ -298,6 +494,7 @@ export default function NewArticlePage() {
               <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#142b45]/65">
                 SEO Title
               </label>
+
               <input
                 value={current.seoTitle}
                 onChange={(event) =>
@@ -310,6 +507,7 @@ export default function NewArticlePage() {
               <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#142b45]/65">
                 SEO Description
               </label>
+
               <textarea
                 value={current.seoDescription}
                 onChange={(event) =>
@@ -323,6 +521,7 @@ export default function NewArticlePage() {
           </div>
         </section>
 
+        {/* PUBLISHING SIDEBAR */}
         <aside className="space-y-6">
           <div className="bg-white p-6 shadow-sm">
             <h2 className="mb-5 text-lg font-bold text-[#142b45]">
@@ -332,9 +531,12 @@ export default function NewArticlePage() {
             <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#142b45]/65">
               Article Status
             </label>
+
             <select
               value={status}
-              onChange={(event) => setStatus(event.target.value as Status)}
+              onChange={(event) =>
+                setStatus(event.target.value as Status)
+              }
               className="mb-6 w-full border border-[#142b45]/15 bg-white px-3 py-3 text-sm text-[#142b45] outline-none focus:border-[#c9a45c]"
             >
               <option value="draft">Save as Draft</option>
@@ -345,6 +547,7 @@ export default function NewArticlePage() {
             <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#142b45]/65">
               Category
             </label>
+
             <select
               value={category}
               onChange={(event) => setCategory(event.target.value)}
@@ -381,6 +584,7 @@ export default function NewArticlePage() {
                 <span className="text-sm font-semibold text-[#142b45]">
                   {language === "en" ? "English" : "Tigrinya"}
                 </span>
+
                 <span
                   className={`text-xs font-bold ${
                     isTranslationComplete(language)
@@ -388,7 +592,9 @@ export default function NewArticlePage() {
                       : "text-[#142b45]/40"
                   }`}
                 >
-                  {isTranslationComplete(language) ? "Complete" : "Incomplete"}
+                  {isTranslationComplete(language)
+                    ? "Complete"
+                    : "Incomplete"}
                 </span>
               </div>
             ))}
@@ -416,8 +622,8 @@ export default function NewArticlePage() {
           </button>
 
           <p className="text-center text-xs leading-5 text-[#142b45]/45">
-            Your article and its translations will be saved to the ANM newsroom
-            database.
+            Your article, featured image and translations will be saved to
+            the ANM newsroom database.
           </p>
         </aside>
       </main>

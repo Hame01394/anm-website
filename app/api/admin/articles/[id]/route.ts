@@ -2,7 +2,6 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/auth";
 import { requireNewsroomAdmin } from "@/lib/require-newsroom-admin";
-import type { PoolClient } from "pg";
 
 type ArticleStatus = "draft" | "scheduled" | "published" | "archived";
 type Locale = "en" | "ti";
@@ -21,6 +20,7 @@ type ArticleInput = {
   status?: ArticleStatus;
   featured?: boolean;
   scheduledAt?: string | null;
+  featuredImageUrl?: string | null;
   translations?: Partial<Record<Locale, TranslationInput>>;
 };
 
@@ -45,10 +45,31 @@ const isUuid = (value: string) =>
     value
   );
 
+function isValidFeaturedImageUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+
+    return (
+      url.protocol === "https:" &&
+      url.hostname === "drive.google.com" &&
+      url.pathname === "/uc" &&
+      url.searchParams.get("export") === "view" &&
+      /^[a-zA-Z0-9_-]+$/.test(
+        url.searchParams.get("id") ?? ""
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
 function isRichTextDocument(value: unknown): boolean {
   if (!value || typeof value !== "object") return false;
 
-  const document = value as { type?: unknown; content?: unknown };
+  const document = value as {
+    type?: unknown;
+    content?: unknown;
+  };
 
   return (
     document.type === "doc" &&
@@ -80,14 +101,18 @@ function hasArticleContent(value: unknown): boolean {
 
   if (
     node.type === "youtube" &&
-    (typeof node.attrs?.src === "string" ||
-      typeof node.attrs?.videoId === "string")
+    (
+      typeof node.attrs?.src === "string" ||
+      typeof node.attrs?.videoId === "string"
+    )
   ) {
     return true;
   }
 
-  return Array.isArray(node.content) &&
-    node.content.some(hasArticleContent);
+  return (
+    Array.isArray(node.content) &&
+    node.content.some(hasArticleContent)
+  );
 }
 
 function validatePublicationTranslations(
@@ -132,9 +157,15 @@ function isFutureDate(value: string | null | undefined) {
 
   const date = new Date(value);
 
-  return !Number.isNaN(date.getTime()) &&
-    date.getTime() > Date.now();
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.getTime() > Date.now()
+  );
 }
+
+/* =========================================================
+   GET ARTICLE
+========================================================= */
 
 export async function GET(
   _request: Request,
@@ -158,6 +189,7 @@ export async function GET(
         category_id AS category,
         status,
         is_featured AS featured,
+        featured_image_url AS "featuredImageUrl",
         published_at,
         scheduled_at,
         created_at,
@@ -194,24 +226,28 @@ export async function GET(
   );
 
   const translations = Object.fromEntries(
-  translationsResult.rows.map((translation) => [
-    translation.locale,
-    {
-      title: translation.title,
-      subtitle: translation.subtitle ?? "",
-      slug: translation.slug,
-      body: translation.body,
-      seoTitle: translation.seoTitle ?? "",
-      seoDescription: translation.seoDescription ?? "",
-    },
-  ])
-);
+    translationsResult.rows.map((translation) => [
+      translation.locale,
+      {
+        title: translation.title,
+        subtitle: translation.subtitle ?? "",
+        slug: translation.slug,
+        body: translation.body,
+        seoTitle: translation.seoTitle ?? "",
+        seoDescription: translation.seoDescription ?? "",
+      },
+    ])
+  );
 
-return NextResponse.json({
-  article: result.rows[0],
-  translations,
-});
+  return NextResponse.json({
+    article: result.rows[0],
+    translations,
+  });
 }
+
+/* =========================================================
+   UPDATE ARTICLE
+========================================================= */
 
 export async function PUT(
   request: Request,
@@ -268,23 +304,38 @@ export async function PUT(
     );
   }
 
-  if (status === "scheduled" && !isFutureDate(scheduledAt)) {
+  if (
+    input.featuredImageUrl !== undefined &&
+    input.featuredImageUrl !== null &&
+    input.featuredImageUrl !== "" &&
+    !isValidFeaturedImageUrl(input.featuredImageUrl)
+  ) {
+    return NextResponse.json(
+      { error: "Invalid featured image URL." },
+      { status: 400 }
+    );
+  }
+
+  if (
+    status === "scheduled" &&
+    !isFutureDate(scheduledAt)
+  ) {
     return NextResponse.json(
       { error: "Select a future publication date and time." },
       { status: 400 }
     );
   }
 
-  if (
-    status === "published" &&
-    validatePublicationTranslations(translations)
-  ) {
-    return NextResponse.json(
-      {
-        error: validatePublicationTranslations(translations),
-      },
-      { status: 400 }
-    );
+  if (status === "published") {
+    const publicationError =
+      validatePublicationTranslations(translations);
+
+    if (publicationError) {
+      return NextResponse.json(
+        { error: publicationError },
+        { status: 400 }
+      );
+    }
   }
 
   for (const translation of Object.values(translations ?? {})) {
@@ -376,6 +427,15 @@ export async function PUT(
       );
     }
 
+    const hasFeaturedImageField =
+      Object.prototype.hasOwnProperty.call(
+        input,
+        "featuredImageUrl"
+      );
+
+    const featuredImageUrl =
+      input.featuredImageUrl?.trim() || null;
+
     await client.query(
       `
         UPDATE newsroom_articles
@@ -385,6 +445,10 @@ export async function PUT(
           is_featured = $4,
           scheduled_at = $5,
           updated_by = $6,
+          featured_image_url = CASE
+            WHEN $7::boolean THEN $8
+            ELSE featured_image_url
+          END,
           updated_at = NOW(),
           published_at = CASE
             WHEN $3 = 'published' THEN published_at
@@ -403,19 +467,29 @@ export async function PUT(
         featured,
         status === "scheduled" ? scheduledAt : null,
         newsroomUser.id,
+        hasFeaturedImageField,
+        featuredImageUrl,
       ]
     );
 
     for (const locale of ["en", "ti"] as Locale[]) {
       const translation = translations?.[locale];
+
       if (!translation) continue;
 
       const existingTranslation = await client.query(
         `
-          SELECT id, title, subtitle, slug, body,
-                 seo_title, seo_description
+          SELECT
+            id,
+            title,
+            subtitle,
+            slug,
+            body,
+            seo_title,
+            seo_description
           FROM newsroom_translations
-          WHERE article_id = $1 AND locale = $2
+          WHERE article_id = $1
+            AND locale = $2
           LIMIT 1
         `,
         [id, locale]
@@ -425,10 +499,12 @@ export async function PUT(
         translation.title?.trim() ?? "",
         translation.subtitle?.trim() ?? "",
         translation.slug?.trim() ?? "",
-        JSON.stringify(translation.body ?? {
-          type: "doc",
-          content: [],
-        }),
+        JSON.stringify(
+          translation.body ?? {
+            type: "doc",
+            content: [],
+          }
+        ),
         translation.seoTitle?.trim() ?? "",
         translation.seoDescription?.trim() ?? "",
       ];
@@ -438,7 +514,9 @@ export async function PUT(
 
         const revisionResult = await client.query(
           `
-            SELECT COALESCE(MAX(revision_number), 0) + 1 AS next_revision
+            SELECT
+              COALESCE(MAX(revision_number), 0) + 1
+                AS next_revision
             FROM newsroom_revisions
             WHERE translation_id = $1
           `,
@@ -491,7 +569,9 @@ export async function PUT(
               seo_title,
               seo_description
             )
-            VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, $8)
+            VALUES (
+              $1, $2, $3, $4, $5, $6::jsonb, $7, $8
+            )
           `,
           [id, locale, ...values]
         );
@@ -516,7 +596,10 @@ export async function PUT(
       );
     }
 
-    console.error("Newsroom article update failed:", error);
+    console.error(
+      "Newsroom article update failed:",
+      error
+    );
 
     return NextResponse.json(
       { error: "Unable to save the article." },
@@ -526,6 +609,10 @@ export async function PUT(
     client.release();
   }
 }
+
+/* =========================================================
+   PUBLICATION ACTIONS
+========================================================= */
 
 export async function PATCH(
   request: Request,
@@ -615,15 +702,16 @@ export async function PATCH(
         [id]
       );
 
-      const validTranslation = translationsResult.rows.some(
-        (translation) =>
-          typeof translation.title === "string" &&
-          translation.title.trim() &&
-          typeof translation.slug === "string" &&
-          translation.slug.trim() &&
-          isRichTextDocument(translation.body) &&
-          hasArticleContent(translation.body)
-      );
+      const validTranslation =
+        translationsResult.rows.some(
+          (translation) =>
+            typeof translation.title === "string" &&
+            translation.title.trim() &&
+            typeof translation.slug === "string" &&
+            translation.slug.trim() &&
+            isRichTextDocument(translation.body) &&
+            hasArticleContent(translation.body)
+        );
 
       if (!validTranslation) {
         await client.query("ROLLBACK");
@@ -670,11 +758,13 @@ export async function PATCH(
         SET
           status = $2,
           published_at = CASE
-            WHEN $2 = 'published' THEN COALESCE(published_at, NOW())
+            WHEN $2 = 'published'
+              THEN COALESCE(published_at, NOW())
             ELSE NULL
           END,
           archived_at = CASE
-            WHEN $2 = 'archived' THEN COALESCE(archived_at, NOW())
+            WHEN $2 = 'archived'
+              THEN COALESCE(archived_at, NOW())
             ELSE NULL
           END,
           scheduled_at = CASE
@@ -693,12 +783,23 @@ export async function PATCH(
     return NextResponse.json({
       success: true,
       status: nextStatus,
-      message: `Article ${action === "publish" ? "published" : action === "unpublish" ? "unpublished" : action === "archive" ? "archived" : "restored"} successfully.`,
+      message: `Article ${
+        action === "publish"
+          ? "published"
+          : action === "unpublish"
+            ? "unpublished"
+            : action === "archive"
+              ? "archived"
+              : "restored"
+      } successfully.`,
     });
   } catch (error) {
     await client.query("ROLLBACK");
 
-    console.error("Newsroom publication action failed:", error);
+    console.error(
+      "Newsroom publication action failed:",
+      error
+    );
 
     return NextResponse.json(
       { error: "Unable to update publication status." },
@@ -709,11 +810,16 @@ export async function PATCH(
   }
 }
 
+/* =========================================================
+   DELETE ARTICLE
+========================================================= */
+
 export async function DELETE(
   _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   await requireNewsroomAdmin();
+
   const { id } = await params;
 
   if (!isUuid(id)) {

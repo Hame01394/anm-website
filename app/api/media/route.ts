@@ -1,6 +1,5 @@
 
 import { NextResponse } from "next/server";
-import { connection } from "next/server";
 import { pool } from "@/lib/auth";
 
 const validCategories = [
@@ -13,8 +12,6 @@ const validCategories = [
 ];
 
 export async function GET(request: Request) {
-  await connection();
-
   try {
     const { searchParams } = new URL(request.url);
 
@@ -55,6 +52,7 @@ export async function GET(request: Request) {
           a.id,
           a.category_id AS category,
           a.published_at AS "publishedAt",
+          a.featured_image_url AS "featuredImageUrl",
           t.locale,
           t.title,
           t.subtitle,

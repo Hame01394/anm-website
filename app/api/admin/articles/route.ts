@@ -1,8 +1,8 @@
+
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/auth";
 import { requireNewsroomAdmin } from "@/lib/require-newsroom-admin";
 import type { PoolClient } from "pg";
-
 
 type TranslationInput = {
   title?: string;
@@ -17,6 +17,7 @@ type ArticleInput = {
   category: string;
   status: "draft" | "published" | "archived";
   featured: boolean;
+  featuredImageUrl?: string | null;
   translations: {
     en?: TranslationInput;
     ti?: TranslationInput;
@@ -48,10 +49,7 @@ function hasArticleContent(node: unknown): boolean {
 
   const item = node as Record<string, unknown>;
 
-  if (
-    item.type === "image" ||
-    item.type === "youtube"
-  ) {
+  if (item.type === "image" || item.type === "youtube") {
     return true;
   }
 
@@ -70,6 +68,22 @@ function hasArticleContent(node: unknown): boolean {
   return false;
 }
 
+function isValidFeaturedImageUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+
+    return (
+      url.protocol === "https:" &&
+      url.hostname === "drive.google.com" &&
+      url.pathname === "/uc" &&
+      url.searchParams.get("export") === "view" &&
+      /^[a-zA-Z0-9_-]+$/.test(url.searchParams.get("id") ?? "")
+    );
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
   let client: PoolClient | undefined;
   let transactionStarted = false;
@@ -86,6 +100,21 @@ export async function POST(request: Request) {
     ) {
       return NextResponse.json(
         { error: "Invalid article settings." },
+        { status: 400 }
+      );
+    }
+
+    const featuredImageUrl = input.featuredImageUrl ?? null;
+
+    if (
+      featuredImageUrl !== null &&
+      (
+        typeof featuredImageUrl !== "string" ||
+        !isValidFeaturedImageUrl(featuredImageUrl)
+      )
+    ) {
+      return NextResponse.json(
+        { error: "Invalid featured image URL." },
         { status: 400 }
       );
     }
@@ -132,9 +161,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const bodySize = JSON.stringify(content.body).length;
-
-      if (bodySize > 1_000_000) {
+      if (JSON.stringify(content.body).length > 1_000_000) {
         return NextResponse.json(
           { error: "The article content is too large." },
           { status: 400 }
@@ -171,6 +198,7 @@ export async function POST(request: Request) {
         category_id,
         status,
         is_featured,
+        featured_image_url,
         author_id,
         created_by,
         updated_by,
@@ -182,8 +210,9 @@ export async function POST(request: Request) {
         $2,
         $3,
         $4,
-        $4,
-        $4,
+        $5,
+        $5,
+        $5,
         CASE WHEN $2 = 'published' THEN NOW() ELSE NULL END,
         CASE WHEN $2 = 'archived' THEN NOW() ELSE NULL END
       )
@@ -192,6 +221,7 @@ export async function POST(request: Request) {
         input.category,
         input.status,
         input.featured,
+        featuredImageUrl,
         newsroomUser.id,
       ]
     );
