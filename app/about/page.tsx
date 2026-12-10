@@ -116,7 +116,7 @@ const executiveResponsibilities: Record<
     location: "Germany",
   },
   "Asmerom Tesfahuney": {
-    role: "Foreign Affairs",
+    role: "International Relations Affairs",
     responsibility: "International relations and external engagement.",
     location: "United Kingdom",
   },
