@@ -43,7 +43,7 @@ const departments = [
   {
     leader: "Semere Tekle",
     image: "/images/semere-leader.png",
-    title: "Defence & Security Policy and Programs",
+    title: "Defence Policy and Programs",
     responsibility: "National defence and security policy.",
     location: "Israel",
   },
