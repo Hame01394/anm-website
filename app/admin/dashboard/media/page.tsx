@@ -13,9 +13,11 @@ type MediaType = "event" | "video" | "coverage";
 type Status = "draft" | "published" | "archived";
 
 type Photo = {
+  id?: string;
   imageUrl: string;
   caption: string;
   altText: string;
+  sortOrder?: number;
 };
 
 type UploadEntry = {
@@ -40,8 +42,12 @@ type MediaItem = {
   publication_date?: string | null;
   location?: string | null;
   vimeo_url?: string | null;
+  thumbnail_url?: string | null;
   article_url?: string | null;
   publisher?: string | null;
+  author?: string | null;
+  image_url?: string | null;
+  featured_image_url?: string | null;
   photos?: Photo[];
 };
 
@@ -98,6 +104,11 @@ const coverageCategories = [
   ["other", "Other Coverage"],
 ];
 
+function dateForInput(value?: string | null) {
+  if (!value) return "";
+  return String(value).slice(0, 10);
+}
+
 export default function MediaAdminPage() {
   const [tab, setTab] = useState<MediaType>("event");
   const [form, setForm] = useState(emptyForm);
@@ -111,6 +122,9 @@ export default function MediaAdminPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [uploadQueue, setUploadQueue] = useState<UploadEntry[]>([]);
+
+  // The ID of the record currently being edited.
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   const items =
     tab === "event" ? events : tab === "video" ? videos : coverage;
@@ -173,15 +187,67 @@ export default function MediaAdminPage() {
     }));
   }
 
+  function resetEditor() {
+    setForm(emptyForm);
+    setPhotos([]);
+    setUploadQueue([]);
+    setEditingId(null);
+    setError("");
+    setMessage("");
+  }
+
   function changeTab(nextTab: MediaType) {
     if (uploading || saving) return;
 
     setTab(nextTab);
-    setForm(emptyForm);
-    setPhotos([]);
+    resetEditor();
+  }
+
+  // Load an existing record into the form.
+  function editItem(item: MediaItem) {
+    if (uploading || saving) return;
+
+    const recordDate =
+      item.event_date ||
+      item.video_date ||
+      item.publication_date ||
+      "";
+
+    setForm({
+      title: item.title || "",
+      slug: item.slug || "",
+      category: item.category || "other",
+      status: item.status || "draft",
+      date: dateForInput(recordDate),
+      location: item.location || "",
+      description: item.description || "",
+      vimeoUrl: item.vimeo_url || "",
+      thumbnailUrl: item.thumbnail_url || "",
+      publisher: item.publisher || "",
+      articleUrl: item.article_url || "",
+      author: item.author || "",
+      imageUrl: item.image_url || "",
+      featuredImageUrl: item.featured_image_url || "",
+    });
+
+    setPhotos(
+      (item.photos || []).map((photo) => ({
+        imageUrl: photo.imageUrl,
+        caption: photo.caption || "",
+        altText: photo.altText || "",
+        id: photo.id,
+        sortOrder: photo.sortOrder,
+      }))
+    );
+
     setUploadQueue([]);
+    setEditingId(item.id);
     setError("");
-    setMessage("");
+    setMessage(`Editing: ${item.title}`);
+
+    document
+      .getElementById("media-editor")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // Upload one photograph using a resumable Google Drive session.
@@ -199,7 +265,6 @@ export default function MediaAdminPage() {
       )
     );
 
-    // Step 1: Request a resumable upload session.
     const initResponse = await fetch(
       "/api/admin/media/upload?action=init",
       {
@@ -227,7 +292,6 @@ export default function MediaAdminPage() {
 
     const uploadUrl = initResult.uploadUrl as string;
 
-    // Step 2: Upload the photograph in 4 MB chunks.
     for (
       let start = 0;
       start < entry.size;
@@ -272,7 +336,6 @@ export default function MediaAdminPage() {
         )
       );
 
-      // Step 3: Save the completed photo into the event form.
       if (result.complete) {
         if (!result.url) {
           throw new Error(
@@ -311,11 +374,8 @@ export default function MediaAdminPage() {
     );
   }
 
-  // Add a batch of photographs to the upload queue.
   async function uploadPhotos(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files || []);
-
-    // Allow the same files to be selected again later.
     event.target.value = "";
 
     if (!files.length) return;
@@ -365,7 +425,6 @@ export default function MediaAdminPage() {
     let failed = entries.length - validEntries.length;
 
     try {
-      // Sequential uploads prevent overwhelming Google Drive or Vercel.
       for (const entry of validEntries) {
         try {
           await uploadOnePhoto(entry);
@@ -404,7 +463,6 @@ export default function MediaAdminPage() {
     }
   }
 
-  // Retry only the selected failed photograph.
   async function retryPhoto(id: string) {
     const entry = uploadQueue.find((item) => item.id === id);
 
@@ -490,7 +548,9 @@ export default function MediaAdminPage() {
 
       if (tab === "event") {
         if (!photos.length) {
-          throw new Error("Upload at least one event photograph.");
+          throw new Error(
+            "An event gallery must contain at least one photograph."
+          );
         }
 
         payload.location = form.location;
@@ -511,8 +571,15 @@ export default function MediaAdminPage() {
         payload.imageUrl = form.imageUrl;
       }
 
-      const response = await fetch("/api/admin/media", {
-        method: "POST",
+      // Edit uses PATCH. New records continue to use POST.
+      const isEditing = Boolean(editingId);
+
+      const url = isEditing
+        ? `/api/admin/media/${editingId}`
+        : "/api/admin/media";
+
+      const response = await fetch(url, {
+        method: isEditing ? "PATCH" : "POST",
         headers: {
           "Content-Type": "application/json",
         },
@@ -522,13 +589,24 @@ export default function MediaAdminPage() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "Unable to save.");
+        throw new Error(
+          result.error ||
+            (isEditing
+              ? "Unable to update record."
+              : "Unable to save record.")
+        );
       }
 
       setForm(emptyForm);
       setPhotos([]);
       setUploadQueue([]);
-      setMessage("Media record saved successfully.");
+      setEditingId(null);
+
+      setMessage(
+        isEditing
+          ? "Media record updated successfully."
+          : "Media record created successfully."
+      );
 
       await loadMedia();
     } catch (err) {
@@ -563,6 +641,10 @@ export default function MediaAdminPage() {
 
       if (!response.ok) {
         throw new Error(result.error || "Delete failed.");
+      }
+
+      if (editingId === id) {
+        resetEditor();
       }
 
       await loadMedia();
@@ -646,21 +728,36 @@ export default function MediaAdminPage() {
         )}
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,.85fr)]">
-          <section className="border border-[#142b45]/15 bg-white p-6">
-            <h2 className="mb-2 text-xl font-semibold">
-              {tab === "event"
-                ? "Create an event gallery"
-                : tab === "video"
-                  ? "Add a Vimeo video"
-                  : "Add external media coverage"}
-            </h2>
+          <section
+            id="media-editor"
+            className="scroll-mt-6 border border-[#142b45]/15 bg-white p-6"
+          >
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-xl font-semibold">
+                {editingId
+                  ? "Edit media record"
+                  : tab === "event"
+                    ? "Create an event gallery"
+                    : tab === "video"
+                      ? "Add a Vimeo video"
+                      : "Add external media coverage"}
+              </h2>
+
+              {editingId && (
+                <span className="border border-[#c9a45c] bg-[#f8f5ed] px-3 py-1 text-xs font-bold text-[#142b45]">
+                  EDITING
+                </span>
+              )}
+            </div>
 
             <p className="mb-6 text-sm text-[#142b45]/55">
-              {tab === "event"
-                ? "Create a separate collection for each ANM event or activity."
-                : tab === "video"
-                  ? "Add interviews, speeches and video recordings."
-                  : "Add articles, reports and interviews published about ANM."}
+              {editingId
+                ? "Update the information below and save your changes. The existing record will be updated."
+                : tab === "event"
+                  ? "Create a separate collection for each ANM event or activity."
+                  : tab === "video"
+                    ? "Add interviews, speeches and video recordings."
+                    : "Add articles, reports and interviews published about ANM."}
             </p>
 
             <form onSubmit={save} className="space-y-5">
@@ -753,7 +850,23 @@ export default function MediaAdminPage() {
                       onChange={(e) =>
                         update("location", e.target.value)
                       }
-                      placeholder="e.g. Moshav, Southern Israel"
+                      placeholder="e.g. Jerusalem"
+                    />
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>
+                      Featured photograph URL (optional)
+                    </label>
+
+                    <input
+                      type="url"
+                      className={inputClass}
+                      value={form.featuredImageUrl}
+                      onChange={(e) =>
+                        update("featuredImageUrl", e.target.value)
+                      }
+                      placeholder="Leave blank to use the first photograph"
                     />
                   </div>
 
@@ -778,7 +891,6 @@ export default function MediaAdminPage() {
                     </p>
                   </div>
 
-                  {/* Upload queue and progress */}
                   {uploadQueue.length > 0 && (
                     <div className="border border-[#142b45]/10 bg-[#f8f5ed] p-4">
                       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -890,13 +1002,18 @@ export default function MediaAdminPage() {
                     <div className="border border-[#142b45]/10 bg-[#f8f5ed] p-4">
                       <div className="mb-4 flex items-center justify-between">
                         <h3 className="text-sm font-bold">
-                          Uploaded photographs
+                          Event photographs
                         </h3>
 
                         <span className="text-xs text-[#142b45]/55">
                           {photos.length} images
                         </span>
                       </div>
+
+                      <p className="mb-4 text-xs text-[#142b45]/55">
+                        Existing photographs are retained when editing.
+                        Remove any photograph you no longer want in this gallery.
+                      </p>
 
                       <div className="space-y-4">
                         {photos.map((photo, index) => (
@@ -941,12 +1058,13 @@ export default function MediaAdminPage() {
 
                               <button
                                 type="button"
+                                disabled={uploading || saving}
                                 onClick={() =>
                                   setPhotos((current) =>
                                     current.filter((_, i) => i !== index)
                                   )
                                 }
-                                className="text-xs font-bold text-red-700 hover:underline"
+                                className="shrink-0 text-xs font-bold text-red-700 hover:underline disabled:opacity-40"
                               >
                                 Remove
                               </button>
@@ -1082,23 +1200,41 @@ export default function MediaAdminPage() {
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={
-                  saving ||
-                  uploading ||
-                  (tab === "event" && failedCount > 0)
-                }
-                className="w-full bg-[#142b45] px-6 py-4 text-sm font-bold uppercase tracking-wider text-white hover:bg-[#203d5c] disabled:opacity-50"
-              >
-                {saving
-                  ? "Saving..."
-                  : uploading
-                    ? "Uploading photographs..."
-                    : tab === "event"
-                      ? "Save event gallery"
-                      : "Save media record"}
-              </button>
+              <div className="space-y-3">
+                <button
+                  type="submit"
+                  disabled={
+                    saving ||
+                    uploading ||
+                    (tab === "event" &&
+                      (failedCount > 0 || photos.length === 0))
+                  }
+                  className="w-full bg-[#142b45] px-6 py-4 text-sm font-bold uppercase tracking-wider text-white hover:bg-[#203d5c] disabled:opacity-50"
+                >
+                  {saving
+                    ? editingId
+                      ? "Updating..."
+                      : "Saving..."
+                    : uploading
+                      ? "Uploading photographs..."
+                      : editingId
+                        ? "Update media record"
+                        : tab === "event"
+                          ? "Save event gallery"
+                          : "Save media record"}
+                </button>
+
+                {editingId && (
+                  <button
+                    type="button"
+                    disabled={saving || uploading}
+                    onClick={resetEditor}
+                    className="w-full border border-[#142b45]/25 bg-white px-6 py-3 text-sm font-bold text-[#142b45] hover:border-[#c9a45c] disabled:opacity-50"
+                  >
+                    Cancel editing
+                  </button>
+                )}
+              </div>
             </form>
           </section>
 
@@ -1111,7 +1247,8 @@ export default function MediaAdminPage() {
               <button
                 type="button"
                 onClick={loadMedia}
-                className="border border-[#142b45]/20 bg-white px-3 py-2 text-xs font-bold"
+                disabled={loading || uploading || saving}
+                className="border border-[#142b45]/20 bg-white px-3 py-2 text-xs font-bold disabled:opacity-50"
               >
                 Refresh
               </button>
@@ -1130,10 +1267,14 @@ export default function MediaAdminPage() {
                 {items.map((item) => (
                   <article
                     key={item.id}
-                    className="border border-[#142b45]/15 bg-white p-5"
+                    className={`border bg-white p-5 ${
+                      editingId === item.id
+                        ? "border-[#c9a45c] ring-1 ring-[#c9a45c]"
+                        : "border-[#142b45]/15"
+                    }`}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-xs font-bold uppercase tracking-wider text-[#c9a45c]">
                           {item.category.replace(/-/g, " ")}
                         </p>
@@ -1142,7 +1283,7 @@ export default function MediaAdminPage() {
                           {item.title}
                         </h3>
 
-                        <p className="mt-2 text-xs text-[#142b45]/55">
+                        <p className="mt-2 break-all text-xs text-[#142b45]/55">
                           {item.status} · {item.slug}
                         </p>
 
@@ -1153,13 +1294,9 @@ export default function MediaAdminPage() {
                         )}
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => deleteItem(item.id)}
-                        className="text-xs font-bold text-red-700 hover:underline"
-                      >
-                        Delete
-                      </button>
+                      <span className="shrink-0 border border-[#142b45]/10 px-2 py-1 text-[10px] font-bold uppercase text-[#142b45]/60">
+                        {item.status}
+                      </span>
                     </div>
 
                     {tab === "event" && (
@@ -1189,6 +1326,32 @@ export default function MediaAdminPage() {
                         Open external article
                       </a>
                     )}
+
+                    <div className="mt-5 flex items-center gap-3 border-t border-[#142b45]/10 pt-4">
+                      <button
+                        type="button"
+                        disabled={uploading || saving}
+                        onClick={() => editItem(item)}
+                        className="border border-[#142b45] bg-[#142b45] px-4 py-2 text-xs font-bold text-white hover:bg-[#203d5c] disabled:opacity-50"
+                      >
+                        Edit
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={uploading || saving}
+                        onClick={() => void deleteItem(item.id)}
+                        className="border border-red-200 px-4 py-2 text-xs font-bold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                      >
+                        Delete
+                      </button>
+
+                      {editingId === item.id && (
+                        <span className="ml-auto text-xs font-semibold text-[#9a762e]">
+                          Currently editing
+                        </span>
+                      )}
+                    </div>
                   </article>
                 ))}
               </div>
