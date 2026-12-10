@@ -50,7 +50,7 @@ const departments = [
   {
     leader: "Efrem Teklu",
     image: "/images/efrem-leader.png",
-    title: "Organization",
+    title: "Organizational affairs",
     responsibility: "Organizational development and coordination.",
     location: "Israel",
   },
