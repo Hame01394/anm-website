@@ -42,7 +42,7 @@ export async function getGoogleDriveAccessToken() {
   return result.access_token as string;
 }
 
-async function getOrCreateMediaFolder(accessToken: string) {
+export async function getOrCreateMediaFolder(accessToken: string) {
   const folderName = "ANM Website Media";
 
   const searchParams = new URLSearchParams({

@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     await requireNewsroomAdmin(request.headers);
 
     const formData = await request.formData();
-    const file = formData.get("image");
+    const file = formData.get("file");
 
     if (!(file instanceof File)) {
       return NextResponse.json(
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
 
     if (file.size === 0 || file.size > MAX_FILE_SIZE) {
       return NextResponse.json(
-        { error: "The image must be smaller than 5 MB." },
+        { error: "Each image must be 5 MB or smaller." },
         { status: 400 }
       );
     }
@@ -49,14 +49,14 @@ export async function POST(request: Request) {
       fileId: uploaded.id,
     });
   } catch (error) {
-    console.error("Featured image upload failed:", error);
+    console.error("Media photo upload failed:", error);
 
     return NextResponse.json(
       {
         error:
           error instanceof Error
             ? error.message
-            : "Unable to upload the featured image.",
+            : "Unable to upload the event photo.",
       },
       { status: 500 }
     );
