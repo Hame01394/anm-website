@@ -163,11 +163,38 @@ function MediaImage({
 }
 
 function getVimeoEmbedUrl(value: string) {
-  const match = value.match(/(?:vimeo\.com\/(?:video\/)?)(\d+)/);
+  try {
+    const parsed = new URL(value);
+    const match = parsed.pathname.match(/(?:video\/)?(\d+)/);
 
-  if (!match) return null;
+    if (!match) return null;
 
-  return `https://player.vimeo.com/video/${match[1]}`;
+    const videoId = match[1];
+
+    // Preserve the privacy hash for unlisted Vimeo videos.
+    const privacyHash = parsed.searchParams.get("h");
+
+    const embedUrl = new URL(
+      `https://player.vimeo.com/video/${videoId}`
+    );
+
+    if (privacyHash) {
+      embedUrl.searchParams.set("h", privacyHash);
+    }
+
+    embedUrl.searchParams.set("controls", "0");
+    embedUrl.searchParams.set("title", "0");
+    embedUrl.searchParams.set("byline", "0");
+    embedUrl.searchParams.set("portrait", "0");
+    embedUrl.searchParams.set("badge", "0");
+    embedUrl.searchParams.set("autopause", "0");
+    embedUrl.searchParams.set("loop", "1");
+    embedUrl.searchParams.set("dnt", "1");
+
+    return embedUrl.toString();
+  } catch {
+    return null;
+  }
 }
 
 function SectionHeading({
@@ -623,12 +650,14 @@ export default function MediaContent() {
                           {embedUrl ? (
                             <div className="relative aspect-video bg-[#142b45]">
                               <iframe
-                                src={embedUrl}
-                                title={video.title}
-                                className="absolute inset-0 h-full w-full"
-                                allow="autoplay; fullscreen; picture-in-picture"
-                                allowFullScreen
-                              />
+  src={embedUrl}
+  title={video.title}
+  className="absolute inset-0 h-full w-full"
+  allow="fullscreen; picture-in-picture"
+  allowFullScreen
+  loading="lazy"
+  referrerPolicy="strict-origin-when-cross-origin"
+/>
                             </div>
                           ) : (
                             <MediaImage
