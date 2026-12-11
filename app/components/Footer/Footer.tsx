@@ -71,7 +71,7 @@ export default function Footer() {
               <span className="mt-1 block max-w-xs text-xs font-semibold tracking-wide text-white">
                 {isTigrinya
                   ? "ምንቅስቓስ ሃገራዊ ኣጋኣዝያን"
-                  : "TIGRINYA NATIONAL MOVEMENT"}
+                  : "AGA'AZIAN NATIONAL MOVEMENT"}
               </span>
             </Link>
 

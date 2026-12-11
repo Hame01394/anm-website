@@ -38,8 +38,8 @@ export const auth = betterAuth({
   },
   trustedOrigins: [
     "http://localhost:3000",
-    "https://Aga'azianmovement.com",
-    "https://www.Aga'azianmovement.com",
+    "https://agazianmovement.com",
+    "https://www.agazianmovement.com",
   ],
   session: {
     expiresIn: 60 * 60 * 24 * 7,
