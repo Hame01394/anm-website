@@ -601,9 +601,9 @@ export default function AboutPage() {
               </span>
             </a>
 
-            {/* ZENA AGAZIAN */}
+            {/* ZENA Aga'azian */}
             <a
-              href="https://www.zenaagazian.com/"
+              href="https://www.zenaAga'azian.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex h-full flex-col border border-gray-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#c9a45c] sm:p-8"
@@ -613,7 +613,7 @@ export default function AboutPage() {
               </p>
 
               <h4 className="mt-3 text-xl font-extrabold text-[#142b45] sm:text-2xl">
-                Zena Agazian – ዜና ኣግኣዝያን
+                Zena Aga'azian – ዜና ኣግኣዝያን
               </h4>
 
               <p className="mt-3 flex-1 text-xs leading-6 text-gray-600 sm:text-sm sm:leading-7">
@@ -623,7 +623,7 @@ export default function AboutPage() {
               </p>
 
               <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#c9a45c] transition group-hover:text-[#142b45]">
-                Visit Zena Agazian <span aria-hidden="true">→</span>
+                Visit Zena Aga'azian <span aria-hidden="true">→</span>
               </span>
             </a>
 

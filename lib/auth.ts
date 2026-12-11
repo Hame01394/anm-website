@@ -1,4 +1,4 @@
-﻿
+
 import { betterAuth } from "better-auth";
 import { Pool } from "pg";
 import { PostgresDialect } from "kysely";
@@ -38,8 +38,8 @@ export const auth = betterAuth({
   },
   trustedOrigins: [
     "http://localhost:3000",
-    "https://agazianmovement.com",
-    "https://www.agazianmovement.com",
+    "https://Aga'azianmovement.com",
+    "https://www.Aga'azianmovement.com",
   ],
   session: {
     expiresIn: 60 * 60 * 24 * 7,

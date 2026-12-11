@@ -82,7 +82,7 @@ export default function ChairpersonPage() {
 
               <p>
                 Dr. Habtom Mehari Ghebrezghiabher is the Founder and
-                Chairperson of the Agazian National Movement (ANM),
+                Chairperson of the Aga'azian National Movement (ANM),
                 established to fill Eritrea's leadership vacuum and
                 provide the Tigrinya nation with a clear political
                 direction and a national vision.
@@ -171,7 +171,7 @@ export default function ChairpersonPage() {
 
               <p>
                 Based in Jerusalem, Ghebrezghiabher is dedicated 
-                to building the Agazian National Movement into a 
+                to building the Aga'azian National Movement into a 
                 vehicle for ending corrupt and incompetent rule 
                 and establishing Eritrea as the official national 
                 state of the Tigrinya nation—advancing direct democracy, 
