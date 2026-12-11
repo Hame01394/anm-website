@@ -674,8 +674,8 @@ export default function MediaContent() {
               <section>
                 <SectionHeading
                   eyebrow="External Publications"
-                  title="Articles About ANM"
-                  description="External reporting, interviews, commentary and publications about the Aga'azian National Movement."
+                  title="ANM in International Media"
+                  description="International media coverage, interviews, commentary and publications featuring or authored by the Aga'azian National Movement."
                 />
 
                 {coverage.length === 0 ? (
