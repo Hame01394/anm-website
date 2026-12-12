@@ -160,107 +160,135 @@ const futureTopics: FutureTopic[] = [
 ];
 
 const visionTargets: Record<string, VisionTarget[]> = {
-  industrialization: [
-    {
-      value: "30%",
-      label: "Manufacturing GDP",
-      detail: "Share of national economy",
-      color: "#c9a45c",
-    },
-    {
-      value: "500K",
-      label: "Industrial jobs",
-      detail: "New skilled employment",
-      color: "#65a9d5",
-    },
-    {
-      value: "10",
-      label: "Industrial zones",
-      detail: "Across strategic regions",
-      color: "#70b99a",
-    },
-    {
-      value: "$10B",
-      label: "Industrial exports",
-      detail: "Annual export ambition",
-      color: "#ad91d8",
-    },
-    {
-      value: "80%",
-      label: "Local processing",
-      detail: "Domestic value addition",
-      color: "#df7770",
-    },
-    {
-      value: "100%",
-      label: "Reliable industrial power",
-      detail: "Electricity access for industry",
-      color: "#dfaa64",
-    },
-    {
-      value: "50K",
-      label: "Industrial enterprises",
-      detail: "Businesses and producers",
-      color: "#8bb5d9",
-    },
-    {
-      value: "5",
-      label: "Major industrial corridors",
-      detail: "Integrated production networks",
-      color: "#c9a45c",
-    },
-  ],
+   
+industrialization: [
+  {
+    value: "$300B",
+    label: "Manufacturing Value Added",
+    detail: "Long-term 2040 manufacturing ambition",
+    color: "#c9a45c",
+  },
+  {
+    value: "15M+",
+    label: "Manufacturing Workforce",
+    detail: "Regional and domestic workers employed in manufacturing",
+    color: "#65a9d5",
+  },
+  {
+    value: "$400B",
+    label: "Manufacturing Exports",
+    detail: "Annual exports of manufactured goods to global markets",
+    color: "#70b99a",
+  },
+  {
+    value: "90%",
+    label: "Export-Oriented Production",
+    detail: "Target share of manufactured output destined for export markets",
+    color: "#ad91d8",
+  },
+  {
+    value: "10K",
+    label: "International Specialists",
+    detail: "Engineers, technicians and industrial management experts",
+    color: "#df7770",
+  },
+  {
+    value: "24/7",
+    label: "Continuous Production",
+    detail: "Round-the-clock factory operations using rotating shifts",
+    color: "#dfaa64",
+  },
+  {
+    value: "50K",
+    label: "Industrial Enterprises",
+    detail: "Factories, manufacturers and production businesses",
+    color: "#8bb5d9",
+  },
+  {
+    value: "50",
+    label: "Industrial Zones",
+    detail: "Specialized manufacturing and production hubs",
+    color: "#c9a45c",
+  },
+  {
+    value: "10",
+    label: "Industrial Corridors",
+    detail: "Integrated manufacturing, logistics and export networks",
+    color: "#70b99a",
+  },
+  {
+    value: "85–90%",
+    label: "Capacity Utilization",
+    detail: "Target average utilization of installed manufacturing capacity",
+    color: "#ad91d8",
+  },
+],
 
-  "modern-cities": [
-    {
-      value: "1M",
-      label: "New homes",
-      detail: "Modern and affordable housing",
-      color: "#c9a45c",
-    },
-    {
-      value: "100%",
-      label: "Clean water access",
-      detail: "Reliable urban water supply",
-      color: "#65a9d5",
-    },
-    {
-      value: "100%",
-      label: "Sanitation coverage",
-      detail: "Modern sanitation services",
-      color: "#70b99a",
-    },
-    {
-      value: "90%",
-      label: "Public transport access",
-      detail: "Connected urban communities",
-      color: "#ad91d8",
-    },
-    {
-      value: "14",
-      label: "Modern urban centres",
-      detail: "Planned metropolitan cities",
-      color: "#df7770",
-    },
-    {
-      value: "100%",
-      label: "Reliable electricity",
-      detail: "Universal urban access",
-      color: "#dfaa64",
-    },
-    {
-      value: "1,000",
-      label: "Public green spaces",
-      detail: "Parks and community spaces",
-      color: "#8bb5d9",
-    },
-    {
-      value: "100%",
-      label: "Digital urban services",
-      detail: "Smart municipal infrastructure",
-      color: "#c9a45c",
-    },
-  ],
+
+  
+"modern-cities": [
+  {
+    value: "2.25M",
+    label: "Homes required",
+    detail: "Housing for 9 million peoplee",
+    color: "#c9a45c",
+  },
+  {
+    value: "20,000",
+    label: "People per km²",
+    detail: "Average density across the urban area",
+    color: "#df7770",
+  },
+  {
+    value: "57,143",
+    label: "People per km² developed",
+    detail: "Density across developed land.",
+    color: "#ad91d8",
+  },
+  {
+    value: "65%",
+    label: "Green and open space",
+    detail: "Parks, gardens, and green corridors",
+    color: "#70b99a",
+  },
+  {
+    value: "100%",
+    label: "Clean water access",
+    detail: "Reliable water for every home",
+    color: "#65a9d5",
+  },
+  {
+    value: "100%",
+    label: "Sanitation coverage",
+    detail: "Modern sanitation and wastewater systems",
+    color: "#70b99a",
+  },
+  {
+    value: "100%",
+    label: "Public transport access",
+    detail: "Reliable and affordable public transport",
+    color: "#ad91d8",
+  },
+  {
+    value: "100%",
+    label: "Reliable electricity",
+    detail: "Universal access to dependable electricity",
+    color: "#dfaa64",
+  },
+  {
+    value: "1,000+",
+    label: "Public green spaces",
+    detail: "Parks, playgrounds, gardens and community recreation areas",
+    color: "#8bb5d9",
+  },
+  {
+    value: "100%",
+    label: "Digital urban services",
+    detail: "Smart municipal infrastructure and accessible online services",
+    color: "#c9a45c",
+  },
+],
+
 
   "ports-airports": [
     {
@@ -884,46 +912,49 @@ useEffect(() => {
 {/* NATIONAL VISION TARGETS FOR ALL SECTIONS */}
 
 <div className="px-3 py-2 sm:p-8">
-  {/* Mobile: horizontal swipeable data */}
+  {/* Mobile: one row, swipe horizontally to see all targets */}
   <div
-    className="-mx-3 flex snap-x snap-mandatory gap-0 overflow-x-auto px-3 pb-2 sm:hidden"
+    className="-mx-3 flex snap-x snap-mandatory gap-0 overflow-x-auto px-3 pb-3 sm:hidden"
     style={{ scrollbarWidth: "thin" }}
   >
-    {activeTargets.map((item) => (
+    {activeTargets.map((item, index) => (
       <div
         key={item.label}
-        className="w-[125px] shrink-0 snap-start border-r border-[#142b45]/15 px-2 text-center first:pl-1 last:border-r-0"
+        className={[
+          "w-[75vw] shrink-0 snap-start px-4 text-center",
+          index > 0 ? "border-l border-[#142b45]/15" : "",
+        ].join(" ")}
       >
         <div
-          className="text-2xl font-extrabold tracking-tight"
+          className="text-3xl font-extrabold tracking-tight"
           style={{ color: item.color }}
         >
           {item.value}
         </div>
 
-        <h4 className="mt-1 text-xs font-bold leading-4 text-[#142b45]">
+        <h4 className="mt-2 text-sm font-bold leading-5 text-[#142b45]">
           {item.label}
         </h4>
 
-        <p className="mt-1 text-[10px] leading-4 text-[#64748b]">
+        <p className="mt-1 text-xs leading-5 text-[#64748b]">
           {item.detail}
         </p>
       </div>
     ))}
   </div>
 
-  {/* Desktop: retain the four-column layout */}
-  <div className="hidden grid-cols-4 gap-y-3 sm:grid">
+  {/* Desktop: five columns */}
+  <div className="hidden grid-cols-5 gap-y-8 sm:grid">
     {activeTargets.map((item, index) => (
       <div
         key={item.label}
         className={[
-          "min-w-0 px-3 text-center sm:px-5",
-          index % 4 !== 0
+          "min-w-0 px-3 text-center sm:px-4",
+          index % 5 !== 0
             ? "border-l border-[#142b45]/15"
             : "",
-          index >= 4
-            ? "border-t border-[#142b45]/15 pt-3"
+          index >= 5
+            ? "border-t border-[#142b45]/15 pt-6"
             : "",
         ].join(" ")}
       >
@@ -934,7 +965,7 @@ useEffect(() => {
           {item.value}
         </div>
 
-        <h4 className="mt-1 text-sm font-bold leading-5 text-[#142b45] sm:text-base">
+        <h4 className="mt-2 text-sm font-bold leading-5 text-[#142b45]">
           {item.label}
         </h4>
 
@@ -945,6 +976,7 @@ useEffect(() => {
     ))}
   </div>
 </div>
+
 
         {/* DEVELOPMENT TOPICS */}
 
