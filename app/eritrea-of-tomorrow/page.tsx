@@ -253,7 +253,7 @@ function NationalFrameworkHeading() {
   return (
     <section className="w-full border-b border-[#e7e0d3] bg-white px-5 py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-7xl text-center">
-        <SectionLabel>ERITREA OF TOMORROW</SectionLabel>
+        <SectionLabel>ERITREA 2040</SectionLabel>
 
         <h2 className="text-3xl font-bold leading-tight text-[#142b45] md:text-5xl">
           Trustworthy Institutions. A Strong Economy. A Proud Nation.
@@ -678,7 +678,7 @@ function PillarSection({
 
               <div className="absolute bottom-6 left-6 md:bottom-8 md:left-10">
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#e2c47e]">
-                  Eritrea of Tomorrow
+                  Eritrea 2040
                 </span>
               </div>
             </div>
@@ -754,7 +754,7 @@ export default function EritreaOfTomorrow() {
 
     <iframe
       src="https://player.vimeo.com/video/1253126362?autoplay=1&muted=1&loop=1&controls=1&title=0&byline=0&portrait=0&playsinline=1"
-      title="Eritrea of Tomorrow — Aga'azian National Movement"
+      title="Eritrea 2040 — Aga'azian National Movement"
       className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
       allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
       allowFullScreen

@@ -20,7 +20,7 @@
 [35mapp/components/Navigation/Navigation.tsx[m[36m:[m[32m176[m[36m:[m                : "[1;31mAga'azian National Movement[m"}
 [35mapp/components/NewsMedia.tsx[m[36m:[m[32m104[m[36m:[m              the [1;31mAga'azian National Movement[m.
 [35mapp/components/VisionPillars.tsx[m[36m:[m[32m102[m[36m:[m      Four pillars express the [1;31mAga'azian National Movement[m's principles, guide our mission, and shape our vision for Eritrea's future.
-[35mapp/eritrea-of-tomorrow/page.tsx[m[36m:[m[32m757[m[36m:[m      title="Eritrea of Tomorrow — [1;31mAga'azian National Movement[m"
+[35mapp/eritrea-of-tomorrow/page.tsx[m[36m:[m[32m757[m[36m:[m      title="Eritrea 2040 — [1;31mAga'azian National Movement[m"
 [35mapp/foreign-policy/page.tsx[m[36m:[m[32m293[m[36m:[m            [1;31mAga'azian National Movement[m
 [35mapp/layout.tsx[m[36m:[m[32m27[m[36m:[m    default: "[1;31mAga'azian National Movement[m | ANM",
 [35mapp/layout.tsx[m[36m:[m[32m28[m[36m:[m    template: "%s | [1;31mAga'azian National Movement[m",

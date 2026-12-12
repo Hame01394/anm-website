@@ -32,7 +32,7 @@ const menus: NavigationMenu[] = [
     items: [],
   },
   {
-    title: "Eritrea of Tomorrow",
+    title: "Eritrea 2040",
     titleTi: "ኤርትራ ናይ ጽባሕ",
     href: "/eritrea-of-tomorrow",
     items: [],
