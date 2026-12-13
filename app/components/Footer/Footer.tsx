@@ -134,19 +134,19 @@ export default function Footer() {
             {/* Official email addresses */}
             <div className="mt-3 space-y-2">
               <a
-                href="mailto:info@Aga'azianmovement.com"
+                href="mailto:info@agazianmovement.com"
                 className="block text-xs text-white/75 transition-colors hover:text-[#c9a45c]"
               >
                 <span className="font-semibold text-white">Info:</span>{" "}
-                info@Aga'azianmovement.com
+                info@agazianmovement.com
               </a>
 
               <a
-                href="mailto:membership@Aga'azianmovement.com"
+                href="mailto:membership@agazianmovement.com"
                 className="block text-xs text-white/75 transition-colors hover:text-[#c9a45c]"
               >
                 <span className="font-semibold text-white">Membership:</span>{" "}
-                membership@Aga'azianmovement.com
+                membership@agazianmovement.com
               </a>
             </div>
 
