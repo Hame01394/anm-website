@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Age: 0
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Content-Type: text/html; charset=utf-8
+Date: Sun, 13 Dec 2026 21:26:06 GMT
+Link: </_next/static/immutable/media/07a39a8a4660cc7c-s.p.1v5bejj26fx9h.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/immutable/media/1d7d2503c8b27c80-s.p.44-q1xqq8z8g2.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/immutable/media/605ce01b664af129-s.p.0zr6hhvz-h9nw.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </images/menorah.png.png>; rel=preload; as="image", </_next/static/immutable/chunks/3pea8oh_ejj9z.css>; rel=preload; as="style", </_next/static/immutable/chunks/24eapc7lyiwai.css>; rel=preload; as="style"
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+X-Matched-Path: /media/[slug]
+X-Powered-By: Next.js
+X-Vercel-Cache: BYPASS
+X-Vercel-Id: fra1::iad1::bnh5q-1797197165114-57073a93a144
+Transfer-Encoding: chunked
+

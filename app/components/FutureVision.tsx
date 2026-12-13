@@ -291,157 +291,181 @@ industrialization: [
 
 
   "ports-airports": [
-    {
-      value: "50M",
-      label: "Port cargo capacity",
-      detail: "Annual tonnes of cargo",
-      color: "#c9a45c",
-    },
-    {
-      value: "20M",
-      label: "Air passengers",
-      detail: "Annual passenger capacity",
-      color: "#65a9d5",
-    },
-    {
-      value: "5",
-      label: "Modern port terminals",
-      detail: "Strategic maritime facilities",
-      color: "#70b99a",
-    },
-    {
-      value: "10",
-      label: "International air routes",
-      detail: "Global connectivity hubs",
-      color: "#ad91d8",
-    },
-    {
-      value: "100%",
-      label: "Modern port systems",
-      detail: "Digital logistics operations",
-      color: "#df7770",
-    },
-    {
-      value: "24/7",
-      label: "Port operations",
-      detail: "Continuous cargo services",
-      color: "#dfaa64",
-    },
-    {
-      value: "5",
-      label: "Regional logistics hubs",
-      detail: "Integrated transport networks",
-      color: "#8bb5d9",
-    },
-    {
-      value: "$20B",
-      label: "Trade ambition",
-      detail: "Annual trade value",
-      color: "#c9a45c",
-    },
-  ],
+  {
+    value: "100M",
+    label: "Port Cargo Capacity",
+    detail: "Annual cargo capacity in tonnes.",
+    color: "#c9a45c",
+  },
+  {
+    value: "25M",
+    label: "Air Passengers",
+    detail: "Annual passenger capacity.",
+    color: "#65a9d5",
+  },
+  {
+    value: "5",
+    label: "Modern Port Terminals",
+    detail: "Major international trade facilities.",
+    color: "#70b99a",
+  },
+  {
+    value: "4",
+    label: "International Airports",
+    detail: "Global passenger and cargo gateways.",
+    color: "#ad91d8",
+  },
+  {
+    value: "50+",
+    label: "International Air Routes",
+    detail: "Direct connections to global destinations.",
+    color: "#df7770",
+  },
+  {
+    value: "100%",
+    label: "Digital Port Operations",
+    detail: "Integrated digital logistics and customs.",
+    color: "#dfaa64",
+  },
+  {
+    value: "24/7",
+    label: "Port & Airport Operations",
+    detail: "Continuous cargo and passenger services.",
+    color: "#8bb5d9",
+  },
+  {
+    value: "10",
+    label: "Regional Logistics Hubs",
+    detail: "Integrated freight and distribution centres.",
+    color: "#c9a45c",
+  },
+  {
+    value: "10",
+    label: "Industrial & Trade Corridors",
+    detail: "Connected transport and export networks.",
+    color: "#65a9d5",
+  },
+  {
+    value: "$50B",
+    label: "Annual Trade Ambition",
+    detail: "Target annual international trade value.",
+    color: "#70b99a",
+  },
+],
 
   agriculture: [
-    {
-      value: "100%",
-      label: "Food security",
-      detail: "National food requirements met",
-      color: "#c9a45c",
-    },
-    {
-      value: "500K",
-      label: "Hectares irrigated",
-      detail: "Expanded irrigated agriculture",
-      color: "#65a9d5",
-    },
-    {
-      value: "5M",
-      label: "Tonnes of food",
-      detail: "Annual agricultural production",
-      color: "#70b99a",
-    },
-    {
-      value: "80%",
-      label: "Agricultural productivity",
-      detail: "Modern farming adoption",
-      color: "#ad91d8",
-    },
-    {
-      value: "100",
-      label: "Agro-processing centres",
-      detail: "Across agricultural regions",
-      color: "#df7770",
-    },
-    {
-      value: "1M",
-      label: "Rural livelihoods",
-      detail: "Supported farming households",
-      color: "#dfaa64",
-    },
-    {
-      value: "$5B",
-      label: "Agricultural exports",
-      detail: "Annual export ambition",
-      color: "#8bb5d9",
-    },
-    {
-      value: "100%",
-      label: "Modern farm access",
-      detail: "Technology and extension services",
-      color: "#c9a45c",
-    },
-  ],
+  {
+    value: "100%",
+    label: "Food Security",
+    detail: "National food requirements met.",
+    color: "#c9a45c",
+  },
+  {
+    value: "2M",
+    label: "Hectares Irrigated",
+    detail: "Land equipped for modern irrigation.",
+    color: "#65a9d5",
+  },
+  {
+    value: "20M",
+    label: "Tonnes of Food",
+    detail: "Annual agricultural production.",
+    color: "#70b99a",
+  },
+  {
+    value: "80%",
+    label: "Agricultural Productivity",
+    detail: "Farms adopting modern technologies.",
+    color: "#ad91d8",
+  },
+  {
+    value: "500",
+    label: "Agro-Processing Centres",
+    detail: "Facilities across agricultural regions.",
+    color: "#df7770",
+  },
+  {
+    value: "2M",
+    label: "Rural Livelihoods",
+    detail: "People supported through agriculture.",
+    color: "#dfaa64",
+  },
+  {
+    value: "$20B",
+    label: "Agricultural Exports",
+    detail: "Annual export value.",
+    color: "#8bb5d9",
+  },
+  {
+    value: "100%",
+    label: "Modern Farm Access",
+    detail: "Farmers accessing modern technology and services.",
+    color: "#c9a45c",
+  },
+],
 
   "digital-transformation": [
-    {
-      value: "100%",
-      label: "Internet access",
-      detail: "Universal national coverage",
-      color: "#c9a45c",
-    },
-    {
-      value: "1 Gbps",
-      label: "Broadband connectivity",
-      detail: "High-speed connectivity target",
-      color: "#65a9d5",
-    },
-    {
-      value: "100%",
-      label: "Digital literacy",
-      detail: "Digitally capable population",
-      color: "#70b99a",
-    },
-    {
-      value: "100%",
-      label: "Digital government",
-      detail: "Public services online",
-      color: "#ad91d8",
-    },
-    {
-      value: "50",
-      label: "Innovation hubs",
-      detail: "Across the country",
-      color: "#df7770",
-    },
-    {
-      value: "100%",
-      label: "Digital businesses",
-      detail: "Digital adoption target",
-      color: "#dfaa64",
-    },
-    {
-      value: "500K",
-      label: "Technology jobs",
-      detail: "Direct and indirect jobs",
-      color: "#8bb5d9",
-    },
-    {
-      value: "No. 1",
-      label: "Africa's leading digital economy",
-      detail: "Our national ambition",
-      color: "#c9a45c",
-    },
-  ],
+  {
+    value: "100%",
+    label: "AI-Driven Nation",
+    detail: "Artificial intelligence integrated across all national sectors.",
+    color: "#c9a45c",
+  },
+  {
+    value: "6G",
+    label: "Nationwide Connectivity",
+    detail: "Next-generation wireless network coverage.",
+    color: "#65a9d5",
+  },
+  {
+    value: "10 Gbps",
+    label: "Broadband Connectivity",
+    detail: "Ultra-high-speed national internet access.",
+    color: "#70b99a",
+  },
+  {
+    value: "100%",
+    label: "Fibre-Optic Coverage",
+    detail: "Nationwide high-capacity fibre infrastructure.",
+    color: "#ad91d8",
+  },
+  {
+    value: "100%",
+    label: "AI-Powered Government",
+    detail: "Automated public services and digital administration.",
+    color: "#df7770",
+  },
+  {
+    value: "10",
+    label: "National AI & Data Centres",
+    detail: "Sovereign computing and advanced data infrastructure.",
+    color: "#dfaa64",
+  },
+  {
+    value: "100",
+    label: "Innovation & Technology Hubs",
+    detail: "Research, development and startup centres.",
+    color: "#8bb5d9",
+  },
+  {
+    value: "1M",
+    label: "Technology Workforce",
+    detail: "AI, engineering and digital economy jobs.",
+    color: "#c9a45c",
+  },
+  {
+    value: "$100B",
+    label: "Digital Economy Ambition",
+    detail: "Annual digital economic output.",
+    color: "#65a9d5",
+  },
+  {
+    value: "No. 1",
+    label: "World's First AI-Native Nation",
+    detail: "A national ambition for comprehensive AI integration.",
+    color: "#70b99a",
+  },
+],
 
   education: [
     {
@@ -495,55 +519,55 @@ industrialization: [
   ],
 
   healthcare: [
-    {
-      value: "80+",
-      label: "Life expectancy",
-      detail: "Years of healthy life",
-      color: "#c9a45c",
-    },
-    {
-      value: "100%",
-      label: "Healthcare access",
-      detail: "Universal essential healthcare",
-      color: "#65a9d5",
-    },
-    {
-      value: "20",
-      label: "Modern hospitals",
-      detail: "Advanced regional hospitals",
-      color: "#70b99a",
-    },
-    {
-      value: "100%",
-      label: "Maternal care access",
-      detail: "Safe pregnancy and childbirth",
-      color: "#ad91d8",
-    },
-    {
-      value: "100%",
-      label: "Child immunization",
-      detail: "Universal vaccination coverage",
-      color: "#df7770",
-    },
-    {
-      value: "50K",
-      label: "Medical professionals",
-      detail: "Expanded health workforce",
-      color: "#dfaa64",
-    },
-    {
-      value: "100%",
-      label: "Digital health records",
-      detail: "Connected national health system",
-      color: "#8bb5d9",
-    },
-    {
-      value: "14",
-      label: "Specialist medical centres",
-      detail: "Advanced regional treatment",
-      color: "#c9a45c",
-    },
-  ],
+  {
+    value: "85+",
+    label: "Life Expectancy",
+    detail: "Average life expectancy at birth.",
+    color: "#c9a45c",
+  },
+  {
+    value: "100%",
+    label: "Healthcare Access",
+    detail: "Universal access to essential healthcare.",
+    color: "#65a9d5",
+  },
+  {
+    value: "30",
+    label: "Modern Hospitals",
+    detail: "Advanced hospitals across the country.",
+    color: "#70b99a",
+  },
+  {
+    value: "100%",
+    label: "Maternal Care Access",
+    detail: "Safe pregnancy and childbirth services.",
+    color: "#ad91d8",
+  },
+  {
+    value: "100%",
+    label: "Child Immunization",
+    detail: "Complete childhood vaccination coverage.",
+    color: "#df7770",
+  },
+  {
+    value: "75K",
+    label: "Medical Professionals",
+    detail: "Doctors, nurses and healthcare specialists.",
+    color: "#dfaa64",
+  },
+  {
+    value: "100%",
+    label: "Digital Health Records",
+    detail: "Integrated national electronic health records.",
+    color: "#8bb5d9",
+  },
+  {
+    value: "20",
+    label: "Specialist Medical Centres",
+    detail: "Advanced treatment and specialist care.",
+    color: "#c9a45c",
+  },
+],
 
   "cultural-renaissance": [
     {
@@ -597,55 +621,67 @@ industrialization: [
   ],
 
   "institutional-modernization": [
-    {
-      value: "100%",
-      label: "Constitutional governance",
-      detail: "Government under constitutional law",
-      color: "#c9a45c",
-    },
-    {
-      value: "3",
-      label: "Independent branches",
-      detail: "Executive, legislative and judiciary",
-      color: "#65a9d5",
-    },
-    {
-      value: "100%",
-      label: "Judicial independence",
-      detail: "Independent courts and justice",
-      color: "#70b99a",
-    },
-    {
-      value: "100%",
-      label: "Public accountability",
-      detail: "Transparent public administration",
-      color: "#ad91d8",
-    },
-    {
-      value: "100%",
-      label: "Universal civil registration",
-      detail: "Accessible national records",
-      color: "#df7770",
-    },
-    {
-      value: "100%",
-      label: "Digital public services",
-      detail: "Accessible government services",
-      color: "#dfaa64",
-    },
-    {
-      value: "14",
-      label: "Regional administrations",
-      detail: "Effective local governance",
-      color: "#8bb5d9",
-    },
-    {
-      value: "100%",
-      label: "Independent auditing",
-      detail: "Public financial oversight",
-      color: "#c9a45c",
-    },
-  ],
+  {
+    value: "100%",
+    label: "Constitutional Governance",
+    detail: "All public institutions governed by the constitution.",
+    color: "#c9a45c",
+  },
+  {
+    value: "3",
+    label: "Independent Branches",
+    detail: "Executive, legislative and judicial separation.",
+    color: "#65a9d5",
+  },
+  {
+    value: "100%",
+    label: "Judicial Independence",
+    detail: "Independent courts and equal justice.",
+    color: "#70b99a",
+  },
+  {
+    value: "100%",
+    label: "Direct Democratic Participation",
+    detail: "Citizens participating in national decision-making.",
+    color: "#ad91d8",
+  },
+  {
+    value: "100%",
+    label: "Public Accountability",
+    detail: "Transparent administration and institutional oversight.",
+    color: "#df7770",
+  },
+  {
+    value: "100%",
+    label: "Universal Civil Registration",
+    detail: "Accessible birth, identity and civil records.",
+    color: "#dfaa64",
+  },
+  {
+    value: "100%",
+    label: "Digital Public Services",
+    detail: "AI-enabled and accessible government services.",
+    color: "#8bb5d9",
+  },
+  {
+    value: "14",
+    label: "Regional Administrations",
+    detail: "Decentralised and accountable local governance.",
+    color: "#c9a45c",
+  },
+  {
+    value: "100%",
+    label: "Independent Public Auditing",
+    detail: "Transparent public finances and expenditure oversight.",
+    color: "#65a9d5",
+  },
+  {
+    value: "100%",
+    label: "Electoral Accountability",
+    detail: "Free, fair and regular democratic elections.",
+    color: "#70b99a",
+  },
+],
 
   tourism: [
     {
@@ -697,6 +733,7 @@ industrialization: [
       color: "#c9a45c",
     },
   ],
+  
 };
 
 export default function FutureVision() {
@@ -989,7 +1026,7 @@ useEffect(() => {
                 Building Tomorrow
               </p>
 
-              <h3 className="mt-1 text-base font-bold text-white sm:mt-2 sm:text-2xl">
+              <h3 className="mt-1 text-base font-bold text-[#142b45] sm:mt-2 sm:text-2xl">
                 Explore Future Development
               </h3>
             </div>
