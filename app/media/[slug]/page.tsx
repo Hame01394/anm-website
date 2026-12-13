@@ -74,7 +74,9 @@ export async function generateMetadata({
   }
 
   const isPressRelease = article.category === "press-releases";
-
+  const socialImageUrl = isPressRelease
+  ? `https://agazianmovement.com/media/${encodeURIComponent(article.slug)}/opengraph-image`
+  : article.featuredImageUrl;
   return {
     title: article.seoTitle || article.title,
     description:
@@ -85,17 +87,23 @@ export async function generateMetadata({
       canonical: `/media/${encodeURIComponent(article.slug)}`,
     },
     openGraph: {
-      title: article.seoTitle || article.title,
-      description:
-        article.seoDescription ||
-        article.subtitle ||
-        article.title,
-      type: "article",
-      images:
-        !isPressRelease && article.featuredImageUrl
-          ? [{ url: article.featuredImageUrl }]
-          : [],
-    },
+  title: article.seoTitle || article.title,
+  description:
+    article.seoDescription ||
+    article.subtitle ||
+    article.title,
+  type: "article",
+  images: socialImageUrl ? [{ url: socialImageUrl }] : [],
+},
+twitter: {
+  card: "summary_large_image",
+  title: article.seoTitle || article.title,
+  description:
+    article.seoDescription ||
+    article.subtitle ||
+    article.title,
+  images: socialImageUrl ? [socialImageUrl] : [],
+},
   };
 }
 
