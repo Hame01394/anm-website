@@ -545,15 +545,36 @@ export default function MediaContent() {
                           className="group flex flex-col overflow-hidden border border-[#e2ddd2] bg-white transition hover:-translate-y-1 hover:border-[#c9a45c] hover:shadow-lg"
                         >
                           <Link
-                            href={`/media/${encodeURIComponent(article.slug)}`}
-                            className="block aspect-[16/9] overflow-hidden bg-[#142b45]"
-                          >
-                            <MediaImage
-                              src={article.featuredImageUrl}
-                              alt={article.title}
-                              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                            />
-                          </Link>
+  href={`/media/${encodeURIComponent(article.slug)}`}
+  aria-label={`Read ${article.title}`}
+  className="block aspect-[16/9] overflow-hidden bg-white"
+>
+  {article.category === "press-releases" ? (
+    <div className="flex h-full w-full flex-col items-center justify-center bg-[#142b45] px-5 text-center">
+      <img
+        src="/images/menorah.png.png"
+        alt="Aga'azian National Movement emblem"
+        className="h-16 w-16 object-contain sm:h-20 sm:w-20"
+      />
+
+      <p className="mt-3 text-xs font-bold uppercase tracking-[0.16em] text-white sm:text-sm">
+        AGA'AZIAN NATIONAL MOVEMENT
+      </p>
+
+      <div className="mt-3 border-t border-[#c9a45c] pt-3">
+        <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#c9a45c]">
+          PRESS RELEASE
+        </p>
+      </div>
+    </div>
+  ) : (
+    <MediaImage
+      src={article.featuredImageUrl}
+      alt={article.title}
+      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+    />
+  )}
+</Link>
 
                           <div className="h-1 bg-[#c9a45c]" />
 
