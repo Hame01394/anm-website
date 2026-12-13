@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Props = {
   title: string;
@@ -9,39 +9,42 @@ type Props = {
 
 export default function ArticleShare({ title }: Props) {
   const [copied, setCopied] = useState(false);
+  const [shareUrl, setShareUrl] = useState("");
 
-  function getShareUrl() {
-    return window.location.href;
-  }
+  useEffect(() => {
+    setShareUrl(window.location.href);
+  }, []);
+
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedTitle = encodeURIComponent(title);
+  const message = encodeURIComponent(
+    shareUrl ? `${title} ${shareUrl}` : title
+  );
 
   async function copyLink() {
+    if (!shareUrl) return;
+
     try {
-      await navigator.clipboard.writeText(getShareUrl());
+      await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
-      window.prompt("Copy this article link:", getShareUrl());
+      window.prompt("Copy this article link:", shareUrl);
     }
   }
 
   async function nativeShare() {
-    if (!navigator.share) return;
+    if (!shareUrl || !navigator.share) return;
 
     try {
       await navigator.share({
         title,
-        url: getShareUrl(),
+        url: shareUrl,
       });
     } catch {
       // Sharing cancelled by the reader.
     }
   }
-
-  const url = encodeURIComponent(
-    typeof window !== "undefined" ? window.location.href : ""
-  );
-  const encodedTitle = encodeURIComponent(title);
-  const message = encodeURIComponent(`${title} ${getShareUrl()}`);
 
   const buttonClass =
     "inline-flex items-center justify-center border border-[#d9d4c8] px-4 py-2.5 text-xs font-bold text-[#142b45] transition hover:border-[#c9a45c] hover:bg-[#f8f5ed]";
@@ -63,7 +66,7 @@ export default function ArticleShare({ title }: Props) {
         </a>
 
         <a
-          href={`https://www.facebook.com/sharer/sharer.php?u=${url}`}
+          href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
           className={buttonClass}
@@ -72,7 +75,7 @@ export default function ArticleShare({ title }: Props) {
         </a>
 
         <a
-          href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${url}`}
+          href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
           className={buttonClass}
@@ -90,6 +93,7 @@ export default function ArticleShare({ title }: Props) {
         <button
           type="button"
           onClick={copyLink}
+          disabled={!shareUrl}
           className={buttonClass}
         >
           {copied ? "Link Copied" : "Copy Link"}
@@ -100,6 +104,7 @@ export default function ArticleShare({ title }: Props) {
             <button
               type="button"
               onClick={nativeShare}
+              disabled={!shareUrl}
               className="inline-flex items-center justify-center bg-[#142b45] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#294d70]"
             >
               Share
