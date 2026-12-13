@@ -167,27 +167,27 @@ export default function NewArticlePage() {
   }
 
   async function uploadFeaturedImage(): Promise<string | null> {
-    if (!imageFile) return null;
+  if (!imageFile) return null;
 
-    const formData = new FormData();
-    formData.append("image", imageFile);
+  const formData = new FormData();
+  formData.append("file", imageFile);
 
-    const response = await fetch(
-      "/api/admin/articles/featured-image",
-      {
-        method: "POST",
-        body: formData,
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || "Image upload failed.");
+  const response = await fetch(
+    "/api/admin/articles/featured-image",
+    {
+      method: "POST",
+      body: formData,
     }
+  );
 
-    return result.url;
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error || "Image upload failed.");
   }
+
+  return result.url;
+}
 
   async function saveArticle() {
     setError("");
