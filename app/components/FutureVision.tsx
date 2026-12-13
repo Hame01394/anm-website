@@ -684,56 +684,62 @@ industrialization: [
 ],
 
   tourism: [
-    {
-      value: "2M",
-      label: "Annual visitors",
-      detail: "Long-term national ambition",
-      color: "#c9a45c",
-    },
-    {
-      value: "$2B",
-      label: "Tourism revenue",
-      detail: "Annual economic ambition",
-      color: "#65a9d5",
-    },
-    {
-      value: "100K",
-      label: "Tourism jobs",
-      detail: "Direct and indirect employment",
-      color: "#70b99a",
-    },
-    {
-      value: "50",
-      label: "Heritage sites",
-      detail: "Protected and developed destinations",
-      color: "#ad91d8",
-    },
-    {
-      value: "20",
-      label: "Coastal destinations",
-      detail: "Red Sea tourism development",
-      color: "#df7770",
-    },
-    {
-      value: "100%",
-      label: "Heritage protection",
-      detail: "Preservation of national heritage",
-      color: "#dfaa64",
-    },
-    {
-      value: "14",
-      label: "Tourism regions",
-      detail: "Regional tourism development",
-      color: "#8bb5d9",
-    },
-    {
-      value: "1",
-      label: "Global destination",
-      detail: "Eritrea promoted internationally",
-      color: "#c9a45c",
-    },
-  ],
-  
+  {
+    value: "5M",
+    label: "Annual Visitors",
+    detail: "International and domestic tourists annually.",
+    color: "#c9a45c",
+  },
+  {
+    value: "$10B",
+    label: "Tourism Revenue",
+    detail: "Annual tourism economic contribution.",
+    color: "#65a9d5",
+  },
+  {
+    value: "500K",
+    label: "Tourism Jobs",
+    detail: "Direct and indirect employment.",
+    color: "#70b99a",
+  },
+  {
+    value: "100",
+    label: "Heritage Destinations",
+    detail: "Protected and developed historical sites.",
+    color: "#ad91d8",
+  },
+  {
+    value: "50",
+    label: "Coastal & Island Destinations",
+    detail: "Developed Red Sea tourism locations.",
+    color: "#df7770",
+  },
+  {
+    value: "100K",
+    label: "Hotel & Resort Rooms",
+    detail: "International-standard accommodation capacity.",
+    color: "#dfaa64",
+  },
+  {
+    value: "100%",
+    label: "Heritage Protection",
+    detail: "National heritage sites protected and preserved.",
+    color: "#8bb5d9",
+  },
+  {
+    value: "14",
+    label: "Tourism Regions",
+    detail: "Integrated regional tourism development.",
+    color: "#c9a45c",
+  },
+  {
+    value: "50",
+    label: "International Air Connections",
+    detail: "Direct access to global tourism markets.",
+    color: "#65a9d5",
+  },
+],
+
 };
 
 export default function FutureVision() {
