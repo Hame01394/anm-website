@@ -627,6 +627,32 @@ export default function AboutPage() {
               </span>
             </a>
 
+             {/* AGazian NEWS YOUTUBE */}
+            <a
+              href="https://www.youtube.com/@AgazianNewsTV"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full flex-col border border-gray-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#c9a45c] sm:p-8"
+            >
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c9a45c]">
+                Video & Broadcasting
+              </p>
+
+              <h4 className="mt-3 text-xl font-extrabold text-[#142b45] sm:text-2xl">
+                Agazian News
+              </h4>
+
+              <p className="mt-3 flex-1 text-xs leading-6 text-gray-600 sm:text-sm sm:leading-7">
+                Agazian News television and video platform featuring
+                news coverage, interviews, discussions and programmes
+                about Eritrea and regional developments.
+              </p>
+
+              <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#c9a45c] transition group-hover:text-[#142b45]">
+                Visit YouTube Channel <span aria-hidden="true">→</span>
+              </span>
+            </a>
+
             {/* ANM FACEBOOK */}
             <a
               href="https://www.facebook.com/AGAAZIANISRAEL"
