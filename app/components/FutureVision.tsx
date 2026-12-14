@@ -142,7 +142,19 @@ const futureTopics: FutureTopic[] = [
     poster: "/images/trustworthy-institutions.jpg",
     subtitleUrl: "",
   },
-
+    {
+    id: "national-service",
+    number: "11",
+    title: "National Service, Veterans & Martyrs",
+    category: "NATIONAL HONOUR & DIGNITY",
+    description:
+      "Honour every martyr, recognise every veteran and protect every family that sacrificed for the nation. Build a comprehensive national system providing lifetime pensions, dignified housing, healthcare, rehabilitation, education, economic opportunities and permanent remembrance.",
+    slogan: "Honour Their Sacrifice. Protect Their Families. Preserve Their Legacy.",
+    videoUrl: "",
+    vimeoId: "1255159840",
+    poster: "/images/national-service.jpg",
+    subtitleUrl: "",
+  },
   {
     id: "tourism",
     number: "10",
@@ -682,6 +694,71 @@ industrialization: [
     color: "#70b99a",
   },
 ],
+
+  
+"national-service": [
+  {
+    value: "100%",
+    label: "Veterans' pensions",
+    detail: "Lifetime pensions for all veterans.",
+    color: "#c9a45c",
+  },
+  {
+    value: "100%",
+    label: "Veterans' housing",
+    detail: "Secure homes for veterans and wounded fighters.",
+    color: "#65a9d5",
+  },
+  {
+    value: "100%",
+    label: "Healthcare and rehabilitation",
+    detail: "Healthcare, disability support and lifelong rehabilitation.",
+    color: "#70b99a",
+  },
+  {
+    value: "100K+",
+    label: "Martyrs honoured",
+    detail: "Memorials, monuments, museums and historical records.",
+    color: "#ad91d8",
+  },
+  {
+    value: "100%",
+    label: "Financial security and opportunities",
+    detail: "Social protection, housing and economic opportunities.",
+    color: "#df7770",
+  },
+  {
+    value: "100%",
+    label: "Children's education",
+    detail: "Scholarships, university and vocational training.",
+    color: "#dfaa64",
+  },
+  {
+    value: "10",
+    label: "National memorial museums",
+    detail: "Preserving Tigrinya's history and national struggle.",
+    color: "#8bb5d9",
+  },
+  {
+    value: "3",
+    label: "National mausoleums",
+    detail: "Honouring national heroes and historical figures.",
+    color: "#c9a45c",
+  },
+  {
+    value: "40",
+    label: "Memorial parks and monuments",
+    detail: "National memorials and commemorative public spaces.",
+    color: "#65a9d5",
+  },
+  {
+    value: "1",
+    label: "National Veterans Foundation",
+    detail: "Safeguarding veterans and supporting martyrs' families.",
+    color: "#70b99a",
+  },
+],
+
 
   tourism: [
   {
