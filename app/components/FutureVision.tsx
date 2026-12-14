@@ -145,7 +145,7 @@ const futureTopics: FutureTopic[] = [
     {
     id: "national-service",
     number: "11",
-    title: "National Service, Veterans & Martyrs",
+    title: "Veterans & Martyrs",
     category: "NATIONAL HONOUR & DIGNITY",
     description:
       "Honour every martyr, recognise every veteran and protect every family that sacrificed for the nation. Build a comprehensive national system providing lifetime pensions, dignified housing, healthcare, rehabilitation, education, economic opportunities and permanent remembrance.",
