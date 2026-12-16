@@ -75,7 +75,7 @@ export async function generateMetadata({
 
   const isPressRelease = article.category === "press-releases";
   const socialImageUrl = isPressRelease
-  ? `https://agazianmovement.com/media/${encodeURIComponent(article.slug)}/opengraph-image`
+  ? `https://www.agazianmovement.com/media/${encodeURIComponent(article.slug)}/opengraph-image`
   : article.featuredImageUrl;
   return {
     title: article.seoTitle || article.title,
@@ -298,6 +298,17 @@ export default async function MediaArticlePage({ params }: Props) {
 
           {/* PRESS RELEASE CONTENT */}
           <article className="mx-auto max-w-5xl px-6 py-10 md:py-14">
+            {article.featuredImageUrl && (
+  <figure className="mb-10 overflow-hidden">
+    <img
+      src={article.featuredImageUrl}
+      alt={article.title}
+      className="mx-auto block h-auto max-h-[600px] w-full object-contain"
+      loading="eager"
+      fetchPriority="high"
+    />
+  </figure>
+)}
             <ArticleShare title={article.title} />
 
             <div className="anm-public-article mt-10 max-w-4xl text-[#26384b]">

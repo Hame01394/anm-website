@@ -25,6 +25,16 @@ type ArticleRichTextPreviewProps = {
   value: JSONContent | null;
 };
 
+type XWidgets = {
+  widgets?: {
+    createTweet: (
+      id: string,
+      target: HTMLElement,
+      options?: Record<string, unknown>
+    ) => Promise<HTMLElement>;
+  };
+};
+
 const extensions = [
   StarterKit.configure({
     link: {
@@ -56,6 +66,26 @@ const extensions = [
   TableHeader,
   TableCell,
 ];
+
+function getTweetId(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+
+    if (
+      !["x.com", "www.x.com", "twitter.com", "www.twitter.com"].includes(
+        parsed.hostname.toLowerCase()
+      )
+    ) {
+      return null;
+    }
+
+    return (
+      parsed.pathname.match(/\/status\/(\d+)/)?.[1] ?? null
+    );
+  } catch {
+    return null;
+  }
+}
 
 export default function ArticleRichTextPreview({
   value,
@@ -93,17 +123,155 @@ export default function ArticleRichTextPreview({
     }
   }, [editor, value]);
 
+  // Embed standalone X post URLs at their original position.
+  // Links within ordinary sentences remain normal inline links.
+  useEffect(() => {
+    if (!editor) return;
+
+    const root = editor.view.dom;
+    let disposed = false;
+
+    const loadXWidgets = (): Promise<void> => {
+      const currentWindow = window as Window & {
+        twttr?: XWidgets;
+      };
+
+      if (currentWindow.twttr?.widgets?.createTweet) {
+        return Promise.resolve();
+      }
+
+      return new Promise((resolve, reject) => {
+        let script = document.getElementById(
+          "anm-x-widgets"
+        ) as HTMLScriptElement | null;
+
+        if (!script) {
+          script = document.createElement("script");
+          script.id = "anm-x-widgets";
+          script.src = "https://platform.twitter.com/widgets.js";
+          script.async = true;
+          script.onload = () => resolve();
+          script.onerror = () =>
+            reject(new Error("X widgets could not be loaded"));
+
+          document.head.appendChild(script);
+          return;
+        }
+
+        script.addEventListener("load", () => resolve(), {
+          once: true,
+        });
+        script.addEventListener(
+          "error",
+          () => reject(new Error("X widgets could not be loaded")),
+          { once: true }
+        );
+      });
+    };
+
+    const processEmbeds = () => {
+      if (disposed) return;
+
+      const paragraphs = root.querySelectorAll("p");
+
+      paragraphs.forEach((paragraph) => {
+        if (paragraph.dataset.anmXEmbed === "true") return;
+
+        const anchors = Array.from(
+  paragraph.querySelectorAll<HTMLAnchorElement>("a[href]")
+);
+
+        if (anchors.length !== 1) return;
+
+        const anchor = anchors[0];
+        const onlyAnchor =
+          paragraph.childNodes.length === 1 &&
+          paragraph.firstChild === anchor;
+
+        if (!onlyAnchor) return;
+
+        const tweetId = getTweetId(
+          anchor.getAttribute("href") || ""
+        );
+
+        if (!tweetId) return;
+
+        const originalUrl = anchor.href;
+
+        paragraph.dataset.anmXEmbed = "true";
+
+        const container = document.createElement("div");
+        container.className = "anm-x-embed my-8";
+        container.style.width = "100%";
+
+        const fallback = document.createElement("a");
+        fallback.href = originalUrl;
+        fallback.target = "_blank";
+        fallback.rel = "noopener noreferrer";
+        fallback.textContent = "View this post on X";
+        fallback.className = "anm-x-fallback";
+
+        container.appendChild(fallback);
+        paragraph.replaceChildren(container);
+
+        void loadXWidgets()
+          .then(async () => {
+            if (disposed) return;
+
+            const currentWindow = window as Window & {
+              twttr?: XWidgets;
+            };
+
+            const createTweet =
+              currentWindow.twttr?.widgets?.createTweet;
+
+            if (!createTweet) return;
+
+            const rendered = await createTweet(
+              tweetId,
+              container,
+              {
+                align: "center",
+                dnt: true,
+              }
+            );
+
+            if (!disposed && rendered) {
+              fallback.remove();
+            }
+          })
+          .catch(() => {
+            // Keep the normal X link if embedding fails.
+          });
+      });
+    };
+
+    processEmbeds();
+
+    const observer = new MutationObserver(() => {
+      processEmbeds();
+    });
+
+    observer.observe(root, {
+      childList: true,
+      subtree: true,
+    });
+
+    return () => {
+      disposed = true;
+      observer.disconnect();
+    };
+  }, [editor]);
+
   if (!editor) {
     return (
       <div className="min-h-64 animate-pulse bg-[#f8f5ed]" />
     );
   }
-  
-  const activeEditor = editor;
 
   return (
     <div className="w-full">
-      <EditorContent editor={activeEditor} />
+      <EditorContent editor={editor} />
 
       <style jsx global>{`
         .anm-article-preview-content {
@@ -218,6 +386,26 @@ export default function ArticleRichTextPreview({
         .anm-article-preview-content mark {
           background: #f5e5a8;
           padding: 0.1em 0.15em;
+        }
+
+        .anm-x-embed {
+          display: flex;
+          justify-content: center;
+          min-height: 80px;
+        }
+
+        .anm-x-embed iframe {
+          max-width: 100%;
+        }
+
+        .anm-x-fallback {
+          display: inline-block;
+          padding: 12px 18px;
+          border: 1px solid #d9d5cc;
+          border-radius: 6px;
+          color: #142b45;
+          font-weight: 600;
+          text-decoration: underline;
         }
       `}</style>
     </div>
