@@ -72,16 +72,17 @@ function getTweetId(url: string): string | null {
     const parsed = new URL(url);
 
     if (
-      !["x.com", "www.x.com", "twitter.com", "www.twitter.com"].includes(
-        parsed.hostname.toLowerCase()
-      )
+      ![
+        "x.com",
+        "www.x.com",
+        "twitter.com",
+        "www.twitter.com",
+      ].includes(parsed.hostname.toLowerCase())
     ) {
       return null;
     }
 
-    return (
-      parsed.pathname.match(/\/status\/(\d+)/)?.[1] ?? null
-    );
+    return parsed.pathname.match(/\/status\/(\d+)/)?.[1] ?? null;
   } catch {
     return null;
   }
@@ -123,8 +124,9 @@ export default function ArticleRichTextPreview({
     }
   }, [editor, value]);
 
-  // Embed standalone X post URLs at their original position.
-  // Links within ordinary sentences remain normal inline links.
+  // Embed standalone X links, including links wrapped in bold,
+  // italic, or other formatting elements.
+  // Ordinary inline links remain untouched.
   useEffect(() => {
     if (!editor) return;
 
@@ -161,9 +163,11 @@ export default function ArticleRichTextPreview({
         script.addEventListener("load", () => resolve(), {
           once: true,
         });
+
         script.addEventListener(
           "error",
-          () => reject(new Error("X widgets could not be loaded")),
+          () =>
+            reject(new Error("X widgets could not be loaded")),
           { once: true }
         );
       });
@@ -178,17 +182,34 @@ export default function ArticleRichTextPreview({
         if (paragraph.dataset.anmXEmbed === "true") return;
 
         const anchors = Array.from(
-  paragraph.querySelectorAll<HTMLAnchorElement>("a[href]")
-);
+          paragraph.querySelectorAll<HTMLAnchorElement>("a[href]")
+        );
 
+        // Only consider paragraphs containing one link.
         if (anchors.length !== 1) return;
 
         const anchor = anchors[0];
-        const onlyAnchor =
-          paragraph.childNodes.length === 1 &&
-          paragraph.firstChild === anchor;
 
-        if (!onlyAnchor) return;
+        // Remove the link from a cloned paragraph.
+        // If no meaningful text or media remains, the link is
+        // standalone even when wrapped in <strong>, <em>, etc.
+        const remainingContent = paragraph.cloneNode(
+          true
+        ) as HTMLParagraphElement;
+
+        remainingContent.querySelectorAll("a").forEach((link) => {
+          link.remove();
+        });
+
+        if (remainingContent.textContent?.trim()) return;
+
+        if (
+          remainingContent.querySelector(
+            "img, iframe, video, audio"
+          )
+        ) {
+          return;
+        }
 
         const tweetId = getTweetId(
           anchor.getAttribute("href") || ""
