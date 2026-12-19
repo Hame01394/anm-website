@@ -83,6 +83,13 @@ const departments = [
     location: "Holland",
   },
   {
+    leader: "Desale Habtay",
+    image: "/images/desale-leader.png",
+    title: "ANM Sweden Chairperson",
+    responsibility: "Political leadership and coordination.",
+    location: "Sweden",
+  },
+  {
     leader: "Ghirmay Berhe",
     image: "/images/ghirmay-leader.png",
     title: "ANM Ethiopia Chairperson",
