@@ -1,7 +1,10 @@
+
 "use client";
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+
+import ANMAssistant from "./ANMAssistant";
 
 type SiteShellProps = {
   children: ReactNode;
@@ -15,7 +18,8 @@ export default function SiteShell({
   footer,
 }: SiteShellProps) {
   const pathname = usePathname();
-  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isAdmin =
+    pathname === "/admin" || pathname.startsWith("/admin/");
 
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -26,6 +30,8 @@ export default function SiteShell({
       </main>
 
       {!isAdmin && footer}
+
+      {!isAdmin && <ANMAssistant />}
     </div>
   );
 }
