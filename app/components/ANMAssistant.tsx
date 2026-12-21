@@ -41,7 +41,8 @@ const topics = [
   },
   {
     title: "The Dictatorship in Eritrea",
-    description: "Political repression, human rights and the struggle for democracy",
+    description:
+      "Political repression, human rights and the struggle for democracy",
     icon: Scale,
     question:
       "Explain Eritrea's political system and the history of authoritarian rule since independence in 1993. Discuss the absence of national elections, restrictions on political parties, freedom of expression, independent media and civil liberties, arbitrary detention, and indefinite national service. Explain ANM's position and its proposed peaceful transition to democratic governance. Distinguish documented facts, independent assessments and ANM's political positions.",
@@ -90,6 +91,7 @@ export default function ANMAssistant() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [showWelcome, setShowWelcome] = useState(true);
+  const [showGreeting, setShowGreeting] = useState(false);
 
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -101,6 +103,23 @@ export default function ANMAssistant() {
   const [sources, setSources] = useState<Source[]>([]);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Show the welcome greeting shortly after the page loads.
+  // Automatically hide it after a few seconds.
+  useEffect(() => {
+    const showTimer = window.setTimeout(() => {
+      setShowGreeting(true);
+    }, 1200);
+
+    const hideTimer = window.setTimeout(() => {
+      setShowGreeting(false);
+    }, 10000);
+
+    return () => {
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, []);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({
@@ -114,6 +133,7 @@ export default function ANMAssistant() {
     if (!trimmedQuestion || loading) return;
 
     setShowWelcome(false);
+    setShowGreeting(false);
 
     const updatedMessages: Message[] = [
       ...messages,
@@ -193,8 +213,57 @@ export default function ANMAssistant() {
     inputRef.current?.focus();
   }
 
+  function openAssistant() {
+    setOpen(true);
+    setShowGreeting(false);
+  }
+
+  function dismissGreeting() {
+    setShowGreeting(false);
+  }
+
   return (
     <div className="fixed bottom-5 right-5 z-[100] flex flex-col items-end">
+
+      {/* Waving hand animation */}
+      <style jsx>{`
+        @keyframes anmWave {
+          0% {
+            transform: rotate(0deg);
+          }
+          15% {
+            transform: rotate(18deg);
+          }
+          30% {
+            transform: rotate(-12deg);
+          }
+          45% {
+            transform: rotate(18deg);
+          }
+          60% {
+            transform: rotate(-8deg);
+          }
+          75% {
+            transform: rotate(12deg);
+          }
+          100% {
+            transform: rotate(0deg);
+          }
+        }
+
+        .anm-wave {
+          display: inline-block;
+          transform-origin: 70% 70%;
+          animation: anmWave 1.8s ease-in-out 3;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .anm-wave {
+            animation: none;
+          }
+        }
+      `}</style>
+
       {open && (
         <section
           className="mb-4 flex h-[min(720px,85vh)] w-[min(430px,calc(100vw-28px))] flex-col overflow-hidden rounded-[24px] border border-[#c9a45c]/50 bg-[#f8f5ed] shadow-[0_20px_70px_rgba(0,0,0,0.24)]"
@@ -532,10 +601,51 @@ export default function ANMAssistant() {
         </section>
       )}
 
+      {/* Welcome greeting bubble */}
+      {!open && showGreeting && (
+        <div className="mb-3 flex max-w-[min(320px,calc(100vw-40px))] items-start gap-2 rounded-2xl border border-[#c9a45c]/60 bg-white p-3 shadow-lg">
+          <button
+            type="button"
+            onClick={openAssistant}
+            className="flex flex-1 items-start gap-2 text-left"
+          >
+            <span className="anm-wave text-2xl" role="img" aria-label="Waving hand">
+              👋
+            </span>
+            <span>
+              <span className="block text-sm font-bold text-[#142b45]">
+                Hello there!
+              </span>
+              <span className="mt-1 block text-xs leading-relaxed text-[#536174]">
+                I'm here if you have any questions about ANM. How can I help?
+              </span>
+              <span className="mt-2 block text-[10px] font-semibold text-[#a17c36]">
+                Click to start a conversation →
+              </span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={dismissGreeting}
+            aria-label="Dismiss welcome greeting"
+            className="rounded-full p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
+          >
+            <X size={15} />
+          </button>
+        </div>
+      )}
+
       {/* Floating launcher */}
       <button
         type="button"
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          if (open) {
+            setOpen(false);
+          } else {
+            openAssistant();
+          }
+        }}
         aria-label={
           open ? "Close ANM Assistant" : "Open ANM Assistant"
         }
@@ -548,6 +658,12 @@ export default function ANMAssistant() {
             <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white/10">
               <MessageCircle size={21} className="text-[#c9a45c]" />
               <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-[#142b45] bg-green-400" />
+              <span
+                className="anm-wave absolute -right-2 -top-4 text-xl"
+                aria-hidden="true"
+              >
+                👋
+              </span>
             </div>
 
             <span className="text-left">
