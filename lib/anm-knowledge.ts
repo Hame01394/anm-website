@@ -42,6 +42,37 @@ type RetrievedPage = {
   content: string;
 };
 
+const PAGE_TITLES: Record<string, string> = {
+  "/": "ANM Official Website — Home",
+  "/about": "About ANM — Who We Are",
+  "/about/chairperson": "ANM Leadership — Founder and Chairperson",
+  "/about/structure/committees": "ANM Organizational Structure — Committees",
+  "/about/structure/departments": "ANM Organizational Structure — Departments",
+  "/about/structure/regions": "ANM Organizational Structure — Regions",
+  "/dictatorship": "ANM Position — Dictatorship",
+  "/eritrea-of-tomorrow": "Eritrea 2040 — National Vision",
+  "/foreign-policy": "ANM Foreign Policy",
+  "/foreign-policy/eritrea": "ANM Foreign Policy — Eritrea",
+  "/foreign-policy/israel": "ANM Foreign Policy — Israel",
+  "/foreign-policy/united-states": "ANM Foreign Policy — United States",
+  "/foreign-policy/european-union": "ANM Foreign Policy — European Union",
+  "/foreign-policy/gulf-states": "ANM Foreign Policy — Gulf States",
+  "/foreign-policy/asia-pacific": "ANM Foreign Policy — Asia-Pacific",
+  "/foreign-policy/red-sea-horn-of-africa":
+    "ANM Foreign Policy — Red Sea and Horn of Africa",
+  "/national-question": "The National Question",
+  "/tigrinya-genocide": "The Tigrinya Genocide",
+  "/take-action": "Take Action — Join ANM",
+  "/support-donation": "Support ANM",
+  "/media": "ANM Media",
+  "/ti": "ANM Tigrinya Website",
+  "/ti/about": "ANM Tigrinya — About",
+  "/ti/dictatorship": "ANM Tigrinya — Dictatorship",
+  "/ti/eritrea-of-tomorrow": "ANM Tigrinya — Eritrea 2040",
+  "/ti/national-question": "ANM Tigrinya — National Question",
+  "/ti/tigrinya-genocide": "ANM Tigrinya — Tigrinya Genocide",
+};
+
 const TOPIC_KEYWORDS: Record<string, string[]> = {
   "/about": [
     "about", "who", "what", "anm", "movement",
@@ -220,22 +251,54 @@ ANM website information. For detailed or updated
 policies, consult the relevant official website pages.
 `;
 
+function decodeHtmlEntities(value: string): string {
+  const namedEntities: Record<string, string> = {
+    amp: "&",
+    quot: '"',
+    apos: "'",
+    nbsp: " ",
+    lt: "<",
+    gt: ">",
+    rsquo: "’",
+    lsquo: "‘",
+    rdquo: "”",
+    ldquo: "“",
+    ndash: "–",
+    mdash: "—",
+    hellip: "…",
+    copy: "©",
+    reg: "®",
+  };
+
+  return value.replace(
+    /&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,
+    (entity, code: string) => {
+      if (code.startsWith("#x") || code.startsWith("#X")) {
+        return String.fromCodePoint(
+          parseInt(code.slice(2), 16),
+        );
+      }
+
+      if (code.startsWith("#")) {
+        return String.fromCodePoint(
+          parseInt(code.slice(1), 10),
+        );
+      }
+
+      return namedEntities[code.toLowerCase()] ?? entity;
+    },
+  );
+}
+
 function cleanHtml(html: string): string {
-  return html
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
-    .replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi, " ")
-    .replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&#(\d+);/g, (_, code) =>
-      String.fromCharCode(Number(code)),
-    )
+  return decodeHtmlEntities(
+    html
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+      .replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi, " ")
+      .replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, " ")
+      .replace(/<[^>]+>/g, " "),
+  )
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -316,11 +379,14 @@ async function fetchPage(
       /<title[^>]*>([\s\S]*?)<\/title>/i,
     );
 
-    const title = titleMatch
+    const websiteTitle = titleMatch
       ? cleanHtml(titleMatch[1])
-      : path === "/"
-        ? "Aga'azian National Movement"
-        : path;
+      : "";
+
+    const title =
+      PAGE_TITLES[path] ||
+      websiteTitle ||
+      path;
 
     const content = cleanHtml(html).slice(0, 9000);
 
@@ -376,11 +442,11 @@ export async function getRelevantPages(
       content: CORE_KNOWLEDGE,
       sources: [
         {
-          title: "ANM Official Website",
+          title: PAGE_TITLES["/"],
           url: SITE_URL,
         },
         {
-          title: "About Aga'azian National Movement",
+          title: PAGE_TITLES["/about"],
           url: `${SITE_URL}/about`,
         },
       ],
@@ -400,7 +466,10 @@ export async function getRelevantPages(
       ...new Map(
         pages.map((page) => [
           page.url,
-          { title: page.title, url: page.url },
+          {
+            title: page.title,
+            url: page.url,
+          },
         ]),
       ).values(),
     ],
