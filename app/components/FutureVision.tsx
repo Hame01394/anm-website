@@ -175,39 +175,39 @@ const visionTargets: Record<string, VisionTarget[]> = {
    
 industrialization: [
   {
-    value: "$300B",
-    label: "Manufacturing Value Added",
-    detail: "Long-term 2040 manufacturing ambition",
+    value: "$1T",
+    label: "National GDP",
+    detail: "Long-term national economic ambition for 2040",
     color: "#c9a45c",
   },
   {
-    value: "15M+",
-    label: "Manufacturing Workforce",
-    detail: "Regional and domestic workers employed in manufacturing",
+    value: "$600B",
+    label: "Manufacturing Value Added",
+    detail: "Manufacturing contributing 60% of national GDP",
     color: "#65a9d5",
   },
   {
-    value: "$400B",
-    label: "Manufacturing Exports",
-    detail: "Annual exports of manufactured goods to global markets",
+    value: "20M+",
+    label: "Industrial Workforce",
+    detail: "A large-scale workforce supporting competitive, labour-intensive manufacturing",
     color: "#70b99a",
+  },
+  {
+    value: "$500B",
+    label: "Manufactured Exports",
+    detail: "Annual exports of manufactured goods to international markets",
+    color: "#ad91d8",
   },
   {
     value: "90%",
     label: "Export-Oriented Production",
-    detail: "Target share of manufactured output destined for export markets",
-    color: "#ad91d8",
-  },
-  {
-    value: "10K",
-    label: "International Specialists",
-    detail: "Engineers, technicians and industrial management experts",
+    detail: "Target share of manufacturing output serving export markets",
     color: "#df7770",
   },
   {
-    value: "24/7",
-    label: "Continuous Production",
-    detail: "Round-the-clock factory operations using rotating shifts",
+    value: "100%",
+    label: "Reliable Industrial Power",
+    detail: "Dependable electricity supply for industrial production",
     color: "#dfaa64",
   },
   {
@@ -229,9 +229,9 @@ industrialization: [
     color: "#70b99a",
   },
   {
-    value: "85–90%",
+    value: "100%",
     label: "Capacity Utilization",
-    detail: "Target average utilization of installed manufacturing capacity",
+    detail: "Full utilization of installed industrial production capacity",
     color: "#ad91d8",
   },
 ],
@@ -247,13 +247,13 @@ industrialization: [
   },
   {
     value: "20,000",
-    label: "People per km²",
+    label: "People per kmֲ²",
     detail: "Average density across the urban area",
     color: "#df7770",
   },
   {
     value: "57,143",
-    label: "People per km² developed",
+    label: "People per kmֲ² developed",
     detail: "Density across developed land.",
     color: "#ad91d8",
   },
@@ -916,7 +916,7 @@ useEffect(() => {
           key={activeTopic.id}
           ref={videoFrameRef}
           src={`https://player.vimeo.com/video/${activeTopic.vimeoId}?autoplay=0&muted=0&loop=1&controls=1&title=0&byline=0&portrait=0&playsinline=1&dnt=1`}
-          title={`${activeTopic.title} — ANM Future Development`}
+          title={`${activeTopic.title} ג€” ANM Future Development`}
           className="absolute inset-0 h-full w-full"
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
           allowFullScreen
@@ -933,7 +933,7 @@ useEffect(() => {
               className="inline-flex items-center gap-2 border border-[#c9a45c] bg-[#142b45]/80 px-5 py-3 text-xs font-bold tracking-wider text-white transition hover:bg-[#c9a45c] hover:text-[#142b45]"
             >
               JOIN ANM <span className="text-[#c9a45c]">|</span> TAKE ACTION
-              <span className="text-[#c9a45c]">→</span>
+              <span className="text-[#c9a45c]">ג†’</span>
             </a>
           </div>
         )}
@@ -1012,7 +1012,7 @@ useEffect(() => {
                 {activeTopic.category}
               </span>
 
-              <span className="mx-2 text-[#142b45]/40">–</span>
+              <span className="mx-2 text-[#142b45]/40">ג€“</span>
 
               <span>{activeTopic.title}</span>
             </h3>
@@ -1121,7 +1121,7 @@ useEffect(() => {
                 aria-label="Scroll topics left"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-xl text-white transition hover:border-[#c9a45c] hover:bg-white hover:text-[#142b45]"
               >
-                ←
+                ג†
               </button>
 
               <button
@@ -1130,7 +1130,7 @@ useEffect(() => {
                 aria-label="Scroll topics right"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-xl text-white transition hover:border-[#c9a45c] hover:bg-white hover:text-[#142b45]"
               >
-                →
+                ג†’
               </button>
             </div>
           </div>
@@ -1179,7 +1179,7 @@ useEffect(() => {
                     </span>
 
                     <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#142b45]/70 bg-white/30 text-xl text-[#142b45] transition group-hover:border-[#c9a45c] group-hover:bg-[#c9a45c]">
-                      ▶
+                      ג–¶
                     </span>
 
                     {isSelected && (
